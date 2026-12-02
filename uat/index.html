@@ -1729,115 +1729,158 @@ details.rv>summary small{display:block}
 .mp-sg .ln::after{content:"";flex:1;margin-bottom:3pt;border-bottom:.8pt dotted #1E2A33}
 .pf.mp .mp-dbox{margin:0 0 0 14pt;padding:2pt 10pt;border:1.2pt solid #3A4650;color:#1E2A33;font-size:13pt;font-weight:700;white-space:nowrap}
 
-/* ---------- page Master Plan in the menu: every case on one time line (54-master-plan.js pageMpo), drawn like the overview of
-   the old Master Plan page (13/11/2569): a card per case with a deep-blue edge, the share done, and one bar a case in a
-   window of 1, 3, 6 or 12 months, all in the system's one tone. The page itself never scrolls sideways; on a phone the time line scrolls inside the card while the
-   case column stays put ---------- */
-.mpo-card{padding:0;overflow:hidden}
-.mpo-w{overflow-x:auto;scrollbar-width:thin}
-.mpo{table-layout:fixed;min-width:calc(356px + var(--mpo-min, 520px))}
-.mpo col.mpo-c1{width:280px}.mpo col.mpo-c2{width:76px}
-.mpo th,.mpo td{overflow:hidden;white-space:nowrap}
-.mpo thead th{height:auto;padding:10px 0 8px;vertical-align:bottom;color:var(--mut);font-size:13px;font-weight:500}
-.mpo thead th.mpo-c{padding-left:24px}
-.mpo thead th .n{margin-left:2px;color:var(--mut);font-weight:400}
-.mpo th.mpo-c,.mpo td.mpo-c{position:sticky;left:0;z-index:2;background:#fff}
-.mpo th.mpo-tl,.mpo td.mpo-tl{padding:0 20px 0 0}
-.mpo tbody td{height:auto;padding-top:0;padding-bottom:0}
-.mpo td.mpo-pg{padding:0 8px 0 0;color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums}
-.mpo td.mpo-pg b{font-weight:600}
-/* the window buttons above the table (lined up with the time line), then the months and the day marks in its head */
-.mpo-per{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:16px 20px 0 356px;color:var(--mut);font-size:13px}
-.mpo-sg{display:inline-flex;flex:none;overflow:hidden;border:1px solid var(--line2);border-radius:10px;background:#fff}
-.mpo-sg button{display:grid;place-items:center;min-width:34px;height:32px;padding:0 12px;border:0;background:none;color:var(--ink-2);font-size:13px;white-space:nowrap}
-.mpo-sg button+button{border-left:1px solid var(--line)}
-.mpo-sg button:hover{background:var(--tint)}
-.mpo-sg button[aria-pressed=true]{background:var(--tint-2);color:var(--b-dd);font-weight:600}
-.mpo-sg .ic{width:16px;height:16px}
-.mpo-sg .mpo-prev .ic{transform:rotate(180deg)}
-.mpo-sg button:focus-visible{position:relative;z-index:1;outline-offset:-3px}   /* the ring inside the button: the rounded group clips the rest */
-.mpo-mo,.mpo-dy{position:relative;z-index:0}
-.mpo-mo{height:20px}
-.mpo-mo span{position:absolute;top:0;padding-left:4px;color:var(--ink);font-size:12px;font-weight:600;line-height:20px}
-.mpo-dy{height:22px}
-.mpo-dy span{position:absolute;top:2px;color:var(--mut);font-size:11.5px;line-height:18px;transform:translateX(-50%)}
-.mpo-dy span.mpo-td{top:1px;z-index:1;padding:0 8px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;line-height:20px}
-/* a case row: the card, the share done and the bar */
-.mpo tr.mpo-r td.mpo-c{padding:8px 16px 8px 20px}
-.mpo-cd{display:grid;grid-template-columns:minmax(0,1fr) 16px;align-items:center;gap:2px 8px;min-height:60px;padding:8px 10px 8px 12px;border-left:5px solid var(--cs);border-radius:6px;background:#fff;box-shadow:0 1px 3px rgba(15,30,61,.14)}
-.mpo tr.mpo-r:hover .mpo-cd{box-shadow:0 1px 3px rgba(15,30,61,.14),0 0 0 1px var(--line2)}
-.mpo-cd>b{overflow:hidden;color:var(--ink);font-size:14.5px;font-weight:600;line-height:1.45;text-overflow:ellipsis}
-.mpo-tg{display:grid;place-items:center;width:16px;height:16px;color:var(--mut);transform:rotate(90deg);transition:transform .15s ease}
-.mpo-tg .ic{width:16px;height:16px}
-.mpo tr.mpo-r[aria-expanded=true] .mpo-tg{color:var(--ink);transform:rotate(-90deg)}
-.mpo-cm{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-.mpo-job{min-width:0;overflow:hidden;color:var(--mut);font-size:12px;line-height:1.45;text-overflow:ellipsis}
-.mpo-st{display:inline-flex;flex:none;align-items:center;gap:4px;font-size:12px;font-weight:600;line-height:1.45}
-.mpo-st .ic{flex:none;width:14px;height:14px}
-.mpo-st.late{color:var(--bad)}.mpo-st.soon{color:var(--warn)}.mpo-st.ok{color:var(--ok)}.mpo-st.fin,.mpo-st.shut{color:var(--mut)}
-.mpo td.mpo-tl{position:relative}
-.mpo-lane{position:absolute;top:0;right:20px;bottom:0;left:0;z-index:0}   /* fills its row whatever the card's height; its own stack, so the bars pass under the case column when the time line scrolls */
-.mpo-gl{position:absolute;top:0;bottom:0;width:1px;background:var(--divider)}
-.mpo-gl.m{background:var(--line)}
-.mpo-now{position:absolute;top:0;bottom:0;z-index:3;width:2px;margin-left:-1px;background:var(--ink)}
-.mpo-pb{position:absolute;top:50%;z-index:2;height:24px;margin-top:-12px;overflow:hidden;border-radius:4px;background:var(--cl)}
-.mpo-pf{position:absolute;top:0;bottom:0;left:0;background:var(--cs)}
-.mpo-pb.cl,.mpo-ab.cl{border-top-left-radius:0;border-bottom-left-radius:0}.mpo-pb.cr,.mpo-ab.cr{border-top-right-radius:0;border-bottom-right-radius:0}
-.mpo-mk{position:absolute;z-index:4}
-.mpo-mk.late{top:50%;margin-top:-19px;width:16px;height:16px;margin-left:-8px;border-radius:3px;background:#D92D20;box-shadow:0 0 0 2px #fff;color:#fff;font-size:11px;font-weight:700;line-height:16px;text-align:center}
-.mpo-mk.next{top:50%;margin-top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--ink)}
-.mpo tr.mpo-r{--rb:#fff}.mpo tr.mpo-a{--rb:#F7FAFD}.mpo tbody tr.click:hover{--rb:var(--tint)}
-.mpo-out{position:absolute;top:50%;left:8px;z-index:4;margin-left:-4px;padding:0 4px;background:var(--rb);color:var(--mut);font-size:12px;transform:translateY(-50%)}   /* over today's line, on the row's own colour */
-/* one tone for every case, the system's own (13/11/2569, the user: fewer colours, the same tone as the rest): deep blue for
-   what is done and the card edge, light sky blue for the rest, as in the step list and the progress bars */
-.mpo{--cs:var(--brand);--cl:#CFE6FA}
-/* fold-out rows: a case row opens its 16 activities in place in the same window; the chevron turns up */
-.mpo tr.mpo-a td{height:34px;background:#F7FAFD;font-size:13px}
-.mpo tr.mpo-a td.mpo-c{padding:0 16px 0 20px}
-.mpo tr.mpo-a.mpo-ph td{border-top-color:var(--line)}
-.mpo-an{display:flex;align-items:center;gap:8px;min-width:0;padding-left:28px}
-.mpo-n{flex:none;width:24px;color:var(--mut);font-variant-numeric:tabular-nums;text-align:center}
-.mpo-at{overflow:hidden;color:var(--ink-2);text-overflow:ellipsis}
-.mpo-ss{color:var(--mut);font-size:12px}.mpo-ss.late{color:var(--bad);font-weight:600}
-.mpo-ab{position:absolute;top:50%;z-index:2;height:12px;margin-top:-6px;min-width:6px;border-radius:3px;background:var(--cl)}
-.mpo-ab.done{background:var(--cs)}
-.mpo-ab.doing{background:#38BDF8}   /* in progress: the sky of the step list's current step */
-.mpo-ab.late{box-shadow:inset 0 0 0 2px #D92D20}
-.mpo tr.mpo-a .mpo-out{font-size:11.5px}
-/* the legend, the counts beside the tabs and the open-all button */
-.mpo-lg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px 24px 14px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
-.mpo-lg>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-.mpo-sw{display:inline-block;width:22px;height:10px;border-radius:3px;background:var(--brand)}
-.mpo-sw.lt{background:#CFE6FA}
-.mpo-lg .mpo-mk{position:static;margin:0}
-.mpo-lg .mpo-mk.next{width:10px;height:10px;margin:0 2px}
-.mpo-nw{display:inline-block;width:2px;height:14px;background:var(--ink)}
-.mpo-lg .mpo-hint{color:var(--mut);white-space:normal}
-.mpo-sum{align-self:center;gap:5px;margin-left:12px;font-weight:500}
-.mpo-sum+.mpo-sum{margin-left:8px}
-.mpo-sum .ic{width:14px;height:14px}
-.mpo-sum b{font-weight:600}
-.mpo-per .mpo-allg{margin-left:auto}   /* the open-all button ends the row of the time line's own buttons */
-.mpo-sg .mpo-all{display:inline-flex;gap:6px;padding:0 12px 0 10px}.mpo-sg .mpo-all[aria-pressed=true]{font-weight:400}   /* same weight pressed or not, so its width never changes */.mpo-all .ic{transform:rotate(90deg);transition:transform .15s ease}.mpo-all[aria-pressed=true] .ic{transform:rotate(-90deg)}
-.mpo-al{display:grid}.mpo-al>span{grid-area:1/1}.mpo-all[aria-pressed=true] .mpo-al .off,.mpo-all:not([aria-pressed=true]) .mpo-al .on{visibility:hidden}
-.mpo-pcm,.mpo-ssm{display:none}   /* the share done in the card and an activity's state after its name: phone only */
-@media (prefers-reduced-motion:reduce){.mpo-tg,.mpo-all .ic{transition:none}}
-html[data-theme=dark] .mpo td.mpo-c{background:#122244}
-html[data-theme=dark] .mpo tr.mpo-r{--rb:#122244}html[data-theme=dark] .mpo tr.mpo-a{--rb:#0F1D3B}html[data-theme=dark] .mpo tbody tr.click:hover{--rb:var(--tint)}
-html[data-theme=dark] .mpo-cd{background:#172C55;box-shadow:0 1px 3px rgba(0,0,0,.45)}
-html[data-theme=dark] .mpo-sg{background:transparent}
-html[data-theme=dark] .mpo-sg button[aria-pressed=true]{color:var(--ink)}
-html[data-theme=dark] .mpo-dy span.mpo-td{background:#E7EEF9;color:#0D1830}
-html[data-theme=dark] .mpo-mk.late{box-shadow:0 0 0 2px #122244}
-html[data-theme=dark] .mpo-mk.next{background:#122244}
-html[data-theme=dark] .mpo tr.mpo-a td{background:#0F1D3B}
-html[data-theme=dark] .mpo tr.mpo-a:hover td{background:var(--tint)}
-html[data-theme=dark] .mpo{--cl:#1F3A6E}html[data-theme=dark] .mpo-sw.lt{background:#1F3A6E}
-@media (max-width:760px){.mpo col.mpo-c1{width:200px}.mpo col.mpo-c2{width:0}.mpo th.mpo-pg,.mpo td.mpo-pg{padding:0;visibility:hidden}.mpo{min-width:calc(200px + var(--mpo-min, 500px))}
-  .mpo-cm{flex-wrap:wrap;row-gap:0}.mpo-job{flex:1 1 100%}.mpo-pcm{display:block;margin-left:auto;color:var(--ink);font-size:12px;font-weight:600}
-  .mpo-ssm{display:block;flex:none;margin-left:auto;padding-left:8px;color:var(--mut);font-size:11.5px}.mpo-ssm.late{color:var(--bad);font-weight:600}
-  .mpo tr.mpo-r td.mpo-c{padding:6px 10px 6px 12px}.mpo thead th.mpo-c{padding-left:12px}.mpo tr.mpo-a td.mpo-c{padding:0 10px 0 12px}.mpo-an{padding-left:0}
-  .mpo-per{padding:12px 12px 0}.mpo-per .mpo-pl{display:none}.mpo-lg{padding:12px 16px}.mpo-sum{margin-left:4px}}
+/* ---------- page Master Plan in the menu, design ง (54-master-plan.js pageMpo, 02/12/2569): the case list on the left,
+   one even row a case, and the picked case's whole plan in a panel on the right that stays put while the list scrolls.
+   One tone, the system's own: deep blue for what is done, light sky blue for the rest; colour only for status. The page
+   never scrolls sideways: under 1280px the panel goes under the list, and a phone lays each row out on two lines ---------- */
+.mpd-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 0 14px}
+.mpd-sg{display:inline-flex;flex:none;overflow:hidden;border:1px solid var(--line2);border-radius:12px;background:var(--nl-card)}
+.mpd-sg button{display:grid;place-items:center;min-width:34px;height:34px;padding:0 12px;border:0;background:none;color:var(--ink-2);font-size:13px;white-space:nowrap}
+.mpd-sg button+button{border-left:1px solid var(--line)}
+.mpd-sg button:hover{background:var(--tint)}
+.mpd-sg button[aria-pressed=true]{background:var(--nl-soft);color:var(--nl-ib);font-weight:600}
+.mpd-sg .ic{width:16px;height:16px}
+.mpd-sg .mpd-prev .ic{transform:rotate(180deg)}
+.mpd-sg button:focus-visible{position:relative;z-index:1;outline-offset:-3px}   /* the ring inside the button: the rounded group clips the rest */
+.mpd-sp{flex:1 1 0}
+.mpd-lgs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;min-width:0}   /* the legend moves to its own line as one piece */
+.mpd-lg{display:inline-flex;align-items:center;gap:6px;color:var(--mut);font-size:12.5px;white-space:nowrap}
+.mpd-sw{display:inline-block;flex:none;width:22px;height:8px;border-radius:4px;background:var(--brand)}
+.mpd-sw.lt{background:var(--ac)}
+.mpd-sw.now{width:2px;height:14px;border-radius:0;opacity:.45}
+.mpd-sw.tk{width:2px;height:14px;border-radius:1px;background:var(--ink-2)}
+.mpd-sw.bad{box-sizing:border-box;width:16px;height:16px;border-radius:5px;background:var(--bad-bg);box-shadow:inset 0 0 0 1.5px var(--bad);color:var(--bad);font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.mpd-sum .ic{width:14px;height:14px}
+/* the two columns: the list takes what the panel leaves; the panel stays in view while the page scrolls */
+.mpd{--mpd-cols:168px minmax(0,1fr) 196px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:1280px){
+  .mpd{--mpd-cols:148px minmax(0,1fr) 176px;grid-template-columns:minmax(0,1fr) 480px}
+  /* its foot meets the end of the grid (the page keeps 48px under it), so at the end of the page it is not pushed up
+     under the top bar */
+  .mpd-pn{position:sticky;top:12px;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);overflow-y:auto;scrollbar-width:thin}
+}
+@media (min-width:1600px){.mpd{--mpd-cols:168px minmax(0,1fr) 196px;grid-template-columns:minmax(0,1fr) 576px}}
+/* the list: a head with the month names over the bars, then a row a case (a button: a click picks it) */
+.mpd-list{padding:0;overflow:hidden}
+.mpd-lhd,.mpd-r{display:grid;grid-template-columns:var(--mpd-cols);column-gap:16px;align-items:center;padding:0 16px}
+.mpd-lhd{height:40px;border-bottom:1px solid var(--line);color:var(--mut);font-size:12.5px}
+.mpd-lhd>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mpd-lhd .n{color:var(--mut)}
+.mpd-mo,.mpd-pmo{position:relative;display:block;align-self:stretch;overflow:hidden;container-type:inline-size}
+.mpd-mo>span,.mpd-pmo>span{position:absolute;top:0;bottom:0;box-sizing:border-box;overflow:hidden;padding-left:6px;border-left:1px solid var(--line);color:var(--mut);font-size:12px;line-height:40px;white-space:nowrap;text-overflow:ellipsis}
+/* month names keep one line and their whole word: the year drops first; then on a narrow strip only every other name
+   shows (every third on 12 months under 190px), written across the room of the ones hidden; each month keeps its full
+   name in its tooltip. The narrowest strips: 145px (a 601px window), 222px (beside the panel at 1280px), 264px (a phone) */
+@container (max-width:330px){.n6 .mpd-yy{display:none}}
+@container (max-width:660px){.n12 .mpd-yy{display:none}}
+@container (max-width:420px){
+  .n12>span:nth-child(even){color:transparent;border-left-color:transparent}
+  .n12>span:nth-child(odd){overflow:visible;text-overflow:clip}
+}
+@container (max-width:190px){
+  .n6>span:nth-child(even){color:transparent;border-left-color:transparent}
+  .n6>span:nth-child(odd){overflow:visible;text-overflow:clip}
+  .n12>span:nth-child(n){color:transparent;border-left-color:transparent}
+  .n12>span:nth-child(3n+1){color:var(--mut);border-left-color:var(--line);overflow:visible;text-overflow:clip}
+}
+.mpd-r{--rowbg:var(--nl-card);box-sizing:border-box;width:100%;height:64px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--rowbg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mpd-r:last-of-type{border-bottom:0}
+.mpd-r:hover{--rowbg:var(--band)}
+.mpd-r.on,.mpd-r.on:hover{--rowbg:var(--nl-now)}
+.mpd-r.on .mpd-cc b{color:var(--nl-ib)}
+.mpd-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.mpd-cc{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.mpd-cc b{overflow:hidden;font-size:14.5px;font-weight:600;line-height:22px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-cc small{overflow:hidden;color:var(--mut);font-size:12px;line-height:18px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-nx{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0}
+.mpd-nx>b{overflow:hidden;font-size:13.5px;font-weight:500;line-height:20px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-nx>span{display:flex;align-items:center;gap:8px;min-width:0;color:var(--ink-2);font-size:12px;line-height:22px;white-space:nowrap}
+.mpd-du{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.mpd-nx .chip,.mpd-chips .chip,.mpd-gt .chip{flex:none;font-size:12px;white-space:nowrap}
+/* a bar: the lane fills its row; month lines, the track and its done part, today's line, the site tick and the late mark */
+.mpd-lane{position:relative;display:block;align-self:stretch;min-width:0}
+.mpd-gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.mpd-gl.wk{background:var(--divider)}
+.mpd-trk{position:absolute;top:50%;z-index:1;height:8px;margin-top:-4px;overflow:hidden;border-radius:4px;background:var(--ac)}
+.mpd-trk.cl{border-top-left-radius:0;border-bottom-left-radius:0}
+.mpd-trk.cr{border-top-right-radius:0;border-bottom-right-radius:0}
+.mpd-fil{position:absolute;top:0;bottom:0;left:0;background:var(--brand)}
+.mpd-tdy{position:absolute;top:0;bottom:0;z-index:2;width:2px;margin-left:-1px;background:var(--brand);opacity:.45}
+.mpd-tk{position:absolute;top:50%;z-index:3;width:2px;height:22px;margin:-11px 0 0 -1px;border-radius:1px;background:var(--ink-2)}   /* taller than the !, so a ! on the same day leaves it in sight */
+.mpd-bad{position:absolute;top:50%;z-index:4;box-sizing:border-box;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:5px;background:var(--bad-bg);box-shadow:inset 0 0 0 1.5px var(--bad),0 0 0 2px var(--rowbg,var(--nl-card));color:var(--bad);font-size:11px;font-weight:700;line-height:16px;text-align:center}
+.mpd-out{position:absolute;top:50%;left:0;z-index:3;box-sizing:border-box;max-width:100%;padding-right:8px;overflow:hidden;background:var(--rowbg,var(--nl-card));color:var(--mut);font-size:12px;white-space:nowrap;text-overflow:ellipsis;transform:translateY(-50%)}   /* on the row's colour: today's line and the month lines stop at the words */
+/* the panel: name, job number and issue, the case's state, three facts, its bar and the four phases on a rail */
+.mpd-pn{min-width:0;padding:0;scroll-margin-top:12px}
+@media (max-width:900px){.mpd-pn,.mpd-r,.mpd-sg button{scroll-margin-top:72px}}   /* below the phone's sticky top bar (60px) when the panel comes into view or the focus moves up the rows and buttons */
+.mpd-ph{display:flex;flex-direction:column;gap:12px;padding:18px 20px 16px;border-bottom:1px solid var(--line)}
+.mpd-pt{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.mpd-tt{flex:1 1 auto;min-width:0}
+.mpd-tt h2{margin:0;overflow:hidden;font-size:20px;font-weight:700;line-height:30px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-tt h2:focus{outline:none}   /* it takes the focus after Enter on a row in a narrow window: a heading, not a control */
+.mpd-tt span{display:block;overflow:hidden;color:var(--mut);font-size:12px;line-height:18px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-pt .btn{flex:none;gap:6px;white-space:nowrap}
+.mpd-pt .btn .ic{width:16px;height:16px}
+.mpd-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mpd-fx{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));justify-content:start;gap:8px 28px}   /* each fact as wide as its words, so the due date is not cut */
+.mpd-fx>div{min-width:0}
+.mpd-fx span{display:block;color:var(--mut);font-size:12px;line-height:18px;white-space:nowrap}
+.mpd-fx b{display:block;overflow:hidden;font-size:13.5px;font-weight:600;line-height:22px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-pbar{padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+.mpd-lane.big{height:36px}
+.mpd-lane.big .mpd-trk{height:12px;margin-top:-6px;border-radius:6px}
+.mpd-lane.big .mpd-trk.cl{border-top-left-radius:0;border-bottom-left-radius:0}
+.mpd-lane.big .mpd-trk.cr{border-top-right-radius:0;border-bottom-right-radius:0}
+.mpd-lane.big .mpd-tk{height:24px;margin-top:-12px}
+.mpd-lane.big .mpd-bad{width:18px;height:18px;margin:-9px 0 0 -9px;font-size:12px;line-height:18px}
+.mpd-pmo{height:22px}
+.mpd-pmo>span{font-size:11.5px;line-height:22px}
+.mpd-rl{position:relative;padding:12px 20px 18px}
+.mpd-spine{position:absolute;top:31px;bottom:37px;left:29px;width:2px;border-radius:1px;background:var(--ac)}
+.mpd-gh,.mpd-ar{display:grid;grid-template-columns:20px minmax(0,1fr) 56px 112px 108px;column-gap:8px;align-items:center;height:38px}
+.mpd-pk{position:relative;display:block;width:14px;height:4px;margin:0 auto;border-radius:2px;background:var(--mut)}
+.mpd-gt{display:flex;align-items:center;gap:8px;min-width:0}
+.mpd-gt b{min-width:0;overflow:hidden;font-size:13.5px;font-weight:700;white-space:nowrap;text-overflow:ellipsis}
+.mpd-ar>b{min-width:0;overflow:hidden;font-size:13.5px;font-weight:400;white-space:nowrap;text-overflow:ellipsis}
+.mpd-ar.doing{margin:0 -8px;padding:0 8px;border-radius:8px;background:var(--nl-now)}
+.mpd-ar.doing>b,.mpd-ar.late>b{font-weight:600}
+.mpd-who,.mpd-dt,.mpd-gn,.mpd-w{min-width:0;overflow:hidden;font-size:12.5px;white-space:nowrap;text-overflow:ellipsis}
+.mpd-who,.mpd-ar .mpd-dt{color:var(--ink-2)}
+.mpd-gh .mpd-dt,.mpd-gn{color:var(--mut)}
+.mpd-w{font-weight:600}
+.mpd-ar.done .mpd-w{color:var(--ok)}.mpd-ar.doing .mpd-w{color:var(--info)}.mpd-ar.late .mpd-w{color:var(--bad)}.mpd-ar.plan .mpd-w{color:var(--mut)}
+.mpd-sq{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:5px;background:var(--nl-card);box-shadow:inset 0 0 0 1.5px var(--line2);font-size:12px;font-weight:700;line-height:1}
+.mpd-ar.done .mpd-sq{background:var(--ok-bg);box-shadow:none;color:var(--ok)}
+.mpd-ar.doing .mpd-sq{background:var(--brand);box-shadow:none}
+.mpd-ar.late .mpd-sq{background:var(--bad-bg);box-shadow:inset 0 0 0 1.5px var(--bad);color:var(--bad)}
+.mpd-sq .ic{width:14px;height:14px;stroke-width:2.4;--ac:transparent}   /* the check alone: the icon's disc would be a blue circle in the square */
+@media (min-width:1280px) and (max-width:1599px){   /* the 480px panel: narrower columns, so who does it still shows */
+  .mpd-gh,.mpd-ar{grid-template-columns:20px minmax(0,1fr) 40px 98px 94px;column-gap:6px}
+}
+/* a phone: a case row on two lines (name and next step, then its bar under the month names), the rail's rows too */
+@media (max-width:600px){
+  .mpd-tools{gap:8px 12px}
+  .mpd-lhd{grid-template-columns:minmax(0,1fr);height:30px;padding:0 14px}
+  .mpd-lhd>span:not(.mpd-mo){display:none}
+  .mpd-mo>span{line-height:30px}
+  .mpd-r{grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-areas:"cc nx" "ln ln";row-gap:2px;height:auto;padding:10px 14px 4px}
+  .mpd-cc{grid-area:cc}
+  .mpd-nx{grid-area:nx;align-items:flex-end;max-width:58vw}
+  .mpd-r>.mpd-lane{grid-area:ln;height:26px}
+  .mpd-ph{padding:16px}
+  .mpd-pt .btn span{display:none}   /* the icon alone; its name stays in the tooltip */
+  .mpd-fx{grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 24px}
+  .mpd-pbar{padding:12px 16px 8px}
+  .mpd-rl{padding:10px 16px 16px}
+  .mpd-spine{top:29px;bottom:39px;left:25px}
+  .mpd-gh{grid-template-columns:20px minmax(0,1fr) auto}
+  .mpd-gh .mpd-who,.mpd-gh .mpd-dt{display:none}
+  .mpd-ar{grid-template-columns:20px auto minmax(0,1fr) auto;grid-template-areas:"sq nm nm w" "sq who dt dt";row-gap:0;height:auto;padding:5px 0}
+  .mpd-ar.doing{padding:5px 8px}
+  .mpd-ar .mpd-sq{grid-area:sq}.mpd-ar>b{grid-area:nm}.mpd-ar .mpd-w{grid-area:w;padding-left:8px}
+  .mpd-ar .mpd-who,.mpd-ar .mpd-dt{color:var(--mut);font-size:12px;line-height:18px}
+  .mpd-ar .mpd-who{grid-area:who}.mpd-ar .mpd-dt{grid-area:dt}
+  .mpd-ar .mpd-who::after{content:"\00a0·"}   /* the second line reads: who · the dates */
+}
 /* ---------- documents dropped into the document page (src/js/55-doc-upload.js): one drop strip above the type tiles,
    the chosen file as a chip inside the request form ---------- */
 .dc-drop{margin:16px 0 18px}
@@ -2280,8 +2323,8 @@ html[data-theme=dark] .tb-me:hover{background:var(--nl-soft)}
 @media (max-width:900px){.hm-hi h1{font-size:28px}.hm-wm{font-size:120px}}
 
 /* ---------- the homes keep the big tiles and the blue band (.hm-tiles, .hm-tile, .hm-band); the list pages carry their
-   counts in the tab row instead (design ข, 21/11/2569): .ct-sum chips beside the case list's tabs, like the Master Plan's
-   .mpo-sum, and a count inside a tab (.tabs .n), red when it counts late items ---------- */
+   counts in the tab row instead (design ข, 21/11/2569): .ct-sum chips beside the tabs of the case list and the Master Plan,
+   and a count inside a tab (.tabs .n), red when it counts late items ---------- */
 .ct-sum{align-self:center;gap:5px;margin-left:12px;font-weight:500}
 .ct-sum+.ct-sum{margin-left:8px}
 .ct-sum .ic{width:14px;height:14px}
@@ -4454,11 +4497,9 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
   /* ---------- search box in the top bar: filters the rows on the page ---------- */
   function gqApply() {
     var q = (S.gq || '').trim().toLowerCase();
-    var rows = document.querySelectorAll('.main table.t tbody tr:not(.ct-band):not(.ct-gap):not(.mpo-a), .main table.ft tbody tr, .main .tl .it, .main ul.rows li');
-    for (var i = 0; i < rows.length; i++) rows[i].style.display = !q || rows[i].textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none';
-    var off = {}, acts = document.querySelectorAll('.main tr.mpo-a');   // Master Plan page: an activity row shows and hides with its case row
-    [].forEach.call(document.querySelectorAll('.main tr.mpo-r'), function (r) { off[r.getAttribute('data-v')] = r.style.display === 'none'; });
-    for (var k = 0; k < acts.length; k++) acts[k].style.display = off[acts[k].getAttribute('data-c')] ? 'none' : '';
+    var rows = document.querySelectorAll('.main table.t tbody tr:not(.ct-band):not(.ct-gap), .main table.ft tbody tr, .main .tl .it, .main ul.rows li, .main .mpd-r');
+    // a row may carry more words to match in data-q (a Master Plan row: the full company name, while it shows the short one)
+    for (var i = 0; i < rows.length; i++) rows[i].style.display = !q || (rows[i].textContent + ' ' + (rows[i].getAttribute('data-q') || '')).toLowerCase().indexOf(q) >= 0 ? '' : 'none';
     var bands = document.querySelectorAll('.main tr.ct-band');
     for (var j = 0; j < bands.length; j++) {
       var n = bands[j].nextElementSibling, any = false;
@@ -6515,7 +6556,6 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     prop(to);
   }
   function moAfter() {
-    mpoAfter();   // page Master Plan: today in view (54-master-plan.js)
     // the menu tab
     var nav = document.querySelector('.side .nav'), on = nav && nav.querySelector('button[aria-current=page]');
     if (nav && on && on.offsetWidth > 0 && window.getComputedStyle(nav).flexDirection === 'column') {
@@ -8031,6 +8071,9 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
 
   /* ---------- events ---------- */
   function curCase() { return S.page === 'carec' ? cxById(S.caid) : caseById(S.cid); }
+  /* a redraw drops the focus to the page (render0b brings back only an element with an id): give it back to the button
+     that was pressed, found again by its data-a and data-v, without moving the page (tabs, years, Master Plan window) */
+  function focusBack(a, v) { var b = document.querySelector('.main [data-a="' + a + '"][data-v="' + v + '"]'); if (b) b.focus({ preventScroll:true }); }
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-a]');
     if (!t || t.tagName === 'SELECT' || t.tagName === 'INPUT') return;
@@ -8052,15 +8095,15 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     else if (a === 'srcadd' && c) srcAdd(c, +v);
     else if (a === 'srcdel' && c) srcDel(c, +v);
     else if (a === 'tlc' || a === 'tlfp') { S.tlc = a === 'tlc' && v === '1'; if (a === 'tlfp') (S.tlo = S.tlo || {})[v] = true; try { localStorage.setItem('gcc-uat-tlc', S.tlc ? '1' : '0'); } catch (e) { /* this view only */ } tlMorph(); }
-    else if (a === 'cft') { S.cft = v; render(); }
-    else if (a === 'cy') { S.cy = v; render(); }
+    else if (a === 'cft') { S.cft = v; render(); focusBack(a, v); }
+    else if (a === 'cy') { S.cy = v; render(); focusBack(a, v); }
     else if (a === 'cwho') { S.cwho = v; render(); }
     else if (a === 'ctab') { S.ctab = v; render(); }
     else if (a === 'ptab') { S.ptab = v; render(); }
     else if (a === 'st' && c) setStep(c, stepById(S.sid), v);
     else if (a === 'f77use' && c) f77Use(c);
     else if (a === 'mpgo') { S.page = 'case'; S.cid = v; S.sid = null; S.ctab = 'plan'; S.mped = false; render(); toTop(); }
-    else if (a === 'mpx') mpoFold(v);
+    else if (a === 'mpc') mpdPick(v, e.detail === 0 ? 'key' : '');   // detail 0: Enter or Space, not a pointer
     else if (a === 'mpw') mpoWinSet(v);
     else if (a === 'mped') { S.mped = v === '1'; render(); }
     else if (a === 'mpiss' && c) { mpIssue(c); render(); }
@@ -8613,15 +8656,18 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     });
   }
 
-  /* ---------- page Master Plan in the menu (13/11/2569; redrawn the same evening on the user's ask, to look like the
-     overview of the old Master Plan page): one row a case. The case card carries its job number and its state (late N,
-     N days left, on plan); then the share of the 16 activities done, and one bar from the plan's first
-     to last date, dark for the share done and light for the rest, with a red ! on each late due date and a ring on the
-     next one. The window is 1, 3, 6 or 12 months (S.mpw) with today's line. The tabs and years are those of page
-     เคสลูกค้า, and the search box filters the rows. A click on a case opens its 16 activities in place; a click on an
-     activity opens the case's Master Plan tab ---------- */
+  /* ---------- page Master Plan in the menu, design ง (picked on 02/12/2569 from six options on the design canvas; it
+     replaces the case rows that folded open into one small bar an activity, which read as pieces). Left, one even row a
+     case: its name and job number, one continuous bar from the plan's first to its last date (deep blue as far as the
+     activities done in order reach, light sky blue for the rest), today's line, the site day as a short tick, a red ! on
+     the earliest late due date, then the activity that needs doing and its due date. Right, a panel that stays put with
+     the picked case's whole plan: its facts, the same bar a little bigger and the 16 activities in their four phases on
+     a rail. A click on a case redraws only the panel (S.mpc), so the list never moves. The tabs, years and search are
+     those of page เคสลูกค้า, the case counts by state sit in the tab row (design ข), and the window is 1, 3, 6 or 12
+     months (S.mpw, 6 at the start) ---------- */
   IC.clk = '<circle class="ac" cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/>';
-  /* what a case row says: first and last date, activities done, the late ones, the next due one, and its state */
+  /* what a case says: first and last date, activities done, the late ones, the next due one, and its state (also the
+     late count on page เคสลูกค้า, 44-cases.js) */
   function mpoInfo(c, a) {
     var td = todayIso(), shut = closed(c), i = { s:a[0].s, e:a[0].e, done:0, late:[], next:null, nextAll:[], soon:0 };
     a.forEach(function (x, k) {
@@ -8641,19 +8687,17 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     i.key = i.late.length ? i.late[0].e : i.next ? i.next.e : i.e;
     return i;
   }
-  function mpoState(i) {
-    var m = { late:['alert', 'เลย ' + i.late.length + ' งาน'], soon:['clk', i.next && i.next.d === 0 ? 'วันนี้' : 'อีก ' + (i.next ? i.next.d : 0) + ' วัน'],
-      ok:['check', 'ตามแผน'], fin:['check', 'ครบทุกกิจกรรม'], shut:['archive', 'ปิดแฟ้มแล้ว'] }[i.st];
-    return '<span class="mpo-st ' + i.st + '">' + ic(m[0]) + '<span>' + m[1] + '</span></span>';
-  }
+  var MPD_ST = { late:['late', 'เลยกำหนด'], soon:['y', 'ใกล้กำหนด'], ok:['done', 'ตามแผน'], fin:['done', 'ครบทุกกิจกรรม'], shut:['wait', 'ปิดแฟ้มแล้ว'] };
   /* the window: 1 month from this month, or 3, 6 or 12 months from last month, moved by whole months (S.mpw.sh) */
   function mpoWin() {
-    var o = S.mpw || {}, n = [1, 3, 6, 12].indexOf(o.n) >= 0 ? o.n : 3, sh = o.sh || 0, m0 = addMonths(todayIso().slice(0, 7), (n === 1 ? 0 : -1) + sh), ms = [];
+    var o = S.mpw || {}, n = [1, 3, 6, 12].indexOf(o.n) >= 0 ? o.n : 6, sh = o.sh || 0, m0 = addMonths(todayIso().slice(0, 7), (n === 1 ? 0 : -1) + sh), ms = [];
     for (var k = 0; k < n; k++) ms.push(addMonths(m0, k));
     var from = m0 + '-01', to = addMonths(m0, n) + '-01';
     return { n:n, sh:sh, ms:ms, from:from, to:to, days:mpDays(from, to) };
   }
   function mpoX(w, d) { return mpDays(w.from, d) / w.days * 100; }
+  /* the middle of a day in % of the lane, or null when the day is outside the window */
+  function mpdAt(w, d) { var x = (mpDays(w.from, d) + 0.5) / w.days * 100; return x < 0 || x > 100 ? null : x; }
   /* the part of the days s..e (both whole days) inside the window, in % of the lane; null when none of it is */
   function mpoSpan(w, s, e) {
     var a = mpDays(w.from, s), b = mpDays(w.from, e) + 1;
@@ -8661,39 +8705,107 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     var l = Math.max(0, a) / w.days * 100, r = Math.min(w.days, b) / w.days * 100;
     return { cls:(a < 0 ? ' cl' : '') + (b > w.days ? ' cr' : ''), css:'left:' + l.toFixed(3) + '%;width:' + Math.max(r - l, 0.6).toFixed(3) + '%' };
   }
-  /* how far the dark part reaches inside the shown part of a bar, in % of that part */
-  function mpoFill(w, s, e, share) {
-    var a = mpDays(w.from, s), b = mpDays(w.from, e) + 1, l = Math.max(a, 0), r = Math.min(b, w.days), f = a + (b - a) * share;
+  /* the done part ends where the activities done in order reach, the latest end among them (a plan's dates need not run
+     in order): activity 5 done while 4 still waits fills only as far as 1 to 3 reach, so the bar never claims work past
+     a gap */
+  function mpdUpto(c, a) { var k = 0, to = ''; while (k < a.length && mpSt(c, k + 1) === 'done') { if (a[k].e > to) to = a[k].e; k++; } return to; }
+  /* the site day is booked once step 2.3 is done; until then it is the plan's day (the case header says the same) */
+  function mpdVisitLbl(c) { return stOf(c, '2.3') === 'done' ? 'ลงพื้นที่' : 'ลงพื้นที่ตามแผน'; }
+  /* how far the done part reaches inside the shown part of the bar s..e, in % of that part */
+  function mpdFill(w, s, e, to) {
+    var a = mpDays(w.from, s), b = mpDays(w.from, e) + 1, l = Math.max(a, 0), r = Math.min(b, w.days), f = to ? mpDays(w.from, to) + 1 : a;
     return r <= l ? 0 : Math.max(0, Math.min(100, (f - l) / (r - l) * 100));
   }
-  /* one mark a due date; its title names every activity due that day */
-  function mpoMark(w, l, kind) {
-    var e = l[0].e, x = (mpDays(w.from, e) + 0.5) / w.days * 100;
-    if (x < 0 || x > 100) return '';
-    return '<b class="mpo-mk ' + kind + '" style="left:' + x.toFixed(3) + '%" title="' + esc(l.map(function (r) { return r.n + '. ' + MP[r.n - 1]; }).join(', ') + (kind === 'late' ? ' · เลยกำหนด ' : ' · ครบกำหนด ') + dL(e)) + '">' + (kind === 'late' ? '!' : '') + '</b>';
+  /* a date range without the year, for the rail (the year is in the row's tooltip): 3 ธ.ค., 1–10 ต.ค., 26 ต.ค. – 2 ธ.ค. */
+  function mpdRng(s, e) {
+    if (!e || e === s) return dS(s);
+    return s.slice(0, 7) === e.slice(0, 7) ? (+s.slice(8)) + '–' + dS(e) : dS(s) + ' – ' + dS(e);
   }
-  /* the day marks of the axis: every day (1 month), the 1st 8th 15th 22nd (3 months), the 1st and 15th (6 months), none (12) */
-  function mpoTicks(w) {
-    var out = [];
-    if (w.n === 12) return out;
-    for (var d = w.from; d < w.to; d = addDays(d, 1)) { var n = +d.slice(8); if (w.n === 1 || (w.n === 3 && n < 29 && (n - 1) % 7 === 0) || (w.n === 6 && (n === 1 || n === 15))) out.push(d); }
-    return out;
+  /* the month lines (and the week lines in a window of 1 or 3 months) behind the bars */
+  function mpdGrid(w) {
+    var h = w.ms.slice(1).map(function (m) { return '<i class="mpd-gl" style="left:' + mpoX(w, m + '-01').toFixed(3) + '%"></i>'; }).join('');
+    if (w.n <= 3) w.ms.forEach(function (m) { ['08', '15', '22'].forEach(function (d) { h += '<i class="mpd-gl wk" style="left:' + mpoX(w, m + '-' + d).toFixed(3) + '%"></i>'; }); });
+    return h;
   }
-  /* the window buttons sit above the table, so they stay in reach while the time line scrolls inside the card on a phone */
-  function mpoBar(w, allOn) {
-    return '<div class="mpo-per"><span class="mpo-pl">ช่วงเวลา</span><span class="mpo-sg" role="group" aria-label="ช่วงเวลา">' + [1, 3, 6, 12].map(function (k) {
+  /* the month names over the list's bars and under the panel's bar: short, with the year on the first and on มกราคม (not
+     read out: the panel's rows carry the dates) */
+  function mpdMonths(w, cls) {
+    return '<span class="' + cls + ' n' + w.n + '" aria-hidden="true">' + w.ms.map(function (m, k) {
+      var mo = +m.slice(5) - 1, l = mpoX(w, m + '-01'), r = mpoX(w, addMonths(m, 1) + '-01');
+      return '<span style="left:' + l.toFixed(3) + '%;width:' + (r - l).toFixed(3) + '%" title="' + TH_M[mo] + ' ' + (+m.slice(0, 4) + 543) + '">' + TH_M[mo] + (k === 0 || mo === 0 ? '<span class="mpd-yy"> ' + mpYY(m + '-01') + '</span>' : '') + '</span>';
+    }).join('') + '</span>';
+  }
+  /* one case's bar in the window: the track and its done part, today's line, the site day and the earliest late due date */
+  function mpdBar(w, c, a, i, big) {
+    var sp = mpoSpan(w, i.s, i.e), td = mpdAt(w, todayIso()), v = visitDate(c), vx = v ? mpdAt(w, v) : null, lt = i.late[0], lx = lt ? mpdAt(w, lt.e) : null;
+    var tip = 'เสร็จ ' + i.done + ' จาก ' + a.length + ' กิจกรรม · ' + mpRange(i.s, i.e), h = mpdGrid(w);
+    h += sp ? '<i class="mpd-trk' + sp.cls + '" style="' + sp.css + '" title="' + esc(tip) + '"><i class="mpd-fil" style="width:' + mpdFill(w, i.s, i.e, mpdUpto(c, a)).toFixed(2) + '%"></i></i>'
+      : '<span class="mpd-out" title="' + esc(tip) + '">' + (i.e < w.from ? 'ก่อนช่วงนี้' : 'หลังช่วงนี้') + ' · ' + mpRange(i.s, i.e) + '</span>';
+    if (td !== null) h += '<i class="mpd-tdy" style="left:' + td.toFixed(3) + '%"></i>';
+    if (vx !== null) h += '<i class="mpd-tk" style="left:' + vx.toFixed(3) + '%" title="' + mpdVisitLbl(c) + ' ' + dL(v) + '"></i>';
+    if (lx !== null) h += '<b class="mpd-bad" aria-hidden="true" style="left:' + lx.toFixed(3) + '%" title="' + esc(i.late.map(function (r) { return r.n + '. ' + MP[r.n - 1] + ' เลยกำหนด ' + (-r.d) + ' วัน'; }).join(' · ')) + '">!</b>';
+    return '<span class="mpd-lane' + (big ? ' big' : '') + '">' + h + '</span>';
+  }
+  /* the activity a case names: the earliest late one, else the next one due; none when all are done or the file is shut */
+  function mpdFocus(i) { return i.late[0] || i.next || null; }
+  function mpdDays(d) { return d < 0 ? 'เลยกำหนด ' + (-d) + ' วัน' : d === 0 ? 'ครบวันนี้' : 'อีก ' + d + ' วัน'; }
+  function mpdIssue(c) {
+    var k = mpLast(c), df = mpDiff(c);
+    return !k ? 'ยังไม่ออก Master Plan' : 'ออก Master Plan ครั้งที่ ' + k.n + ' · ' + dL(k.d) + (df && df.length ? ' · แก้วันหลังออก กิจกรรม ' + mpNums(df) : '');
+  }
+  function mpdRow(c, a, i, w, on) {
+    var f = mpdFocus(i), job = c.job || 'ยังไม่มีเลขที่งาน', nx, nxT, line;
+    if (f) {
+      var x = a[f.n - 1];
+      nx = MP[f.n - 1]; nxT = f.n + '. ' + MP_DOC[f.n - 1] + ' · ' + mpWho(f.n - 1) + ' · ' + mpRange(x.s, x.e);
+      line = '<span class="mpd-du">' + dS(f.e) + '</span><span class="chip ' + (f.d < 0 ? 'late' : f.d <= 7 ? 'y' : 'done') + '">' + mpdDays(f.d) + '</span>';
+    } else {
+      nx = i.st === 'shut' ? 'ปิดแฟ้มแล้ว' : 'ครบทุกกิจกรรมแล้ว'; nxT = nx + ' · ' + mpRange(i.s, i.e);
+      line = '<span class="mpd-du">' + mpRange(i.s, i.e) + '</span>' + (i.st === 'fin' ? '<span class="chip done">เสร็จครบ</span>' : '');
+    }
+    return '<button type="button" class="mpd-r' + (on ? ' on' : '') + '" data-a="mpc" data-v="' + esc(c.id) + '" data-q="' + esc(c.name || '') + '" aria-pressed="' + on + '" aria-controls="mpd-panel" title="' + esc(c.name + ' · ' + job + ' · ' + mpRange(i.s, i.e) + ' · เสร็จ ' + i.done + ' จาก ' + a.length + ' กิจกรรม · ' + mpdIssue(c)) + '">' +
+      '<span class="mpd-cc"><b>' + esc(c.short || c.name) + '</b><small>' + esc(job) + '</small></span>' + mpdBar(w, c, a, i) +
+      '<span class="mpd-nx"><b title="' + esc(nxT) + '">' + esc(nx) + '</b><span>' + line + '</span></span></button>';
+  }
+  /* the panel: the case's facts, its bar, then the four phases with their activities on a rail */
+  function mpdPanel(c, w) {
+    var a = acts(c), i = mpoInfo(c, a), f = mpdFocus(i), st = MPD_ST[i.st], td = todayIso(), shut = closed(c), v = visitDate(c), job = c.job || 'ยังไม่มีเลขที่งาน';
+    var phOf = function (n) { var g = 0; MP_PH.forEach(function (p, k) { if (n >= p[1]) g = k; }); return g; }, cur = f ? phOf(f.n) : -1;
+    var stTip = { late:'มีกิจกรรมที่ยังไม่เสร็จและเลยวันครบกำหนด', soon:'กิจกรรมถัดไปครบกำหนดภายใน 7 วัน', ok:'กิจกรรมถัดไปยังเหลือเวลามากกว่า 7 วัน', fin:'ทำครบทั้ง 16 กิจกรรมแล้ว', shut:'ปิดแฟ้มแล้ว ไม่ติดตามกำหนดอีก' }[i.st];
+    var dueV = f ? dL(f.e) + ' · ' + (f.d < 0 ? 'เลย ' + (-f.d) + ' วัน' : mpdDays(f.d)) : '-', iss = mpdIssue(c);
+    var groups = MP_PH.map(function (p, k) {
+      var from = p[1], to = k < MP_PH.length - 1 ? MP_PH[k + 1][1] - 1 : a.length, s = a[from - 1].s, e = a[from - 1].e, dn = 0, rows = '';
+      for (var n = from; n <= to; n++) {
+        var x = a[n - 1], m = mpSt(c, n), d = mpDays(td, x.e), cl = m === 'done' ? 'done' : !shut && d < 0 ? 'late' : m === 'doing' ? 'doing' : 'plan';
+        var wd = cl === 'done' ? 'เสร็จแล้ว' : cl === 'late' ? 'เลยกำหนด ' + (-d) + ' วัน' : cl === 'doing' ? 'กำลังทำ' : td < x.s ? 'ยังไม่ถึง' : 'ตามแผน';
+        if (x.s < s) s = x.s;
+        if (x.e > e) e = x.e;
+        if (m === 'done') dn++;
+        rows += '<div class="mpd-ar ' + cl + '" title="' + esc(n + '. ' + MP_DOC[n - 1] + ' · ' + mpWho(n - 1) + ' · ' + mpRange(x.s, x.e) + ' · ' + wd) + '"><span class="mpd-sq" aria-hidden="true">' + (cl === 'done' ? ic('check') : cl === 'late' ? '!' : '') + '</span>' +
+          '<b>' + esc(MP[n - 1]) + '</b><span class="mpd-who">' + mpWho(n - 1) + '</span><span class="mpd-dt">' + mpdRng(x.s, x.e) + '</span><span class="mpd-w">' + wd + '</span></div>';
+      }
+      return '<div class="mpd-gh"><span class="mpd-pk" aria-hidden="true"></span><span class="mpd-gt"><b>' + p[0] + '</b>' + (k === cur ? '<span class="chip doing">ตอนนี้</span>' : '') + '</span><span class="mpd-who"></span>' +
+        '<span class="mpd-dt" title="' + mpRange(s, e) + '">' + mpdRng(s, e) + '</span><span class="mpd-gn">เสร็จ ' + dn + ' จาก ' + (to - from + 1) + '</span></div>' + rows;
+    }).join('');
+    return '<section class="card mpd-pn" id="mpd-panel" aria-label="แผนของเคส ' + esc(c.short || c.name) + '"><div class="mpd-ph">' +
+      '<div class="mpd-pt"><div class="mpd-tt"><h2 tabindex="-1" title="' + esc(c.name) + '">' + esc(c.short || c.name) + '</h2><span title="' + esc(job + ' · ' + iss) + '">' + esc(job + ' · ' + iss) + '</span></div>' +
+        '<button type="button" class="btn sm" data-a="mpgo" data-v="' + esc(c.id) + '" title="เปิด Master Plan ของเคสนี้ (แก้วันและออกแผนได้ที่นั่น)">' + ic('chart') + '<span>เปิดในเคส</span></button></div>' +
+      '<div class="mpd-chips"><span class="chip doing">เสร็จ ' + i.done + ' จาก ' + a.length + ' กิจกรรม</span><span class="chip ' + st[0] + '" title="' + stTip + '">' + (i.st === 'late' ? 'เลยกำหนด ' + i.late.length + ' กิจกรรม' : st[1]) + '</span></div>' +
+      '<div class="mpd-fx"><div><span>ช่วงงานตอนนี้</span><b>' + (cur >= 0 ? MP_PH[cur][0] : shut ? 'ปิดแฟ้มแล้ว' : 'ครบทุกช่วง') + '</b></div>' +
+        '<div><span>ครบกำหนดถัดไป</span><b title="' + esc(f ? f.n + '. ' + MP[f.n - 1] + ' · ' + dueV : dueV) + '">' + dueV + '</b></div>' +
+        '<div><span>' + mpdVisitLbl(c) + '</span><b title="' + mpdVisitLbl(c) + ' ' + dL(v) + '">' + dL(v) + '</b></div></div></div>' +
+      '<div class="mpd-pbar">' + mpdBar(w, c, a, i, true) + mpdMonths(w, 'mpd-pmo') + '</div>' +
+      '<div class="mpd-rl"><i class="mpd-spine" aria-hidden="true"></i>' + groups + '</div></section>';
+  }
+  /* the window buttons and the legend, above the list and the panel */
+  function mpdTools(w) {
+    return '<div class="mpd-tools"><span class="mpd-sg" role="group" aria-label="ช่วงเวลา">' + [1, 3, 6, 12].map(function (k) {
         return '<button type="button" data-a="mpw" data-v="n' + k + '" aria-pressed="' + (w.n === k) + '">' + k + ' เดือน</button>'; }).join('') + '</span>' +
-      '<span class="mpo-sg"><button type="button" class="mpo-prev" data-a="mpw" data-v="s-1" title="ย้อนกลับ 1 เดือน" aria-label="ย้อนกลับ 1 เดือน">' + ic('chev') + '</button>' +
+      '<span class="mpd-sg"><button type="button" class="mpd-prev" data-a="mpw" data-v="s-1" title="ย้อนกลับ 1 เดือน" aria-label="ย้อนกลับ 1 เดือน">' + ic('chev') + '</button>' +
       '<button type="button" data-a="mpw" data-v="s0">วันนี้</button>' +
-      '<button type="button" data-a="mpw" data-v="s1" title="ถัดไป 1 เดือน" aria-label="ถัดไป 1 เดือน">' + ic('chev') + '</button></span>' +
-      '<span class="mpo-sg mpo-allg"><button type="button" class="mpo-all" data-a="mpx" data-v="all" aria-pressed="' + allOn + '">' + ic('chev') + '<span class="mpo-al"><span class="on">พับทั้งหมด</span><span class="off">กางทั้งหมด</span></span></button></span></div>';
-  }
-  function mpoHead(w, n, tx, ticks) {
-    var show = tx >= 0 && tx <= 100;
-    var mo = '<div class="mpo-mo">' + w.ms.map(function (m) { return '<span style="left:' + mpoX(w, m + '-01').toFixed(3) + '%">' + TH_M[+m.slice(5) - 1] + ' ' + mpYY(m + '-01') + '</span>'; }).join('') + '</div>';
-    var dy = '<div class="mpo-dy">' + ticks.map(function (d) { var x = (mpDays(w.from, d) + 0.5) / w.days * 100; return show && Math.abs(x - tx) < 3.6 ? '' : '<span style="left:' + x.toFixed(3) + '%">' + (+d.slice(8)) + '</span>'; }).join('') +
-      (show ? '<span class="mpo-td" style="left:' + Math.max(3, Math.min(97, tx)).toFixed(3) + '%">วันนี้</span>' : '') + '</div>';
-    return '<thead><tr><th class="mpo-c">เคส <span class="n">(' + n + ')</span></th><th class="mpo-pg">คืบหน้า</th><th class="mpo-tl">' + mo + dy + '</th></tr></thead>';
+      '<button type="button" data-a="mpw" data-v="s1" title="ถัดไป 1 เดือน" aria-label="ถัดไป 1 เดือน">' + ic('chev') + '</button></span><span class="mpd-sp"></span><span class="mpd-lgs">' +
+      '<span class="mpd-lg"><i class="mpd-sw"></i>เสร็จแล้ว</span><span class="mpd-lg"><i class="mpd-sw lt"></i>ตามแผนที่เหลือ</span><span class="mpd-lg"><i class="mpd-sw now"></i>วันนี้ ' + dS(todayIso()) + '</span>' +
+      '<span class="mpd-lg"><i class="mpd-sw tk"></i>ลงพื้นที่</span><span class="mpd-lg"><b class="mpd-sw bad">!</b>เลยกำหนด</span></span></div>';
   }
   function pageMpo() {
     var every = cases(), years = {};
@@ -8701,81 +8813,58 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     var ys = Object.keys(years).sort().reverse(), yr = ys.indexOf(S.cy) >= 0 ? S.cy : 'all';
     var all = yr === 'all' ? every : every.filter(function (c) { return caseYear(c) === yr; }), open = all.filter(function (c) { return !closed(c); }), shut = all.filter(closed), tab = S.cft || 'open';
     var ysel = ys.length > 1 ? '<div class="subtabs ct-yr" role="tablist" aria-label="ปีของเคส">' + [['all', 'ทุกปี', every.length]].concat(ys.map(function (y) { return [y, 'ปี ' + y, years[y]]; })).map(function (t) {
-      return '<button type="button" role="tab" data-a="cy" data-v="' + t[0] + '" aria-selected="' + (yr === t[0]) + '">' + t[1] + '<span class="n">' + t[2] + '</span></button>';
+      return '<button type="button" role="tab" data-a="cy" data-v="' + t[0] + '" aria-selected="' + (yr === t[0]) + '" aria-label="' + t[1] + ', ' + t[2] + ' เคส">' + t[1] + '<span class="n">' + t[2] + '</span></button>';
     }).join('') + '</div>' : '';
     var tabs = '<div class="ct-bar"><div class="tabs" role="tablist">' + [['open', 'กำลังทำ', open.length, 'play'], ['closed', 'ปิดแฟ้มแล้ว', shut.length, 'archive'], ['all', 'ทั้งหมด', all.length, 'docs']].map(function (t) {
-      return '<button type="button" role="tab" data-a="cft" data-v="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + ic(t[3]) + '<span>' + t[1] + '<span class="n">' + t[2] + '</span></span></button>';
+      return '<button type="button" role="tab" data-a="cft" data-v="' + t[0] + '" aria-selected="' + (tab === t[0]) + '" aria-label="' + t[1] + ', ' + t[2] + ' เคส">' + ic(t[3]) + '<span>' + t[1] + '<span class="n">' + t[2] + '</span></span></button>';
     }).join('') + '</div>';
     var list = (tab === 'closed' ? shut : tab === 'all' ? all : open).slice();
     if (!list.length) return tabs + '<div class="sp"></div>' + ysel + '</div><section class="card pad empty">' + (all.length ? 'ไม่มีเคสในแท็บนี้' : every.length ? 'ไม่มีเคสของปีนี้' : 'ไม่มีเคสที่บทบาทนี้เห็น') + '</section>';
-    var w = mpoWin(), A = {}, I = {}, R = { late:0, soon:1, ok:2, fin:3, shut:4 };
-    list.forEach(function (c) { A[c.id] = acts(c); I[c.id] = mpoInfo(c, A[c.id]); });
+    var w = mpoWin(), A = {}, I = {}, R = { late:0, soon:1, ok:2, fin:3, shut:4 }, n = { late:0, soon:0, ok:0 };
+    list.forEach(function (c) { A[c.id] = acts(c); I[c.id] = mpoInfo(c, A[c.id]); if (n[I[c.id].st] != null) n[I[c.id].st]++; });
     list.sort(function (a, b) { var x = I[a.id], y = I[b.id]; return R[x.st] - R[y.st] || (x.key < y.key ? -1 : x.key > y.key ? 1 : 0) || String(a.short || a.name).localeCompare(String(b.short || b.name), 'th'); });
-    var lateN = 0, soonN = 0;
-    list.forEach(function (c) { if (!closed(c)) { lateN += I[c.id].late.length; soonN += I[c.id].soon; } });
-    var sum = (lateN ? '<span class="chip late mpo-sum" title="กิจกรรมที่ยังไม่เสร็จและเลยวันครบกำหนด">' + ic('alert') + '<span>เลยกำหนด <b>' + lateN + '</b></span></span>' : '') +
-      (soonN ? '<span class="chip y mpo-sum" title="กิจกรรมที่ครบกำหนดภายใน 7 วันนับจากวันนี้">' + ic('clk') + '<span>ต้องตามใน 7 วัน <b>' + soonN + '</b></span></span>' : '');
-    var X = S.mpx || {}, allOn = list.every(function (c) { return X[c.id]; });
-
-    var td = todayIso(), tx = (mpDays(w.from, td) + 0.5) / w.days * 100, now = tx >= 0 && tx <= 100 ? '<b class="mpo-now" style="left:' + tx.toFixed(3) + '%" aria-hidden="true"></b>' : '';
-    var ticks = mpoTicks(w), lines = ticks.filter(function (d) { return d.slice(8) !== '01'; }).map(function (d) { return '<i class="mpo-gl" style="left:' + mpoX(w, d).toFixed(3) + '%"></i>'; }).join('') +
-      w.ms.slice(1).map(function (m) { return '<i class="mpo-gl m" style="left:' + mpoX(w, m + '-01').toFixed(3) + '%"></i>'; }).join('');
-    var rows = list.map(function (c) {
-      var a = A[c.id], i = I[c.id], on = !!X[c.id], last = mpLast(c), df = mpDiff(c), sp = mpoSpan(w, i.s, i.e), pct = Math.round(i.done / a.length * 100);
-      var iss = !last ? 'ยังไม่ออก Master Plan' : 'ออก Master Plan ครั้งที่ ' + last.n + ' · ' + dL(last.d) + (df && df.length ? ' · แก้วันหลังออก กิจกรรม ' + mpNums(df) : '');
-      var lane = sp ? '<i class="mpo-pb' + sp.cls + '" style="' + sp.css + '"><i class="mpo-pf" style="width:' + mpoFill(w, i.s, i.e, i.done / a.length).toFixed(2) + '%"></i></i>' : '<span class="mpo-out">' + mpRange(i.s, i.e) + '</span>';
-      if (sp) {
-        var by = {}, ds = [];
-        i.late.forEach(function (r) { if (!by[r.e]) { by[r.e] = []; ds.push(r.e); } by[r.e].push(r); });
-        ds.forEach(function (e) { lane += mpoMark(w, by[e], 'late'); });
-        if (i.next) lane += mpoMark(w, i.nextAll, 'next');
-      }
-      return '<tr class="click mpo-r" data-a="mpx" data-v="' + c.id + '" aria-expanded="' + on + '" title="' + esc(c.name + ' · ' + (c.job || 'ยังไม่มีเลขที่งาน') + ' · ' + mpRange(i.s, i.e) + ' · เสร็จ ' + i.done + ' จาก ' + a.length + ' กิจกรรม · ' + iss) + '">' +
-        '<td class="mpo-c"><div class="mpo-cd"><b>' + esc(c.short || c.name) + '</b><span class="mpo-tg" aria-hidden="true">' + ic('chev') + '</span>' +
-          '<div class="mpo-cm"><span class="mpo-job" title="' + esc(c.job || '') + '">' + esc(c.job || 'ยังไม่มีเลขที่งาน') + '</span>' + mpoState(i) + '<b class="mpo-pcm">' + pct + '%</b></div></div></td>' +
-        '<td class="mpo-pg"><b>' + pct + '%</b></td>' +
-        '<td class="mpo-tl"><div class="mpo-lane">' + lines + lane + now + '</div></td></tr>' + mpoActs(c, a, on, w, lines, now);
+    var sum = [['late', 'alert', 'เคสที่มีกิจกรรมเลยวันครบกำหนด'], ['soon', 'clk', 'เคสที่กิจกรรมถัดไปครบกำหนดภายใน 7 วัน'], ['ok', 'check', 'เคสที่กิจกรรมถัดไปยังเหลือเวลามากกว่า 7 วัน']].map(function (x) {
+      return n[x[0]] ? '<span class="chip ' + MPD_ST[x[0]][0] + ' ct-sum mpd-sum" title="' + x[2] + '">' + ic(x[1]) + '<span>' + MPD_ST[x[0]][1] + ' <b>' + n[x[0]] + '</b></span></span>' : '';
     }).join('');
-    var lg = '<div class="mpo-lg"><span><i class="mpo-sw"></i>เสร็จแล้ว</span><span><i class="mpo-sw lt"></i>ยังเหลือ</span><span><b class="mpo-mk late">!</b>เลยกำหนด</span>' +
-      '<span><b class="mpo-mk next"></b>ครบกำหนดถัดไป</span><span><b class="mpo-nw"></b>วันนี้</span><span class="mpo-hint">กดเคสเพื่อกางดู 16 กิจกรรม · กดกิจกรรมเพื่อเปิด Master Plan ของเคส</span></div>';
-    return tabs + sum + '<div class="sp"></div>' + ysel + '</div><section class="card mpo-card">' + mpoBar(w, allOn) + '<div class="mpo-w"><table class="t mpo" style="--mpo-min:' + { 1:760, 3:500, 6:600, 12:720 }[w.n] + 'px">' +
-      '<colgroup><col class="mpo-c1"><col class="mpo-c2"><col></colgroup>' + mpoHead(w, list.length, tx, ticks) + '<tbody>' + rows + '</tbody></table></div>' + lg + '</section>';
+    var pick = list.filter(function (c) { return c.id === S.mpc; })[0] || list[0];
+    return tabs + sum + '<div class="sp"></div>' + ysel + '</div>' + mpdTools(w) + '<div class="mpd"><section class="card mpd-list" aria-label="รายการเคส">' +
+      '<div class="mpd-lhd" aria-hidden="true"><span>เคส <span class="n">(' + list.length + ')</span></span>' + mpdMonths(w, 'mpd-mo') + '<span>ขั้นถัดไป · ครบกำหนด</span></div>' +
+      list.map(function (c) { return mpdRow(c, A[c.id], I[c.id], w, c === pick); }).join('') + '</section>' + mpdPanel(pick, w) +
+      '<span class="sr-only" id="mpd-say" aria-live="polite"></span></div>';
   }
-  /* the 16 activities under a case row: shown while the row is open (S.mpx), drawn in the same window as the row; a
-     click opens the case's Master Plan tab (13/11/2569) */
-  function mpoActs(c, a, on, w, lines, now) {
-    var td = todayIso(), shut = closed(c);
-    return a.map(function (x, j) {
-      var n = j + 1, s = mpSt(c, n), d = mpDays(td, x.e), late = !shut && s !== 'done' && d < 0, cut = n > 1 && MP_PH.some(function (p) { return p[1] === n; }), sp = mpoSpan(w, x.s, x.e);
-      var cl = s === 'done' ? 'done' : late ? 'late' : s === 'doing' ? 'doing' : 'plan', tx = s === 'done' ? 'เสร็จแล้ว' : late ? 'เลย ' + (-d) + ' วัน' : s === 'doing' ? 'กำลังทำ' : 'ตามแผน';
-      return '<tr class="click mpo-a' + (cut ? ' mpo-ph' : '') + '" data-c="' + c.id + '" data-a="mpgo" data-v="' + c.id + '"' + (on ? '' : ' hidden') + ' title="' + esc(n + '. ' + MP[j] + ' · ' + mpRange(x.s, x.e) + ' · ' + tx) + '">' +
-        '<td class="mpo-c"><div class="mpo-an"><span class="mpo-n">' + n + '</span><span class="mpo-at">' + esc(MP[j]) + '</span><span class="mpo-ssm ' + cl + '">' + tx + '</span></div></td>' +
-        '<td class="mpo-pg"><span class="mpo-ss ' + cl + '">' + tx + '</span></td>' +
-        '<td class="mpo-tl"><div class="mpo-lane">' + lines + (sp ? '<i class="mpo-ab ' + cl + sp.cls + '" style="' + sp.css + '"></i>' : '<span class="mpo-out">' + mpRange(x.s, x.e) + '</span>') + now + '</div></td></tr>';
-    }).join('');
+  /* a pick: only the panel is drawn again and the rows change their mark, so the list and the page stay where they are.
+     When the panel sits under the list (a narrow window) and is out of sight: a click or a tap brings it into view; Enter
+     or Space on a row brings it into view and moves the focus to its heading, so the focus is where the eyes are; the up
+     and down arrows only walk the list and leave the page alone (how: '' pointer, 'key' Enter or Space, 'walk' arrows) */
+  function mpdPick(v, how) {
+    var c = caseById(v), pn = document.getElementById('mpd-panel');
+    if (!c || !pn) return;
+    S.mpc = v;
+    MO.pick.mpc = v;   // so the next redraw does not take this pick for a new one and pop the row (37-motion-dark-mode.js)
+    [].forEach.call(document.querySelectorAll('.main .mpd-r'), function (r) { var on = r.getAttribute('data-v') === v; r.classList.toggle('on', on); r.setAttribute('aria-pressed', on); });
+    pn.outerHTML = mpdPanel(c, mpoWin());
+    var say = document.getElementById('mpd-say'), np = document.getElementById('mpd-panel'), b = np.getBoundingClientRect();
+    if (say) say.textContent = 'แผนของ ' + (c.short || c.name);
+    if (how !== 'walk' && getComputedStyle(np).position !== 'sticky' && (b.top > window.innerHeight - 96 || b.bottom < 0)) {
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (how === 'key') np.querySelector('h2').focus({ preventScroll:true });
+      np.scrollIntoView({ block:'start', behavior:calm ? 'auto' : 'smooth' });
+    }
   }
-  /* open or close one case row (v = case id) or every row (v = 'all') in place, without a redraw: the page and the time
-     line stay where they are */
-  function mpoFold(v) {
-    var X = S.mpx = S.mpx || {}, rows = [].slice.call(document.querySelectorAll('.main tr.mpo-r')), isOn = function (r) { return !!X[r.getAttribute('data-v')]; };
-    if (v === 'all') { var to = !rows.every(isOn); rows.forEach(function (r) { X[r.getAttribute('data-v')] = to; }); } else X[v] = !X[v];
-    rows.forEach(function (r) { var id = r.getAttribute('data-v'), on = isOn(r); r.setAttribute('aria-expanded', on);
-      [].forEach.call(document.querySelectorAll('.main tr.mpo-a[data-c="' + id + '"]'), function (x) { x.hidden = !on; }); });
-    var b = document.querySelector('.main .mpo-all'), all = rows.every(isOn);
-    if (b) b.setAttribute('aria-pressed', all);   // both labels are in the button, so its width never changes
-  }
+  /* up and down arrows walk the list like a list box: the next shown row takes the focus and its plan, and the page only
+     moves as far as the browser needs to keep that row in sight */
+  document.addEventListener('keydown', function (e) {
+    var r = e.target && e.target.closest ? e.target.closest('.main .mpd-r') : null;
+    if (!r || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || e.altKey || e.ctrlKey || e.metaKey) return;
+    var l = [].filter.call(document.querySelectorAll('.main .mpd-r'), function (x) { return x.style.display !== 'none'; }), k = l.indexOf(r) + (e.key === 'ArrowDown' ? 1 : -1);
+    if (k < 0 || k >= l.length) return;
+    e.preventDefault(); l[k].focus(); mpdPick(l[k].getAttribute('data-v'), 'walk');
+  });
   /* the window buttons: n1, n3, n6, n12 pick its length (back on today); s-1 and s1 move it a month; s0 brings it back */
   function mpoWinSet(v) {
-    var o = S.mpw = S.mpw || { n:3, sh:0 };
+    var o = S.mpw = S.mpw || { n:6, sh:0 };
     if (v.charAt(0) === 'n') { o.n = +v.slice(1); o.sh = 0; } else { var k = +v.slice(1); o.sh = k ? (o.sh || 0) + k : 0; }
-    render();
-  }
-  /* after each draw (moAfter): the time line opens with today in view; it scrolls inside its card, never the page */
-  function mpoAfter() {
-    var w = document.querySelector('.main .mpo-w'), n = w && w.querySelector('tbody .mpo-now'), c = w && w.querySelector('tbody td.mpo-c');
-    if (!n || !c) return;
-    var wr = w.getBoundingClientRect(), x = n.getBoundingClientRect().left - wr.left + w.scrollLeft, fix = c.getBoundingClientRect().width;
-    if (x - w.scrollLeft > w.clientWidth - 24) w.scrollLeft = Math.max(0, x - fix - (w.clientWidth - fix) * 0.6);
+    render(); focusBack('mpw', v);
   }
   /* ---------- design trial 10/11/2569: documents dropped into the document page. The file goes with the F-GCC-47
      request; the document controller gives the code as before; at publish an external PDF gets the GCC cover (as on
