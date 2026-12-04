@@ -4308,6 +4308,8 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
       return null;
     }
     function nextCell(tc) { var s = tc.nextSibling; while (s && !(s.namespaceURI === W_NS && s.localName === 'tc')) s = s.nextSibling; return s; }
+    // a gap column between two halves of a table (160 twips in the F-GCC-24-01 signer's block): under 1 cm, no value goes in it
+    function gapCell(tc) { var pr = kids(tc, 'tcPr')[0], w = pr && kids(pr, 'tcW')[0], ty = w && w.getAttributeNS(W_NS, 'type'); return !!w && (!ty || ty === 'dxa') && +w.getAttributeNS(W_NS, 'w') < 567; }
     function boxes() { return all(body, 'sdt').filter(function (s) { var pr = kids(s, 'sdtPr')[0]; return pr && pr.getElementsByTagNameNS(W14_NS, 'checkbox').length; }); }
     function boxAfterText(s) {
       var t = '', n = s.nextSibling;
@@ -4354,14 +4356,14 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
       rows:function (tbl) { return kids(tbl, 'tr'); },
       cellsOf:function (tr) { return kids(tr, 'tc'); },
       cell:function (t, r, c) { var T = X.tables()[t], R = T && kids(T, 'tr')[r]; return R ? kids(R, 'tc')[c] || null : null; },
-      /* a labelled field: value on the empty line under the label, else in the next empty cell, else after the label */
+      /* a labelled field: value on the empty line under the label, else in the next empty cell (not a narrow gap column), else after the label */
       field:function (label, val, nth, o) {
         if (val == null || val === '') return false;
         var L = norm(label), n = 0, cs = cells();
         for (var i = 0; i < cs.length; i++) {
           var ps = kids(cs[i], 'p'); if (!ps.length || norm(txt(ps[0])) !== L || ++n !== (nth || 1)) continue;
           if (ps[1] && !txt(ps[1])) { setText(ps[1], val, o); return true; }
-          var nx = nextCell(cs[i]); if (nx && !txt(nx)) { setText(nx, val, o); return true; }
+          var nx = nextCell(cs[i]); if (nx && !txt(nx) && !gapCell(nx)) { setText(nx, val, o); return true; }
           X.append(ps[0], ' ' + val); return true;
         }
         return false;
