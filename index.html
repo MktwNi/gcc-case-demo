@@ -8738,7 +8738,7 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
   function ibxItems() {
     var out = [], cl = isClient(S.role), nv = navs();
     /* the admin's first group (04/12/2569): a role that no open account holds, where the nearest case needs it (roleGapItems
-       in 61-ready.js; empty unless the person holds the admin right on the app page); a row opens the people page */
+       in 61-ready.js; empty unless the person holds the admin right on the app page and works in the main role); a row opens the people page */
     if (!cl) roleGapItems().forEach(function (x) {
       out.push({ g:'role', ic:'people', t:'เพิ่มบทบาท ' + role(x.k)[1], du:'', a:'ibxusr', v:x.k,
         s:x.dist ? 'ต้องใช้ที่ขั้น ' + x.sid + ' · ' + x.cases + ' เคส' : x.stuck + ' เคสติดอยู่ที่ขั้น ' + x.at.join(', '),
@@ -10128,9 +10128,10 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
      from the current one on asks for the roles of stepRoles (an approval step: rdyNeed, its box's open lines). dist 0 when the step can be worked now (from the current step
      up to the next approval, lockOf), else how many steps after the current one. Per role: the nearest step (dist, then
      step order, then its place in stepRoles), stuck = the cases held up now and the steps they wait at, cases = every case
-     that needs the role. [] unless the person holds the admin right on the app page */
+     that needs the role. [] unless the person holds the admin right on the app page and works in the main role: in an
+     extra role the envelope and the home card count only that role's work (04/12/2569, "แก้ก่อนปล่อย ลงระบบ") */
   function roleGapItems() {
-    if (!APP_ON || !apAdm() || !STAFF_ROLES.some(function (k) { return roleHas(k) === false; })) return [];
+    if (!APP_ON || !apAdm() || S.role !== ME.role || !STAFF_ROLES.some(function (k) { return roleHas(k) === false; })) return [];
     var by = {}, L = [], has = {};
     function gap(k) { if (!(k in has)) has[k] = roleHas(k) === false; return has[k]; }   // once per role, not per step
     DB.cases.forEach(function (c) {
