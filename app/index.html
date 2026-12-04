@@ -1297,10 +1297,8 @@ input.dch-in,.f input.dch-in{position:absolute;bottom:0;left:0;width:1px;height:
 /* the case list picks a year next to its tabs */
 .ct-bar .ct-yr{flex:none;margin:0 0 8px}
 .ct-yr .n{margin-left:5px;color:var(--mut);font-size:12px}
-/* the step panel names who does the step by small role badges (the full name is the tooltip), not by words */
+/* the step panel's meta row: its items on one line, wrapping between them (words since 04/12/2569, 19-ready.css) */
 .ph .meta{display:flex;flex-wrap:wrap;align-items:center}
-.ph .meta .who{display:inline-flex;gap:3px;margin-right:8px}
-.ph .meta .who .av{width:22px;height:22px;border:0;font-size:9.5px;letter-spacing:0}
 /* picking a step: the white card slides to the new row (the row keeps no card of its own until the slide ends), then
    the step's panel eases in; another tab inside the panel eases only the panel body */
 .tl-ink{position:absolute;top:0;z-index:0;border-radius:12px;background:#fff;box-shadow:0 12px 26px -14px rgba(15,30,61,.38),0 0 0 1px var(--line);pointer-events:none;
@@ -2085,6 +2083,57 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
 .sgn-acc .sgn-img{max-height:60px}
 .topbar>.tb-sgn{padding:0;font-family:inherit;line-height:1;cursor:pointer}
 @media (max-width:560px){.sgn-box{flex-wrap:wrap}.sgn-line{min-width:0;width:100%}}
+/* before an approval (61-ready.js): the step's meta row with its approver, and the box of what approve checks */
+/* the meta row under the step title (แบบ 1, 04/12/2569): ผู้ทำ … · ผู้อนุมัติ … · กำหนดตามแผน …, words only. Each item stays
+   whole and the row wraps between items. Every item starts with its dot; the row reaches 21px left of its column with that
+   strip cut off, so neither the first dot nor a dot starting a wrapped line is seen (top, right and bottom are not cut) */
+.ph .mi-row{margin-left:-21px;clip-path:inset(-8px -8px -8px 21px)}
+.ph .mi-row .mi{white-space:nowrap;color:var(--mut)}
+.ph .mi-row .mi::before{content:'·';content:'·' / '';display:inline-block;width:21px;text-align:center;color:var(--mut)}
+.ph .mi-row .mi b{font-weight:600;color:var(--ink)}
+.rdy{border:1px solid var(--line);border-radius:14px;background:var(--frame);padding:12px 14px 6px;margin:0 0 14px}
+.rdy-h{display:flex;align-items:center;gap:14px;margin:0 0 4px;white-space:nowrap;font-size:14px}
+.rdy-h b{font-weight:600;color:var(--ink);font-size:14.5px}
+.rdy-h .rdy-ap{color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rdy-h .rdy-ap em{font-style:normal;font-weight:600;color:var(--ink)}
+.rdy-h .n{margin-left:auto;color:var(--mut);font-size:13px}
+.rdy-l{list-style:none;margin:0;padding:0}
+.rdy-l li{display:grid;grid-template-columns:18px minmax(0,1fr) 120px 86px;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--divider);font-size:13.5px}
+.rdy-l li:first-child{border-top:0}
+.rdy-l i{display:block;width:18px;height:6px;border-radius:2px;background:var(--rail)}
+.rdy-l li.ok i{background:var(--ok)}
+.rdy-l li.bad i{background:var(--bad)}
+.rdy-l .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.rdy-l .w{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.rdy-l .s{justify-self:end}
+.rdy-l .w b{font-weight:600;color:var(--ink)}
+/* the first line at 1.3 (design ข): the name and เปลี่ยน in the line, the controls on a row of their own under it */
+.rdy-l li.rdy-asg{row-gap:6px}
+.rdy-l .t.rdy-tx{display:flex;align-items:center;gap:6px}
+.rdy-l .t.rdy-tx>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rdy-l .rdy-nm{color:var(--ink-2)}
+.rdy-l .t.rdy-tx .link{flex:none}
+.rdy-l .rdy-x{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.rdy-l .rdy-x select{height:32px;min-width:0;max-width:240px;padding:0 8px;border:1px solid var(--field);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px}
+.rdy-fix{display:flex;align-items:center;gap:10px;margin:4px 0 8px;padding:9px 12px;border-radius:12px;background:var(--bad-bg);color:var(--bad);font-size:13.5px}
+.rdy-fix .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdy-fix .t b{font-weight:600}
+.rdy-fix .btn{flex:none}
+.rdy-fix.warn{background:var(--warn-bg);color:var(--warn)}
+.rdy-fix.rdy-sw{background:var(--neutral-bg);color:var(--ink)}   /* where to go on: the role to switch to, not a state */
+.rdy-ask{flex:none;white-space:nowrap;color:var(--mut);font-size:12.5px}
+@media (max-width:760px){
+  .rdy{padding:10px 12px 4px}
+  .rdy-h{flex-wrap:wrap;gap:2px 12px}
+  .rdy-l li{grid-template-columns:14px minmax(0,1fr) auto;gap:10px}
+  .rdy-l i{width:14px}
+  .rdy-l .w{display:none}
+  .rdy-fix{flex-wrap:wrap}
+  .rdy-fix .t{flex:1 1 100%;white-space:normal}   /* on a phone the line to fix says it all, as the notes do; its buttons go under it */
+  .rdy-h .rdy-ap.two{white-space:normal}           /* the role in use and the approver: two whole parts, the second under the first */
+  .rdy-h .rdy-ap.two>span{white-space:nowrap}      /* (the approver alone keeps one line, cut with an ellipsis) */
+  .rdy-l .t.rdy-tx{flex-wrap:wrap;row-gap:2px}     /* line 1 at 1.3: the name and เปลี่ยน go under the words instead of both being cut */
+}
 /* ---------- the app page only: sign-in, who is signed in, saving, accounts and invitations ---------- */
 .ap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:32px 16px}
 .ap-card{width:100%;max-width:420px;padding:28px 28px 24px;border-radius:24px;box-shadow:0 24px 48px -28px rgba(15,30,61,.45),0 0 0 1px var(--line)}
@@ -2408,14 +2457,20 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     return { rows:rows, blank:blank, tot:tot, cov:cov, miss:rows.filter(function (x) { return x.p >= 5 && !x.r.k; }) };
   }
   function paretoOk(c) { var p = pareto(c); return p.rows.length > 0 && !p.miss.length && Object.keys(p.cov).every(function (k) { return p.cov[k] >= 80; }); }
-  function teamCheck(c) {
+  /* the team checks of 1.6 in order: { t: the line in the box before approval (61-ready.js), ok, msg: why it fails,
+     kind 'remove' with name: the person who must come off }; teamCheck gives the first failing one, as approve did before */
+  function teamChecks(c) {
     var irs = c.team.filter(function (m) { return m.r === 'ผู้ทบทวนอิสระ' && m.n; }), names = vteam(c).map(function (m) { return m.n; });
-    if (!c.team.some(function (m) { return m.r === 'หัวหน้าผู้ทวนสอบ' && m.n; })) return 'ยังไม่มีหัวหน้าผู้ทวนสอบ';
-    if (irs.length !== 1) return 'ต้องมีผู้ทบทวนอิสระ 1 คน';
-    if (names.indexOf(irs[0].n) >= 0) return 'ผู้ทบทวนอิสระต้องไม่อยู่ในคณะผู้ทวนสอบ';
+    var both = irs.length === 1 && names.indexOf(irs[0].n) >= 0;
     var miss = c.team.filter(function (m) { return m.n && !(m.f08 && m.f09); }).map(function (m) { return m.n; });
-    return miss.length ? 'ยังไม่มี F-GCC-08 หรือ F-GCC-09 ของ ' + miss.join(', ') : '';
+    return [
+      { t:'มีหัวหน้าผู้ทวนสอบในทีม', ok:c.team.some(function (m) { return m.r === 'หัวหน้าผู้ทวนสอบ' && m.n; }), msg:'ยังไม่มีหัวหน้าผู้ทวนสอบ', kind:'' },
+      { t:'มีผู้ทบทวนอิสระ 1 คน', ok:irs.length === 1, msg:'ต้องมีผู้ทบทวนอิสระ 1 คน', kind:'' },
+      { t:'ผู้ทบทวนอิสระไม่อยู่ในทีม', ok:!both, msg:'ผู้ทบทวนอิสระต้องไม่อยู่ในคณะผู้ทวนสอบ', kind:'remove', name:both ? irs[0].n : '' },
+      { t:'ทุกคนในทีมมี F-GCC-08 และ F-GCC-09', ok:!miss.length, msg:'ยังไม่มี F-GCC-08 หรือ F-GCC-09 ของ ' + miss.join(', '), kind:'' }
+    ];
   }
+  function teamCheck(c) { var f = teamChecks(c).filter(function (x) { return !x.ok; })[0]; return f ? f.msg : ''; }
   /* F-GCC-41 general items 5 and 6 are checked against the team and the plan approver */
   function f41g(c, i) { var irn = irName(c); if (i === 4) return vteam(c).some(function (m) { return m.n === irn; }) ? 'n' : 'y'; if (i === 5) return lead(c) === irn ? 'n' : 'y'; return ((c.f41 || {}).g || {})[i]; }
   function opTxt(c) { var o = F41_OP.filter(function (x) { return x[0] === (c.f41 || {}).op; })[0]; return o ? o[1] : 'รอผู้ทบทวนอิสระตัดสิน'; }
@@ -2436,7 +2491,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   function teamView(c, edit) {
     var why = teamCheck(c);
     var h = why ? note('alert', 'อนุมัติไม่ได้: ' + esc(why), 'warn') : note('check', 'คณะครบ ทุกคนมี F-GCC-08 และ F-GCC-09 และผู้ทบทวนอิสระไม่อยู่ในคณะ', 'okn');
-    h += '<table class="ft"><thead><tr><th>ชื่อ-นามสกุล</th><th style="width:170px">บทบาท</th><th>ความสามารถ (สาขา)</th><th style="width:110px">ภายใน/ภายนอก</th><th class="c" style="width:76px">F-GCC-08</th><th class="c" style="width:76px">F-GCC-09</th></tr></thead><tbody>' +
+    h += '<table class="ft" id="teamT"><thead><tr><th>ชื่อ-นามสกุล</th><th style="width:170px">บทบาท</th><th>ความสามารถ (สาขา)</th><th style="width:110px">ภายใน/ภายนอก</th><th class="c" style="width:76px">F-GCC-08</th><th class="c" style="width:76px">F-GCC-09</th></tr></thead><tbody>' +
       c.team.map(function (m, i) { var p = 'team.' + i + '.'; return '<tr><td>' + cell(c, p + 'n', !edit, 'rc') + '</td><td>' + sel(c, p + 'r', TEAM_ROLES, !edit) + '</td><td>' + cell(c, p + 'comp', !edit) + '</td><td>' + sel(c, p + 'ext', ['ภายใน', 'ภายนอก'], !edit) + '</td><td class="c">' + box(c, p + 'f08', !edit) + '</td><td class="c">' + box(c, p + 'f09', !edit) + '</td></tr>'; }).join('') + '</tbody></table>';
     if (edit) h += addBtn('team', 'เพิ่มคน');
     return h + '<div style="margin-top:12px">' + note('info', 'รายชื่อนี้ไปลง F-GCC-32 และใช้ตรวจข้อ 5 และ 6 ของ F-GCC-41 ให้เอง คนนอกส่ง F-GCC-09 ก่อนวันตรวจอย่างน้อย 7 วันทำการ (P-GCC-04)') + '</div>';
@@ -5350,39 +5405,58 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     F24_MD.forEach(function (x, i) { if (!(f.md && f.md['q' + i])) m.push('4.' + (i + 1) + ' ' + x[1]); });
     return m;
   }
-  function gateBlock(c, g) {
-    var off = ofsGate(c, g);
-    if (off.length && !(c.ofsOk || {})[g]) return 'อนุมัติไม่ได้: ยังไม่ได้ยืนยันว่าตรวจไฟล์ที่ทำนอกระบบของขั้น ' + off.join(', ') + ' แล้ว';
-    if (g === 1 && c.rev.decision !== 'accept') return 'อนุมัติไม่ได้: ผลการทบทวนยังไม่ได้เลือก "รับคำขอ"';
-    if (g === 1 && !ofs(c, '1.3') && !f77Done(c)) return 'อนุมัติไม่ได้: ยังไม่ได้ประเมิน Manday ครบ 4 ปัจจัยใน F-GCC-77';
-    if (g === 2 && !c.f26.lvOk) return 'อนุมัติไม่ได้: หัวหน้าผู้ทวนสอบยังไม่ได้ยืนยันความถูกต้องของ F-GCC-26';
-    if (g === 2 && !(c.f26.client && c.f26.md)) return 'อนุมัติไม่ได้: ข้อตกลงยังลงนามไม่ครบสองฝ่าย';
-    if (g === 3 && !ofs(c, '1.6')) { var tw = teamCheck(c); if (tw) return 'อนุมัติไม่ได้: ' + tw; }
+  /* what an approval step (gate g) needs, in the order approve reads it: { t: the line in the box before approval (61-ready.js),
+     who: the role that does it, ok, msg: what approve says while it is not done, kind 'remove' with name: the person who must
+     come off }. gateBlock gives the first failing msg, word for word what approve said before the box (tests: steps 8.1). */
+  function gateChecks(c, g) {
+    var L = [], N = 'อนุมัติไม่ได้: ', off = ofsGate(c, g);
+    function add(t, who, ok, msg, kind, name) { L.push({ t:t, who:who, ok:!!ok, msg:msg, kind:kind || '', name:name || '' }); }
+    /* who does a line under the rules in force (rulesApply, page สิทธิ์ผู้ใช้): the team lines, at 1.6 and at 4.2, whoever works
+       the team at 1.6; a line named for a role that no longer works the step goes to the step's first worker (04/12/2569) */
+    var gst = STEPS.filter(function (x) { return x[5] === g; })[0], tw = stepById('1.6')[8][0];
+    function by(k) { var w = gst ? gst[8].filter(function (x) { return x !== 'client'; }) : []; return !w.length || w.indexOf(k) >= 0 ? k : w[0]; }
+    if (off.length) add('ยืนยันว่าตรวจไฟล์ที่ทำนอกระบบของขั้น ' + off.join(', ') + ' แล้ว', GATE_BY[g], (c.ofsOk || {})[g], N + 'ยังไม่ได้ยืนยันว่าตรวจไฟล์ที่ทำนอกระบบของขั้น ' + off.join(', ') + ' แล้ว');
+    if (g === 1) {
+      add('ทบทวนคำขอ แล้วเลือก “รับคำขอ”', by('lv'), (c.rev || {}).decision === 'accept', N + 'ผลการทบทวนยังไม่ได้เลือก "รับคำขอ"');
+      if (!ofs(c, '1.3')) add('ประเมิน Manday ครบ 4 ปัจจัย', by('lv'), f77Done(c), N + 'ยังไม่ได้ประเมิน Manday ครบ 4 ปัจจัยใน F-GCC-77');
+    }
+    if (g === 2) {
+      var f26 = c.f26 || {};
+      add('หัวหน้าผู้ทวนสอบยืนยันความถูกต้องของ F-GCC-26', by('lv'), f26.lvOk, N + 'หัวหน้าผู้ทวนสอบยังไม่ได้ยืนยันความถูกต้องของ F-GCC-26');
+      add('ข้อตกลงลงนามครบสองฝ่าย', by('sales'), f26.client && f26.md, N + 'ข้อตกลงยังลงนามไม่ครบสองฝ่าย');
+    }
+    if (g === 3 && !ofs(c, '1.6')) teamChecks(c).forEach(function (x) { add(x.t, tw, x.ok, N + x.msg, x.kind, x.name); });
     if (g === 4) {
-      var rk4 = c.f31.risk || {};
-      if (!ofs(c, '2.2') && !(rk4.ir && rk4.cr && rk4.adr)) return 'อนุมัติไม่ได้: SARA ยังไม่มีคะแนนความเสี่ยงครบ (F-GCC-31)';
-      if (!ofs(c, '2.2') && !paretoOk(c)) return 'อนุมัติไม่ได้: ตาราง ก. ยังไม่ผ่านเกณฑ์ร้อยละ 5 และสะสมร้อยละ 80 ทุก Scope';
-      if (c.gate.some(function (v) { return !v; })) return 'อนุมัติไม่ได้: Gate Review ยังไม่ครบ 5 ข้อ';
+      if (!ofs(c, '2.2')) {
+        var rk4 = (c.f31 || {}).risk || {};
+        add('SARA มีคะแนนความเสี่ยงครบ (F-GCC-31)', by('lv'), rk4.ir && rk4.cr && rk4.adr, N + 'SARA ยังไม่มีคะแนนความเสี่ยงครบ (F-GCC-31)');
+        add('ตาราง ก. ผ่านเกณฑ์ร้อยละ 5 และสะสมร้อยละ 80 ทุก Scope', by('lv'), paretoOk(c), N + 'ตาราง ก. ยังไม่ผ่านเกณฑ์ร้อยละ 5 และสะสมร้อยละ 80 ทุก Scope');
+      }
+      add('Gate Review ครบ 5 ข้อ', by('lv'), !(c.gate || []).some(function (v) { return !v; }), N + 'Gate Review ยังไม่ครบ 5 ข้อ');
     }
     if (g === 5) {
-      if (!ofs(c, '3.2')) { var ob = onsiteBlock(c); if (ob) return 'อนุมัติไม่ได้: ' + ob; }
-      if (!ofs(c, '3.3') && !c.f36.ackN) return 'อนุมัติไม่ได้: ยังไม่มีชื่อผู้มีอำนาจของลูกค้าที่ลงนามรับทราบสิ่งที่พบ';
-      if (EOT7.some(function (x, i) { return !c.eot[i]; })) return 'อนุมัติไม่ได้: End-of-Task Review ยังไม่ครบ 7 ข้อ';
+      if (!ofs(c, '3.2')) { var ob = onsiteBlock(c); add('งานหน้างานครบ' + (ob ? ': ' + ob : ''), by('lv'), !ob, N + ob); }
+      if (!ofs(c, '3.3')) add('มีชื่อผู้มีอำนาจของลูกค้าที่ลงนามรับทราบสิ่งที่พบ', by('lv'), (c.f36 || {}).ackN, N + 'ยังไม่มีชื่อผู้มีอำนาจของลูกค้าที่ลงนามรับทราบสิ่งที่พบ');
+      add('End-of-Task Review ครบ 7 ข้อ', by('lv'), !EOT7.some(function (x, i) { return !(c.eot || {})[i]; }), N + 'End-of-Task Review ยังไม่ครบ 7 ข้อ');
     }
-    if (g === 6 && !ofs(c, '3.5') && c.findings.some(function (f) { return f.type !== 'OBS' && !isClosed(f); })) return 'อนุมัติไม่ได้: ยังมี NC MMS หรือ MIS ที่ยังไม่ปิด';
+    if (g === 6 && !ofs(c, '3.5')) add('NC MMS และ MIS ปิดครบ', by('lv'), !(c.findings || []).some(function (f) { return f.type !== 'OBS' && !isClosed(f); }), N + 'ยังมี NC MMS หรือ MIS ที่ยังไม่ปิด');
     if (g === 7) {
       var f41 = c.f41 || {};
       if (!ofs(c, '4.2')) {
-        var bad = [0, 1, 2, 3, 4, 5].filter(function (i) { return f41g(c, i) !== 'y'; });
-        if (bad.length) return 'อนุมัติไม่ได้: ข้อมูลทั่วไปของผู้ทบทวนอิสระยังไม่ครบ ข้อ ' + bad.map(function (i) { return i + 1; }).join(', ');
-        if (F41_SUM.some(function (x, i) { return !(f41.sum || {})[i]; })) return 'อนุมัติไม่ได้: สรุปผลการทบทวนยังไม่ครบ 4 ข้อ';
+        var gy = [0, 1, 2, 3, 4, 5].map(function (i) { return f41g(c, i) === 'y'; }), bad = [];
+        gy.forEach(function (y, i) { if (!y) bad.push(i + 1); });
+        var gm = bad.length ? N + 'ข้อมูลทั่วไปของผู้ทบทวนอิสระยังไม่ครบ ข้อ ' + bad.join(', ') : '';   // one message for items 1 to 6, as before
+        add('ข้อมูลทั่วไปของผู้ทบทวนอิสระข้อ 1 ถึง 4 ครบ', by('ir'), gy[0] && gy[1] && gy[2] && gy[3], gm);
+        add('ผู้ทบทวนอิสระไม่อยู่ในทีม', tw, gy[4], gm, 'remove', irName(c));
+        add('ผู้ทบทวนอิสระไม่ใช่หัวหน้าผู้ทวนสอบ', tw, gy[5], gm, 'remove', irName(c));
+        add('สรุปผลการทบทวนครบ 4 ข้อ', by('ir'), !F41_SUM.some(function (x, i) { return !(f41.sum || {})[i]; }), N + 'สรุปผลการทบทวนยังไม่ครบ 4 ข้อ');
       }
-      if (!f41.op) return 'อนุมัติไม่ได้: ยังไม่ได้เลือกชนิดความเห็น';
-      if (f41.op === 'none') return 'อนุมัติไม่ได้: ไม่ยืนยันการอ้างสิทธิ์ จึงออกถ้อยแถลงไม่ได้';
-      if (f41.op !== 'unmod' && !f41.opWhy) return 'อนุมัติไม่ได้: ระบุเหตุผลของชนิดความเห็นก่อน';
+      add('เลือกชนิดความเห็นที่ออกถ้อยแถลงได้', by('ir'), f41.op && f41.op !== 'none', N + (f41.op ? 'ไม่ยืนยันการอ้างสิทธิ์ จึงออกถ้อยแถลงไม่ได้' : 'ยังไม่ได้เลือกชนิดความเห็น'));
+      if (f41.op && f41.op !== 'none' && f41.op !== 'unmod') add('ระบุเหตุผลของชนิดความเห็น', by('ir'), f41.opWhy, N + 'ระบุเหตุผลของชนิดความเห็นก่อน');
     }
-    return '';
+    return L;
   }
+  function gateBlock(c, g) { var f = gateChecks(c, g).filter(function (x) { return !x.ok; })[0]; return f ? f.msg : ''; }
   // opt.dry: only the checks, nothing changes, and the reason the step cannot be done comes back ('' when it can).
   // opt.signed: signed in the system (58-sign.js); for 2.3 and 4.3 that is the written confirmation P-GCC-08 asks for.
   // opt.applied: the server has made the change already (step_sign), so the page follows it without checking again
@@ -7291,7 +7365,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     return tk.out ? CL_REC[st[0]] === rk() : tk.skip ? !!SKIP_OK[st[0]] && skipRole() : false;
   }
   function stepExtra(c, st, s, lk) {
-    var h = st[0] === '1.3' ? asgBox(c) : '';
+    var h = st[0] === '1.3' && !rdyShow(c, st) ? asgBox(c) : '';   // while the box shows, its first line does this (61-ready.js)
     if (st[0] === '1.1' && s !== 'done') h += backNote(c);
     return h + (s === 'done' ? sgnBox(c, st) + markInfo(c, st) : recBox(c, st, s, lk) + back11Box(c, st, s));
   }
@@ -7434,8 +7508,8 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
       '<div class="rec-a">' + (pool.length ? '<select id="asgLv" aria-label="หัวหน้าผู้ทวนสอบ">' + pool.map(function (n) { return '<option' + (n === nm ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="btn sm pri" data-a="asglv">มอบหมาย</button>' : '<span class="rec-no">ยังไม่มีบัญชีหัวหน้าผู้ทวนสอบ</span>') + '</div></div>';
   }
-  function asgSave(c) {
-    var nm = (($('asgLv') || {}).value || '').trim();
+  function asgSave(c, nm0) {
+    var nm = String(nm0 || ($('asgLv') || {}).value || '').trim();
     if (!nm || S.role !== 'mgr' || stOf(c, '1.3') === 'done' || stOf(c, '1.6') === 'done') return;
     c.lv = nm; c.team = c.team || [];
     var ld = c.team.filter(function (m) { return m.r === 'หัวหน้าผู้ทวนสอบ'; })[0];
@@ -7450,17 +7524,31 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var b = function (x, cls, lab) { return '<button type="button" class="tl-tog ' + cls + '"' + (x ? ' data-a="step" data-v="' + x[0] + '" title="' + esc(lab + ' ' + x[0] + ' ' + x[2]) + '"' : ' disabled') + ' aria-label="' + lab + '">' + ic('chev') + '</button>'; };
     return '<span class="stnav">' + b(p, 'prev', 'ขั้นก่อนหน้า') + b(n, 'next', 'ขั้นถัดไป') + '</span>';
   }
+  /* the step's form can be filled in now: the role works the step (at 1.3 the lead verifier once named), the step is open and
+     not done, the file is open (5.2 is worked on a closed file) and the role may edit the step's group; the box's "ไปที่ทีม"
+     (61-ready.js) asks the same */
+  function formEdit(c, st) {
+    var s = stOf(c, st[0]), lk = !s && lockOf(c, idx(st));
+    return canAct(c, st) && !(st[0] === '1.3' && rk() === 'lv' && !lead(c)) && !lk && s !== 'done' && !(closed(c) && st[0] !== '5.2') && stepEdit(st);
+  }
+  // one item of a step's meta row: its label, then the value in bold; it never breaks inside (19-ready.css)
+  function metaItem(l, v, t, cl) { return '<span class="mi' + (cl ? ' ' + cl : '') + '"' + (t ? ' title="' + esc(t) + '"' : '') + '>' + esc(l) + ' <b>' + esc(v) + '</b></span>'; }
   function panel(c, st) {
     if (!st) return '<section class="card panel pad">ไม่มีขั้นที่แสดง</section>';
     var s = stOf(c, st[0]), lk = !s && lockOf(c, idx(st)), du = due(c, st), can = canAct(c, st) && !(st[0] === '1.3' && rk() === 'lv' && !lead(c));
+    /* the meta row under the title (แบบ 1, "แบบ 1 ลงระบบ" 04/12/2569), words only: ผู้ทำ … · ผู้อนุมัติ … · กำหนดตามแผน …, the
+       roles by their short names, the full names in the titles. GCC staff see an approval step's approver on its own, after
+       the roles that work the step (61-ready.js); "คุณ" is only in the box below */
+    var gk = st[5] && rdyStaff() ? GATE_BY[st[5]] : '', wk = st[8].filter(function (k) { return k !== gk; });
+    var wn = function (i) { return wk.map(function (k) { return role(k)[i]; }).join(', '); };
     var h = '<section class="card panel"><div class="ph"><div><div class="ph-tt">' + (S.tlc ? stepNav(c, st) : '') + '<h3>' + st[0] + ' ' + esc(st[2]) + (st[5] ? ' <span class="chip doing">ต้องอนุมัติ</span>' : '') + '</h3></div>' +
-      '<div class="meta"><span class="who" title="' + esc('ผู้ทำ ' + st[4]) + '">' + st[8].map(function (k) { return av(k); }).join('') + '</span>กำหนดตามแผน ' + dL(du) + '</div></div><div class="acts">' + stepBtns(c, st, s, lk, can) + '</div></div>' +
+      '<div class="meta mi-row">' + (wk.length ? metaItem('ผู้ทำ', wn(2), 'ผู้ทำ ' + wn(1)) : '') + (gk ? apvBadge(st) : '') + metaItem('กำหนดตามแผน', dL(du)) + '</div></div><div class="acts">' + stepBtns(c, st, s, lk, can) + '</div></div>' +
       '<div class="tabs">' + [['form', 'แบบฟอร์ม'], ['flow', 'ผังงาน'], ['files', 'ไฟล์']].map(function (t) { return '<button type="button" data-a="ptab" data-v="' + t[0] + '" aria-selected="' + (S.ptab === t[0]) + '">' + ic(TAB_IC[t[0]]) + '<span>' + t[1] + '</span></button>'; }).join('') + '</div><div class="pb">';
     if (lk) h += note('lock', 'เริ่มได้เมื่อขั้น ' + lk[0] + ' อนุมัติแล้ว: ' + esc(lk[6]), 'warn');
     if (S.ptab === 'flow') h += flowLane(st[1], c, st[0]);
     else if (S.ptab === 'files') h += filesView(c, st);
     else if (!seeDoc(c, st)) h += note('lock', 'ฝ่ายนี้เห็นเฉพาะสถานะของขั้นนี้ ไม่เห็นเนื้อหาเอกสารทางเทคนิค ตาม P-GCC-07 ข้อ 5.10', 'warn');
-    else { h += stepExtra(c, st, s, lk); if (st[6]) h += note('info', (st[5] ? 'อนุมัติเมื่อ: ' : 'ผ่านเมื่อ: ') + esc(st[6])); h += ofsGateBox(c, st) + attBox(c, st) + flBox(c, st) + outBox(c, st) + rvBox(c, st) + formView(c, st, can && !lk && s !== 'done' && !(closed(c) && st[0] !== '5.2') && stepEdit(st)); }
+    else { h += stepExtra(c, st, s, lk); var rb = readyBox(c, st); if (st[6] && !rb) h += note('info', (st[5] ? 'อนุมัติเมื่อ: ' : 'ผ่านเมื่อ: ') + esc(st[6])); h += rb + ofsGateBox(c, st) + attBox(c, st) + flBox(c, st) + outBox(c, st) + rvBox(c, st) + formView(c, st, formEdit(c, st)); }
     return h + '</div></section>';
   }
   function stepBtns(c, st, s, lk, can) {
@@ -7732,7 +7820,8 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
 
   /* ---------- toast ---------- */
   var tt = null;
-  function toast(msg) { if (APP_ON) msg = String(msg).replace(/\s*\(ตัวอย่าง\)/, APP_CFG.mailer ? '' : ' · ระบบยังไม่ส่งอีเมลเอง'); var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, 3600); }
+  // ms: how long it stays up, 3.6 s unless given (a role switch that loses the open case says why for 6 s, 52-app.js)
+  function toast(msg, ms) { if (APP_ON) msg = String(msg).replace(/\s*\(ตัวอย่าง\)/, APP_CFG.mailer ? '' : ' · ระบบยังไม่ส่งอีเมลเอง'); var t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(function () { t.hidden = true; }, ms || 3600); }
 
   /* ---------- events ---------- */
   function curCase() { return S.page === 'carec' ? cxById(S.caid) : caseById(S.cid); }
@@ -7917,7 +8006,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
                documents: team names, sites, the opinion type)
        rows    steps, file details, e-mails and history each have their own table ---------- */
   var SB = null, USERS = [], MEMBERS = [], INVITES = null;
-  var APP = { ready:false, view:'boot', msg:'', ok:'', code:'', inv:null, setup:false, nm:'', busy:false, saving:false, again:false, dirty:false, err:'', hard:false, t:0, loaded:0, ext:'', email:'', name:'', last:'' };
+  var APP = { ready:false, view:'boot', msg:'', ok:'', code:'', inv:null, setup:false, nm:'', busy:false, saving:false, again:false, redraw:false, dirty:false, swk:'', up:0, err:'', hard:false, t:0, loaded:0, ext:'', email:'', name:'', last:'' };
   var SYNC = appSync0();
   var P_CORE = ['name', 'short', 'job', 'start', 'code', 'contact', 'lv'], P_META = ['ir', 'folder', 'inv'], P_ROWS = ['id', 'track', 'att', 'fl', 'mail', 'log', 'ofs', 'ofsOk'];
   var P_SPECIAL = { core:1, meta:1, cin:1, cview:1, ofs:1 };
@@ -8078,7 +8167,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     SB.auth.signOut().then(function () { appReset(); return appOutView('signin'); }).catch(appFail);
   }
   function appReset() {
-    APP.ready = false; APP.dirty = false; APP.saving = false; APP.err = ''; APP.hard = false; APP.msg = ''; APP.ok = ''; APP.ext = ''; APP.nm = ''; APP.name = '';
+    APP.ready = false; APP.dirty = false; APP.saving = false; APP.redraw = false; APP.swk = ''; APP.err = ''; APP.hard = false; APP.msg = ''; APP.ok = ''; APP.ext = ''; APP.nm = ''; APP.name = '';
     ME = null; USERS = []; MEMBERS = []; INVITES = null; DB = appEmptyDb(); SYNC = appSync0(); APP.sig = ''; SIG_IMG = {}; SIG_TRY = {}; SGN_AFTER = null; SGN_AT = null;
     var tt0 = $('toast'); if (tt0) tt0.hidden = true;
     S.page = 'home'; S.cid = null; S.sid = null; S.caid = null; S.gq = '';
@@ -8243,7 +8332,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   // a step as last loaded or saved: its state and date, and how it was closed when not the usual way (recorded for the client, skipped)
   function stKey(v) { var x = v.out ? { out:v.out } : v.skip ? { skip:v.skip } : v.back ? { back:v.back } : null; return v.s + '|' + (v.d || '') + (x ? '|' + JSON.stringify(x) : ''); }
   function appRefresh(why) {
-    if (!APP.ready || APP.saving || APP.dirty || REC_BUSY || SGN_BUSY) return Promise.resolve();
+    if (!APP.ready || APP.saving || APP.dirty || APP.up || REC_BUSY || SGN_BUSY) return Promise.resolve();   // an upload under way too (appPut)
     return appLoad().then(function () { if (!APP.dirty && !APP.saving) APP.err = '';   /* an older reload's error is over */ render(); if (why) toast(why); }).catch(function (e) { APP.err = thErr(e); apStatus(); });
   }
   window.addEventListener('focus', function () { if (APP_ON && APP.ready && Date.now() - APP.loaded > 20000) appRefresh(); });
@@ -8315,10 +8404,15 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     next().then(function () {
       if (reload) APP.reloads = (APP.reloads || 0) + 1;   // another person saved first: a signing waiting on these saves stops (58-sign.js)
       APP.saving = false;
-      if (reload) return appLoad().then(function () { render(); toast(reload === 'ca' ? 'ส่งเรื่องแล้ว GCC จะแจ้งรับเรื่องภายใน 7 วันทำการ' : 'มีผู้อื่นบันทึกข้อมูลเดียวกันก่อน ระบบแสดงฉบับล่าสุดแล้ว ตรวจและกรอกซ้ำถ้าจำเป็น'); });
-    }).then(function () { apStatus(); if (APP.again) appFlush(); }).catch(function (e) {
+      if (reload) return appLoad().then(function () { APP.redraw = false; render(); toast(reload === 'ca' ? 'ส่งเรื่องแล้ว GCC จะแจ้งรับเรื่องภายใน 7 วันทำการ' : 'มีผู้อื่นบันทึกข้อมูลเดียวกันก่อน ระบบแสดงฉบับล่าสุดแล้ว ตรวจและกรอกซ้ำถ้าจำเป็น'); });
+    }).then(function () {
+      apStatus();
+      if (APP.again) appFlush();
+      // a redraw asked for during the save (appMembers), outside the save: an error drawing is not a failed save
+      else if (APP.redraw) { APP.redraw = false; try { render(); } catch (e) { setTimeout(function () { throw e; }); } }
+    }).catch(function (e) {
       APP.saving = false; APP.err = thErr(e);
-      if (rulesErr(e) || /^2[23]/.test(String((e && e.code) || ''))) { APP.reloads = (APP.reloads || 0) + 1; toast('บันทึกไม่ได้: ' + APP.err); return appLoad().then(function () { APP.err = ''; render(); }); }
+      if (rulesErr(e) || /^2[23]/.test(String((e && e.code) || ''))) { APP.reloads = (APP.reloads || 0) + 1; toast('บันทึกไม่ได้: ' + APP.err); return appLoad().then(function () { APP.err = ''; APP.redraw = false; render(); }); }
       APP.dirty = true; apStatus(); clearTimeout(APP.t); APP.t = setTimeout(appFlush, 8000);
     }).catch(function (e) { APP.err = thErr(e); apStatus(); });
   }
@@ -8411,6 +8505,10 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     return p.then(function () {
       MEMBERS = MEMBERS.filter(function (m) { return m.case_id !== c.id || m.kind === 'client' || want[m.user_id + '|' + m.kind]; });
       add.forEach(function (k) { MEMBERS.push({ case_id:c.id, user_id:k.split('|')[0], kind:k.split('|')[1] }); });
+      // the person's own place on the open case changed (a manager who named themself): its box follows as soon as the save
+      // is over (appFlush), so a switch button it now shows is not refused for a save under way (61-ready.js)
+      var me = ME && ME.id;
+      if (me && S.page === 'case' && S.cid === c.id && add.concat(del).some(function (k) { return k.split('|')[0] === me; })) APP.redraw = true;
     });
   }
 
@@ -8437,12 +8535,17 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   /* ---------- files: Storage bucket case-files, at <case>/<file id>; the document page's files (dar-… a change
      request's file, dcf-… a controlled copy, src/js/55-doc-upload.js) in bucket doc-files, at <file id> ---------- */
   function appDocFile(id) { return /^(dar|dcf)-[a-z0-9-]+$/.test(id); }
+  // APP.up counts the uploads under way: a switch of role and a reload wait for them (appUseRole, appRefresh), so what follows
+  // an upload (its row, the log, an e-mail) is made in the role that started it, on the case the page holds
   function appPut(id, blob, cid0) {
-    var opt = { upsert:false, contentType:blob.type || 'application/octet-stream' };
-    if (appDocFile(id)) return SB.storage.from('doc-files').upload(id, blob, opt).then(sbOk);
-    var c = cid0 ? caseById(cid0) : curCase(), cid = c && c.id && c.track ? c.id : ''; if (!cid) return Promise.reject(new Error('no case'));
-    SYNC.fcase[id] = cid;
-    return SB.storage.from('case-files').upload(cid + '/' + id, blob, opt).then(sbOk);
+    var opt = { upsert:false, contentType:blob.type || 'application/octet-stream' }, p;
+    if (appDocFile(id)) p = SB.storage.from('doc-files').upload(id, blob, opt);
+    else {
+      var c = cid0 ? caseById(cid0) : curCase(), cid = c && c.id && c.track ? c.id : ''; if (!cid) return Promise.reject(new Error('no case'));
+      SYNC.fcase[id] = cid; p = SB.storage.from('case-files').upload(cid + '/' + id, blob, opt);
+    }
+    APP.up++;
+    return p.then(function (r) { APP.up--; return sbOk(r); }, function (e) { APP.up--; throw e; });
   }
   function appGet(id) {
     if (appDocFile(id)) return SB.storage.from('doc-files').download(id).then(function (r) { sbOk(r); return r.data; });
@@ -8519,9 +8622,9 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
       (inv ? '<div class="ap-tw"><table class="t ap-t ap-ti"><thead><tr><th>อีเมล</th><th>บทบาท</th><th>ใช้ได้ถึง</th><th></th></tr></thead><tbody>' + inv + '</tbody></table></div>' : '<p class="pad fine">ไม่มีคำเชิญค้าง</p>') + '</section>' +
       '<div class="sec">' + note('info', 'ผู้ดูแลระบบจัดการบัญชี บทบาท และคำเชิญได้ ส่วนงานในเคสเป็นไปตามบทบาท · ลูกค้าได้คำเชิญตอนเปิดเคส · หัวหน้าผู้ทวนสอบเห็นเฉพาะเคสที่มีชื่อในทีม (ขั้น 1.6) · ผู้ทบทวนอิสระเห็นเคสที่มีชื่อตั้งแต่ขั้น 4.2') + '</div>';
   }
-  function appInviteForm() {
+  function appInviteForm(k) {   // k: the role to tick first (the before-approval box asks for one), else lv
     modal('เชิญผู้ใช้', 'people', '<div class="fg">' + apFld('uiName', 'ชื่อ-นามสกุล', 'text', 'off') + apFld('uiMail', 'อีเมล', 'email', 'off') +
-      apInvRoles('ui', 'lv', []) + '</div>' +
+      apInvRoles('ui', STAFF_ROLES.indexOf(k) >= 0 ? k : 'lv', []) + '</div>' +
       '<div style="margin-top:12px">' + note('info', 'ระบบสร้างลิงก์ให้ ส่งลิงก์นั้นทางอีเมลของคุณ ผู้รับเปิดลิงก์แล้วตั้งรหัสผ่านเอง ลิงก์ใช้ได้ 14 วันและใช้ได้ครั้งเดียว') + '</div>',
       '<button type="button" class="btn" data-a="mclose">ยกเลิก</button><button type="button" class="btn pri" data-a="uinvsave">' + ic('plus') + 'สร้างคำเชิญ</button>');
   }
@@ -8660,7 +8763,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   /* ---------- several roles per person (14/11/2569, design B): the name in the top bar lists the person's roles to work
      in; on the people page one box per account opens a list to tick the roles and pick the main one (the one the page
      opens in); an invitation carries them too. The database lets a person do what any one of their roles may do; the
-     pages work from the one picked (S.role), so picking another loads the data again ---------- */
+     pages work from the one picked (S.role), and picking another draws them again (appUseRole) ---------- */
   function apMenuClose() { var m = $('tbMenu'); if (m) m.parentNode.removeChild(m); }
   function apMenuPlace() {
     var m = $('tbMenu'), b = document.querySelector('.tb-me'); if (!m) return; if (!b) { apMenuClose(); return; }
@@ -8686,15 +8789,52 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   function apRoleWait(k) {
     if (typeof ibxItems !== 'function') return 0;
     var r0 = S.role; S.role = k;
-    try { return ibxItems().length; } catch (e) { return 0; } finally { S.role = r0; }
+    try { return ibxItems().filter(function (x) { return x.g !== 'role'; }).length; } catch (e) { return 0; } finally { S.role = r0; }   // missing roles are not a role's work
   }
-  // work in another of one's roles; the browser keeps it for the next sign-in
+  // would role k see the case cid? cases() (27-roles.js) with S.role set to k for a moment, as apRoleWait does: the one
+  // test for the box's switch buttons (rdyCan in 61-ready.js) and for keeping the case open when switching
+  function apRoleSees(cid, k) {
+    var r0 = S.role; S.role = k;
+    try { return !!cid && cases().some(function (c) { return c.id === cid; }); } catch (e) { return false; } finally { S.role = r0; }
+  }
+  /* why role k does not see the case just left (the reason toast, "ลงระบบ" 04/12/2569): the first reason that applies; a
+     role that sees no case says ไม่เห็นเคส without ยัง. A space after a role name that does not end in Thai (QMR, IR) */
+  function apLostWhy(k, cid, nm) {
+    var n = roleName(k), sp = /[\u0E00-\u0E7F]$/.test(n) ? '' : ' ', me = ME && ME.id;
+    if (seeRule(k) === 'none') return n + sp + 'ไม่เห็นเคส ' + nm + ' · บทบาทนี้ไม่ได้ดูงานในเคส';
+    var team = MEMBERS.some(function (m) { return m.case_id === cid && m.user_id === me && m.kind === 'team'; });
+    return n + sp + 'ยังไม่เห็นเคส ' + nm + ' · ' + (k === 'ir' ? (team ? 'คุณอยู่ในทีมของเคสนี้' : 'IR เห็นเคสตั้งแต่ขั้น 4.2 เมื่อได้รับมอบหมาย') : 'คุณยังไม่อยู่ในทีม');
+  }
+  /* work in another of one's roles; the browser keeps it for the next sign-in. Design ข (04/12/2569): an open case stays
+     open on the same step when the new role sees it (apRoleSees); otherwise the home page, and when a case was open a
+     toast says why the new role does not see it. Nothing loads again: a person's roles are all GCC staff roles
+     (profiles_more in schema.sql) and the database gives a staff account the same rows whichever of them is in use
+     (case_read_as over my_roles()), so the switch is at once and an edit made after it keeps its case. A change not yet
+     saved (typed a moment before: the 600 ms wait in appSave) is saved first, in the role that made it, and the switch
+     follows (APP.swk: the role asked for meanwhile, the last one wins, the role in use cancels it); it does not when the save fails or another person
+     saved first (sgnIdle), whose note stays. A recording for the client, a signing or an upload under way must finish
+     first. A change the old role may not save (appJobs leaves it out) would go with the new role's next save; the pages
+     offer such changes only to a role whose rules allow them */
   function appUseRole(k) {
     apMenuClose();
-    if (k === S.role || myRoles().indexOf(k) < 0) return;
-    if (APP.saving || APP.dirty) { toast('รอบันทึกให้เสร็จก่อน แล้วค่อยสลับบทบาท'); return; }
-    S.role = k; apRoleKeep(k); S.page = 'home'; S.cid = null; S.sid = null; S.caid = null; render(); toTop();
-    return appLoad().then(function () { render(); toast('ทำงานในบทบาท ' + roleName(k)); }).catch(function (e) { toast(thErr(e)); render(); });
+    if (k === S.role) { if (APP.swk) { APP.swk = ''; toast('ยังทำงานในบทบาท ' + roleName(k)); } return; }   // the role in use picked while a switch waits: no switch
+    if (myRoles().indexOf(k) < 0) return;
+    if (REC_BUSY || SGN_BUSY) { toast('รอบันทึกให้เสร็จก่อน แล้วค่อยสลับบทบาท'); return; }
+    if (APP.up) { toast('รออัปโหลดไฟล์ให้เสร็จก่อน แล้วค่อยสลับบทบาท'); return; }
+    if (APP.saving || APP.dirty) {
+      var first = !APP.swk; APP.swk = k; toast('กำลังบันทึก แล้วจะสลับเป็นบทบาท ' + roleName(k));
+      if (first) sgnIdle().then(function (done) {
+        var x = APP.swk; APP.swk = ''; if (!x) return;   // signed out meanwhile (appReset)
+        if (done) appUseRole(x); else if (APP.saving || APP.dirty) toast('ยังบันทึกไม่เสร็จ จึงยังไม่สลับบทบาท');
+      });
+      return;
+    }
+    var c0 = S.page === 'case' ? caseById(S.cid) : null, keep = c0 ? c0.id : null, nm = c0 ? String(c0.short || c0.name || '').trim() : '';
+    S.role = k; S.asgEd = null; apRoleKeep(k);
+    var stay = apRoleSees(keep, k);
+    if (!stay) { S.page = 'home'; S.cid = null; S.sid = null; S.caid = null; }
+    render(); if (!stay) toTop();
+    if (keep && !stay) toast(apLostWhy(k, keep, nm), 6000); else toast('ทำงานในบทบาท ' + roleName(k));
   }
   // the people page: the main role and how many more; it opens the list below (RP: the list being edited)
   var RP = null;
@@ -8773,9 +8913,11 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
       if (!same) { render(); back(); toast('เปลี่ยนบทบาทไม่ได้'); return; }
       if (!me) { render(); back(); toast('บันทึกบทบาทของ ' + (u.name || u.email) + ' แล้ว'); return; }
       ME.role = u.role; ME.more_roles = u.more_roles;
-      if (myRoles().indexOf(S.role) >= 0) { render(); back(); toast('บันทึกบทบาทของคุณแล้ว'); return; }
-      S.role = ME.role; apRoleKeep(S.role);
-      return (APP.saving || APP.dirty ? Promise.resolve() : appLoad()).then(function () { render(); toast('บทบาทของคุณเป็น ' + roleName(S.role) + ' แล้ว'); });
+      // the page loads again either way: the rows the database gives follow all of one's roles (case_read_as over
+      // my_roles()) and a switch loads nothing (appUseRole); appRefresh leaves it for later while a change is being saved
+      var keep = myRoles().indexOf(S.role) >= 0;
+      if (!keep) { S.role = ME.role; apRoleKeep(S.role); }
+      return appRefresh().then(function () { render(); if (keep) back(); toast(keep ? 'บันทึกบทบาทของคุณแล้ว' : 'บทบาทของคุณเป็น ' + roleName(S.role) + ' แล้ว'); });
     }).catch(function (e) { toast(thErr(e)); render(); });
   }
   // an invitation: GCC staff roles to tick (the main role picked below), or สมอ./อบก. alone; only an admin gives the admin office
@@ -8827,7 +8969,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     else if (a === 'ursave') apRoleSave();
     else if (a === 'urcancel') apRoleClose();
     else if (a === 'appsync') { if (APP.err) { APP.err = ''; appFlush(); } else appRefresh('โหลดข้อมูลล่าสุดแล้ว'); }
-    else if (a === 'uinvite') appInviteForm();
+    else if (a === 'uinvite') appInviteForm(v);
     else if (a === 'uinvsave') appInviteSave();
     else if (a === 'invcopy') appCopy(v);
     else if (a === 'invdel') { if (!window.confirm('ลบคำเชิญนี้? ลิงก์ที่ส่งไปแล้วจะใช้ไม่ได้')) return; SB.from('invites').delete().eq('code', v).then(sbOk).then(function () { INVITES = (INVITES || []).filter(function (x) { return x.code !== v; }); render(); toast('ลบคำเชิญแล้ว'); }).catch(function (er) { toast(thErr(er)); }); }
@@ -9716,12 +9858,19 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
      steps in the cases, document requests, complaints and appeals; a client sees its own tasks. The number on the
      envelope is how many (the home page's "งานที่รอคุณ" card and count show the same); a click lists them by kind, the
      nearest due first, and each row opens its work. The e-mails the system sent stay one click away at the foot ---------- */
-  var IBX_G = [['gate', 'รออนุมัติ'], ['case', 'งานในเคส'], ['doc', 'คำร้องเอกสาร'], ['cx', 'ร้องเรียนและอุทธรณ์']];
+  var IBX_G = [['role', 'บทบาทที่ยังไม่มีคน'], ['gate', 'รออนุมัติ'], ['case', 'งานในเคส'], ['doc', 'คำร้องเอกสาร'], ['cx', 'ร้องเรียนและอุทธรณ์']];
   // a document request has no id: its number, date, kind, code, name and requester name it, so a row still opens its own
   // request after the list behind an open inbox has changed (a new request goes to the front)
   function ibxKey(r) { return [r.no, r.at, r.type, r.code, r.name, r.by].join('|'); }
   function ibxItems() {
     var out = [], cl = isClient(S.role), nv = navs();
+    /* the admin's first group (04/12/2569): a role that no open account holds, where the nearest case needs it (roleGapItems
+       in 61-ready.js; empty unless the person holds the admin right on the app page); a row opens the people page */
+    if (!cl) roleGapItems().forEach(function (x) {
+      out.push({ g:'role', ic:'people', t:'เพิ่มบทบาท ' + role(x.k)[1], du:'', a:'ibxusr', v:x.k,
+        s:x.dist ? 'ต้องใช้ที่ขั้น ' + x.sid + ' · ' + x.cases + ' เคส' : x.stuck + ' เคสติดอยู่ที่ขั้น ' + x.at.join(', '),
+        r:!x.dist ? '<span class="chip late">ติดอยู่</span>' : x.dist === 1 ? '<span class="chip y">ขั้นถัดไป</span>' : '<span class="ibx-d">อีก ' + x.dist + ' ขั้น</span>' });
+    });
     cases().forEach(function (c) {
       var st = cur(c); if (!st) return;
       // a client's turn is what its home page shows (clientSees and clientPart), staff act by the step's roles (canAct)
@@ -9753,10 +9902,10 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var it = ibxItems(), cl = isClient(S.role);
     var body = it.length ? IBX_G.map(function (g) {
       var l = it.filter(function (x) { return x.g === g[0]; }); if (!l.length) return '';
-      l.sort(function (a, b) { return (a.du || '9') < (b.du || '9') ? -1 : 1; });
+      if (g[0] !== 'role') l.sort(function (a, b) { return (a.du || '9') < (b.du || '9') ? -1 : 1; });   // roles keep roleGapItems' order
       return '<div class="ibx-g"><h4>' + (g[0] === 'case' && cl ? 'สิ่งที่ต้องทำ' : g[1]) + '<span>' + l.length + '</span></h4><ul class="rows ibx">' + l.map(function (x) {
         return '<li><button type="button" class="ibx-o" data-a="' + x.a + '" data-v="' + esc(String(x.v)) + '"' + (x.sid ? ' data-s="' + x.sid + '"' : '') + '>' + ic(x.ic) +
-          '<div><b title="' + esc(x.t) + '">' + esc(x.t) + '</b><span title="' + esc(x.s) + '">' + esc(x.s) + '</span></div>' + ibxDue(x.du) + '</button></li>';
+          '<div><b title="' + esc(x.t) + '">' + esc(x.t) + '</b><span title="' + esc(x.s) + '">' + esc(x.s) + '</span></div>' + (x.r || ibxDue(x.du)) + '</button></li>';
       }).join('') + '</ul></div>';
     }).join('') : '<div class="empty">ไม่มีงานที่รอคุณ</div>';
     var mails = !cl && navs().indexOf('cases') >= 0 ? '<button type="button" class="btn" data-a="mails">' + ic('mail') + 'อีเมลที่ระบบส่ง</button>' : '';
@@ -9765,8 +9914,9 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var f = document.querySelector('#modal .ibx-o') || document.querySelector('#modal [data-a=mclose]'); if (f) f.focus();   // keyboard users land in the list
   }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-a=inbox],[data-a=ibxdar]'); if (!t) return;
+    var t = e.target.closest && e.target.closest('[data-a=inbox],[data-a=ibxdar],[data-a=ibxusr]'); if (!t) return;
     if (t.getAttribute('data-a') === 'inbox') { openInbox(); return; }
+    if (t.getAttribute('data-a') === 'ibxusr') { closeModal(); S.page = 'users'; S.cid = null; render(); toTop(); return; }
     var k = t.getAttribute('data-v'), r = DB.dar.filter(function (x) { return ibxKey(x) === k; })[0];
     if (r) { DU.f = null; darView(DB.dar.indexOf(r)); } else { closeModal(); toast('คำร้องนี้เปลี่ยนไปแล้ว เปิดกล่องงานอีกครั้ง'); }
   });
@@ -10931,6 +11081,220 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var c1 = curCase(), id = t.getAttribute('data-v'), f = c1 ? flList(c1).filter(function (x) { return x.id === id; })[0] : null, o = f ? wrFor(f.sid) : null;
     if (!f || !o || !o.can(c1)) return;
     attGet(id).then(function (blob) { if (!blob) { toast('ไม่พบไฟล์ ' + f.name); return; } wrRun(o, c1, blob, f.name, id); }, function () { toast('เปิดไฟล์ ' + f.name + ' ไม่ได้'); });
+  });
+  /* ---------- before an approval (04/12/2569): every approval step names its approver in the step header, and where the
+     "อนุมัติเมื่อ" note was, a box lists each thing approve checks: what it is, which role does it, and whether it is done
+     (gateChecks in 28-case-actions.js, then the earlier steps, the files and the signed copy that approve also asks for).
+     A person who must come off the team gets a red line saying so, with a button to the team table for the one who edits it.
+     GCC staff only: a client, สมอ. and อบก. see the step as before ---------- */
+  function rdyStaff() { return !isClient(S.role) && !ext(); }
+  function rdyShow(c, st) { return !!st && !!st[5] && rdyStaff() && stOf(c, st[0]) !== 'done'; }
+  /* design ข (04/12/2569): a person works in one role at a time and switches in place. rdyMine: the work of role k on this
+     case is the signed-in person's own (a role they hold; the lead verifier and the IR only on a case they have a place on,
+     appMine in 52-app.js). rdyCan: ... and that role sees the case, so switching to it keeps the case open (apRoleSees in
+     52-app.js, the same test the switch makes). App page only: the demo has no signed-in person */
+  function rdyMine(c, k) { return APP_ON && !!ME && myRoles().indexOf(k) >= 0 && ((k !== 'lv' && k !== 'ir') || appMine(c, k)); }
+  function rdyCan(c, k) { return rdyMine(c, k) && apRoleSees(c.id, k); }
+  // the roles a step needs: its workers but the client, then its approver, each once
+  function stepRoles(st) {
+    var L = [];
+    st[8].concat(st[5] ? [GATE_BY[st[5]]] : []).forEach(function (k) { if (k && k !== 'client' && L.indexOf(k) < 0) L.push(k); });
+    return L;
+  }
+  // ... and then any other role a line not yet done waits for: at 4.2 the team lines wait for whoever works the team at 1.6,
+  // at 1.3 the first line for the manager and the lead verifier accounts
+  function rdyNeed(st, rows) {
+    var L = stepRoles(st);
+    rows.forEach(function (r) { if (!r.ok) r.need.forEach(function (k) { if (k && k !== 'client' && L.indexOf(k) < 0) L.push(k); }); });
+    return L;
+  }
+  /* does an open account hold role k? On the app page: an open account (as lvPool in 44-cases.js) holding k as its role or
+     an extra role; a role outside GCC's staff (the client, สมอ., อบก.) is not looked for. null on the demo, which has no
+     accounts. USERS, rolesOf and STAFF_ROLES are in the app build only, so they are read only under APP_ON */
+  function roleHas(k) {
+    if (!APP_ON) return null;
+    if (STAFF_ROLES.indexOf(k) < 0) return true;
+    return USERS.some(function (u) { return !!u.active && rolesOf(u).indexOf(k) >= 0; });
+  }
+  /* the lines of the box: { t, who: the role that does it, need: the roles it waits for, ok, kind: 'pre' (shown, approve
+     does not check it), 'remove' (a person must come off), 'extra' (approve's own checks), '' (the gate), msg, name } */
+  function readyRows(c, st) {
+    var L = [], sid = st[0], w = st[8][0], sg = SIGNED[sid];
+    function add(t, who, need, ok, kind, msg, name) { L.push({ t:t, who:who, need:need, ok:!!ok, kind:kind || '', msg:msg || '', name:name || '' }); }
+    // the manager assigns (asgBox in 44-cases.js is the manager's only) from the accounts holding the lead verifier role
+    if (sid === '1.3') add('มอบหมายหัวหน้าผู้ทวนสอบให้ทบทวนคำขอ', 'mgr', ['mgr', 'lv'], c.lv || lead(c), 'pre');
+    gateChecks(c, st[5]).forEach(function (x) { add(x.t, x.who, [x.who], x.ok, x.kind, x.msg, x.name); });
+    // what setStep asks besides the gate, in its order: the earlier steps done, the step's files, the signed copy
+    var open = STEPS.slice(0, idx(st)).filter(function (x) { return stOf(c, x[0]) !== 'done'; }).map(function (x) { return x[0]; });
+    if (open.length) add('ขั้น ' + open.join(', ') + ' เสร็จก่อน', stepById(open[0])[8][0], [], false, 'extra');
+    var fb = flBlock(c, st); if (fb) add(fb, w, [w], false, 'extra');
+    if (sg && !(SGN_SLOT[sid] && !sg[2]) && !attList(c, sid).length) add('แนบ' + sg[1], w, [w], false, 'extra');
+    return L;
+  }
+  /* the first line at 1.3: the manager names the lead verifier who reviews the request (P-GCC-07 ข้อ 5.4) in the line
+     itself. A manager who also holds the lead verifier role may name themself (asgSelf) or pick someone else; once named,
+     the line gives the name and a way to change it until 1.3 or 1.6 is approved. t: the line's words, x: its controls */
+  function asgSelf() { var n = APP_ON && ME ? String(ME.name || '').trim() : ''; return n && myRoles().indexOf('lv') >= 0 && lvPool().indexOf(n) >= 0 ? n : ''; }
+  function rdyAsg(c) {
+    var can = S.role === 'mgr' && !jOn() && !closed(c) && stOf(c, '1.3') !== 'done' && stOf(c, '1.6') !== 'done';
+    var nm = String(c.lv || lead(c) || '').trim(), ed = can && S.asgEd === c.id, me = can && !nm && !ed ? asgSelf() : '', pool = can && (!nm || ed) && !me ? lvPool() : [];
+    var other = !!me && lvPool().some(function (n) { return n !== me; });   // เลือกคนอื่น only when there is someone else to pick
+    var t = '<span class="rdy-tt">มอบหมายหัวหน้าผู้ทวนสอบให้ทบทวนคำขอ</span>' + (nm ? ' <span class="rdy-nm">· ' + esc(nm) + '</span>' : '') +
+      (can && nm && !ed ? ' <button type="button" class="link" data-a="asgre">เปลี่ยน</button>' : '');
+    var x = me ? '<button type="button" class="btn sm pri" data-a="asgme">มอบหมายตัวเอง</button>' + (other ? '<button type="button" class="btn sm" data-a="asgre">เลือกคนอื่น</button>' : '')
+      : pool.length ? '<select id="asgLv" aria-label="หัวหน้าผู้ทวนสอบ">' + pool.map(function (n) { return '<option' + (n === nm ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select>' +
+        '<button type="button" class="btn sm pri" data-a="asglv">มอบหมาย</button>' : '';
+    return { t:t, x:x, tip:'มอบหมายหัวหน้าผู้ทวนสอบให้ทบทวนคำขอ' + (nm ? ' · ' + nm : '') };
+  }
+  // who does a line: the role, and on the app page "คุณ" when that work is the signed-in person's own
+  function rdyWho(c, k) {
+    var n = role(k)[1];
+    return rdyMine(c, k) ? '<span class="w" title="' + esc(n + ' · คุณ') + '">' + esc(role(k)[2]) + ' · <b>คุณ</b></span>' : '<span class="w" title="' + esc(n) + '">' + esc(PR_SHORT[k] || n) + '</span>';
+  }
+  // a line's state: done, a person to take off, a role no open account holds, or still to do
+  function rowState(r) {
+    if (r.ok) return 'ok';
+    if (r.kind === 'remove' && r.name) return 'remove';
+    return r.need.some(function (k) { return roleHas(k) === false; }) ? 'cant' : 'todo';
+  }
+  // line numbers as words: 1 ถึง 3 · 1 และ 2 · 1, 3 และ 5 (three or more in a row become a range); open: commas only, for a
+  // list that "และ ..." follows (1, 4 และการอนุมัติ)
+  function numList(ns, open) {
+    var p = [], i = 0, j;
+    while (i < ns.length) {
+      for (j = i; j + 1 < ns.length && ns[j + 1] === ns[j] + 1; j++) {}
+      if (j - i >= 2) p.push(ns[i] + ' ถึง ' + ns[j]); else for (var k = i; k <= j; k++) p.push(String(ns[k]));
+      i = j + 1;
+    }
+    return p.length > 1 && !open ? p.slice(0, -1).join(', ') + ' และ ' + p[p.length - 1] : p.join(', ');
+  }
+  var RDY_CHIP = { ok:'<span class="chip done">ครบ</span>', todo:'<span class="chip lock">ยังไม่ครบ</span>', cant:'<span class="chip late">ทำไม่ได้</span>', remove:'<span class="chip late">ต้องเอาออก</span>' };
+  function rdyFixRow(t, tip, btn, cls) { return '<div class="rdy-fix' + (cls ? ' ' + cls : '') + '"><span class="t" title="' + esc(tip) + '">' + t + '</span>' + (btn || '') + '</div>'; }
+  // the red lines under the list: who must come off, once per person (at 4.2 the head of the team says the most)
+  function rdyRemove(c, st, rows) {
+    var by = {}, names = [];
+    rows.forEach(function (r) { if (rowState(r) !== 'remove') return; if (!by[r.name]) { by[r.name] = []; names.push(r.name); } by[r.name].push(r.t); });
+    return names.map(function (n) {
+      if (st[5] === 3) {
+        var b = formEdit(c, st) ? '<button type="button" class="btn sm" data-a="rdyteam">ไปที่ทีม</button>' : '';
+        return rdyFixRow('<b>' + esc(n) + ' เป็นทั้งผู้ทบทวนอิสระและคนในทีม</b> เอาชื่อออกจากทีม หรือเลือกผู้ทบทวนอิสระคนอื่น',
+          n + ' เป็นทั้งผู้ทบทวนอิสระและคนในทีม เอาชื่อออกจากทีม หรือเลือกผู้ทบทวนอิสระคนอื่น', b);
+      }
+      var w = by[n].indexOf('ผู้ทบทวนอิสระไม่ใช่หัวหน้าผู้ทวนสอบ') >= 0 ? 'หัวหน้าผู้ทวนสอบ' : 'คนในทีม';
+      return rdyFixRow('<b>' + esc(n) + ' เป็นทั้งผู้ทบทวนอิสระและ' + w + '</b> ต้องเปลี่ยนผู้ทบทวนอิสระที่ขั้น 1.6',
+        n + ' เป็นทั้งผู้ทบทวนอิสระและ' + w + ' ต้องเปลี่ยนผู้ทบทวนอิสระที่ขั้น 1.6');
+    }).join('');
+  }
+  /* the red lines for a role the step needs that no open account holds, once per role in the order of rdyNeed: which
+     lines wait for it (their numbers in the list), and for the approver that the step cannot be approved. A worker role
+     with no line waiting for it says nothing. The admin gets the two ways to fix it; anyone else is told to ask an admin */
+  function rdyGap(c, st, rows) {
+    var ap = GATE_BY[st[5]];
+    return rdyNeed(st, rows).map(function (k) {
+      if (roleHas(k) !== false) return '';
+      var deps = [];   // the lines shown as ทำไม่ได้ because they wait for k
+      rows.forEach(function (r, i) { if (rowState(r) === 'cant' && r.need.indexOf(k) >= 0) deps.push(i + 1); });
+      if (!deps.length && k !== ap) return '';
+      var n = role(k)[1], why = deps.length ? 'ข้อ ' + numList(deps, k === ap) + (k === ap ? ' และการอนุมัติ' : ' ') + 'จึงยังทำไม่ได้' : 'จึงยังอนุมัติขั้นนี้ไม่ได้';
+      var btn = apAdm() ? '<button type="button" class="btn sm" data-a="nav" data-v="users">เพิ่มบทบาทให้บัญชี</button><button type="button" class="btn sm" data-a="uinvite" data-v="' + esc(k) + '">เชิญผู้ใช้</button>'
+        : '<span class="rdy-ask">แจ้งผู้ดูแลระบบให้เพิ่มบทบาทนี้</span>';
+      return rdyFixRow('<b>ยังไม่มีบัญชีที่มีบทบาท' + esc(n) + '</b> ' + why, 'ยังไม่มีบัญชีที่มีบทบาท' + n + ' ' + why, btn);
+    }).join('');
+  }
+  /* P-GCC-07 ข้อ 5.4: the manager names the lead verifier who reviews the request at 1.3, and approves it. When the one
+     who holds the approver's role is the one named to review (names compared without outer spaces), an amber line says so,
+     in either of their roles; it is not counted and approve still works. App page only: the demo has no signed-in person */
+  function rdyWarn(c, st) {
+    if (!APP_ON || st[0] !== '1.3' || !ME || myRoles().indexOf(GATE_BY[st[5]]) < 0) return '';
+    var rv = String(c.lv || lead(c) || '').trim();
+    if (!rv || rv !== String(ME.name || '').trim()) return '';
+    var t = 'คุณเป็นทั้งผู้ทบทวนคำขอและผู้อนุมัติขั้นนี้', m = 'P-GCC-07 ข้อ 5.4 ให้ LV ที่ผู้จัดการฝ่ายมอบหมายเป็นผู้ทบทวน แล้วผู้จัดการฝ่ายอนุมัติ';
+    return rdyFixRow('<b>' + t + '</b> ' + m, t + ' ' + m, '', 'warn');
+  }
+  /* design ข: for a person with more than one role, a grey line per role they hold whose lines are still open here (the
+     earlier-steps line, which waits for no role, is left out): go on in that role. Away from the approver's role, one more
+     line: finish their own lines, or the approver role's own open lines, then go back to approve. Each button switches
+     role on the same step (appUseRole). None on a step that cannot start yet: its work waits for the approval before it */
+  function rdySwitch(c, st, rows) {
+    if (!APP_ON || !ME || myRoles().length < 2 || (!stOf(c, st[0]) && lockOf(c, idx(st)))) return '';
+    var ap = GATE_BY[st[5]], me = rk(), by = {}, ks = [], h = '';
+    rows.forEach(function (r, i) { if (r.ok || !r.need.length) return; if (!by[r.who]) { by[r.who] = []; ks.push(r.who); } by[r.who].push(i + 1); });
+    ks.forEach(function (k) {
+      if (k === me || k === ap || !rdyCan(c, k)) return;
+      var t = 'ข้อ ' + numList(by[k]) + ' ทำในบทบาท' + role(k)[1];
+      h += rdyFixRow('<b>' + esc(t) + '</b> ซึ่งบัญชีคุณมี', t + ' ซึ่งบัญชีคุณมี', '<button type="button" class="btn sm pri" data-a="urole" data-v="' + esc(k) + '">ทำต่อในบทบาท ' + esc(role(k)[2]) + '</button>', 'rdy-sw');
+    });
+    if (ap !== me && rdyCan(c, ap)) {
+      var n = role(ap)[1], t, m;
+      if (by[me]) { t = 'ทำข้อ ' + numList(by[me]) + ' ให้ครบ'; m = ' แล้วกลับไปอนุมัติในบทบาท' + n; }
+      else if (by[ap]) { t = 'ข้อ ' + numList(by[ap]) + ' ทำในบทบาท' + n; m = rows.filter(function (r) { return !r.ok; }).length > by[ap].length ? ' แล้วอนุมัติเมื่อครบทุกข้อ' : ' แล้วอนุมัติ'; }   // other lines open too: approve waits for them
+      else if (rows.every(function (r) { return r.ok; })) { t = 'ครบทุกข้อแล้ว'; m = ' อนุมัติในบทบาท' + n; }
+      else { t = 'อนุมัติในบทบาท' + n; m = ' เมื่อครบทุกข้อ'; }
+      h += rdyFixRow('<b>' + esc(t) + '</b>' + esc(m), t + m, '<button type="button" class="btn sm" data-a="urole" data-v="' + esc(ap) + '">กลับไปบทบาท ' + esc(role(ap)[2]) + '</button>', 'rdy-sw');
+    }
+    return h;
+  }
+  // the box in place of the "อนุมัติเมื่อ" note: an approval step not yet approved, for GCC staff
+  function readyBox(c, st) {
+    if (!rdyShow(c, st)) return '';
+    var rows = readyRows(c, st), k = GATE_BY[st[5]], n = rows.filter(function (r) { return r.ok; }).length, a = st[0] === '1.3' ? rdyAsg(c) : null;
+    var li = rows.map(function (r) {
+      var s = rowState(r), x = a && r.kind === 'pre' ? a : null, cl = (s === 'ok' ? 'ok' : s === 'todo' ? '' : 'bad') + (x && x.x ? ' rdy-asg' : '');
+      return '<li' + (cl ? ' class="' + cl.trim() + '"' : '') + '><i></i>' + (x ? '<span class="t rdy-tx" title="' + esc(x.tip) + '">' + x.t + '</span>' : '<span class="t" title="' + esc(r.t) + '">' + esc(r.t) + '</span>') +
+        rdyWho(c, r.who) + '<span class="s">' + RDY_CHIP[s] + '</span>' + (x && x.x ? '<div class="rdy-x">' + x.x + '</div>' : '') + '</li>';
+    }).join('');
+    // a person with several roles who is not in the approver's role reads which role they work in now
+    var apS = PR_SHORT[k] || role(k)[1], other = APP_ON && ME && myRoles().length > 1 && rk() !== k, mine = !other && rdyMine(c, k);
+    // two parts that each stay whole: on a phone the approver goes under the role in use instead of being cut (19-ready.css)
+    var apH = other ? '<span>คุณทำในบทบาท <em>' + esc(role(rk())[1]) + '</em> ·</span> <span>ผู้อนุมัติ <em>' + esc(apS) + '</em></span>' : 'ผู้อนุมัติ <em>' + esc(apS + (mine ? ' · คุณ' : '')) + '</em>';
+    var apT = other ? 'คุณทำในบทบาท ' + role(rk())[1] + ' · ผู้อนุมัติ ' + role(k)[1] : 'ผู้อนุมัติ ' + role(k)[1] + (mine ? ' · คุณ' : '');
+    return '<div class="rdy"><div class="rdy-h"><b>ก่อนอนุมัติขั้น ' + st[0] + '</b><span class="rdy-ap' + (other ? ' two' : '') + '" title="' + esc(apT) + '">' + apH + '</span>' +
+      '<span class="n">ครบ ' + n + ' จาก ' + rows.length + '</span></div><ol class="rdy-l">' + li + '</ol>' + rdyGap(c, st, rows) + rdyRemove(c, st, rows) + rdyWarn(c, st) + rdySwitch(c, st, rows) + '</div>';
+  }
+  /* the roles no open account holds, for the admin's inbox (57-inbox.js): over the cases not closed, each step not done
+     from the current one on asks for the roles of stepRoles (an approval step: rdyNeed, its box's open lines). dist 0 when the step can be worked now (from the current step
+     up to the next approval, lockOf), else how many steps after the current one. Per role: the nearest step (dist, then
+     step order, then its place in stepRoles), stuck = the cases held up now and the steps they wait at, cases = every case
+     that needs the role. [] unless the person holds the admin right on the app page */
+  function roleGapItems() {
+    if (!APP_ON || !apAdm() || !STAFF_ROLES.some(function (k) { return roleHas(k) === false; })) return [];
+    var by = {}, L = [], has = {};
+    function gap(k) { if (!(k in has)) has[k] = roleHas(k) === false; return has[k]; }   // once per role, not per step
+    DB.cases.forEach(function (c) {
+      var c0 = cur(c); if (!c0 || closed(c)) return;
+      var i0 = idx(c0), best = {};
+      STEPS.forEach(function (st, i) {
+        if (i < i0 || stOf(c, st[0]) === 'done') return;
+        var d = lockOf(c, i) ? i - i0 : 0;
+        (st[5] ? rdyNeed(st, readyRows(c, st)) : stepRoles(st)).forEach(function (k, p) {
+          if (!gap(k)) return;
+          var b = best[k];
+          if (!b || d < b.d || (d === b.d && i < b.i)) best[k] = { d:d, i:i, p:p, sid:st[0] };
+        });
+      });
+      Object.keys(best).forEach(function (k) {
+        var b = best[k], g = by[k];
+        if (!g) { g = by[k] = { k:k, sid:b.sid, dist:b.d, i:b.i, p:b.p, stuck:0, cases:0, at:[] }; L.push(g); }
+        g.cases++;
+        if (b.d === 0) { g.stuck++; if (g.at.indexOf(b.sid) < 0) g.at.push(b.sid); }
+        if (b.d < g.dist || (b.d === g.dist && (b.i < g.i || (b.i === g.i && b.p < g.p)))) { g.sid = b.sid; g.dist = b.d; g.i = b.i; g.p = b.p; }
+      });
+    });
+    L.forEach(function (g) { g.at.sort(function (a, b) { return idx(stepById(a)) - idx(stepById(b)); }); });
+    return L.sort(function (a, b) { return a.dist - b.dist || a.i - b.i || a.p - b.p; });
+  }
+  // the approver in the step's meta row, after the roles that work the step: words only (แบบ 1, metaItem in 44-cases.js)
+  function apvBadge(st) { var k = GATE_BY[st[5]]; return metaItem('ผู้อนุมัติ', role(k)[2], 'ผู้อนุมัติ ' + role(k)[1], 'apv'); }
+  // มอบหมายตัวเอง: the manager names themself, as picking their own name from the list would
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-a=asgme]'); if (!t) return;
+    var c = curCase(), me = asgSelf(); if (c && me) asgSave(c, me);
+  });
+  // ไปที่ทีม: the form tab, with the team table in the middle of the view
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-a=rdyteam]'); if (!t) return;
+    S.ptab = 'form'; render();
+    var tb = document.getElementById('teamT'); if (tb) tb.scrollIntoView({ block:'center' });
   });
   if (APP_ON) appStart(); else render();
 })();
