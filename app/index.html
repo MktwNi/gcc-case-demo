@@ -2134,6 +2134,20 @@ html[data-theme=dark] .ibx-o:hover{background:var(--tint-2)}
   .rdy-h .rdy-ap.two>span{white-space:nowrap}      /* (the approver alone keeps one line, cut with an ellipsis) */
   .rdy-l .t.rdy-tx{flex-wrap:wrap;row-gap:2px}     /* line 1 at 1.3: the name and เปลี่ยน go under the words instead of both being cut */
 }
+/* the case summary for อบก. (62-tgo-summary.js, 10/12/2569): the button in the case list's tab row and its window.
+   Colours come from the theme variables, so the dark theme needs nothing of its own; the labels never wrap */
+.ct-bar>.tgo-b{margin-left:auto}
+.ct-bar>.tgo-b+.btn{margin-left:0}
+.tgo-h{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;white-space:nowrap;font-size:14px}
+.tgo-h b{font-weight:600;color:var(--ink)}
+.tgo-h span{margin-left:auto;color:var(--mut);font-size:13px}
+.tgo-l{max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.tgo-r{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line);font-size:13.5px;cursor:pointer}
+.tgo-r:first-child{border-top:0}
+.tgo-r input{margin:0}
+.tgo-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.tgo-d{white-space:nowrap;color:var(--mut)}
+.tgo-r .chip{white-space:nowrap}
 /* ---------- the app page only: sign-in, who is signed in, saving, accounts and invitations ---------- */
 .ap{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh;padding:32px 16px}
 .ap-card{width:100%;max-width:420px;padding:28px 28px 24px;border-radius:24px;box-shadow:0 24px 48px -28px rgba(15,30,61,.45),0 0 0 1px var(--line)}
@@ -2423,7 +2437,9 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   var F41_SUM = ['เป็นไปตามเกณฑ์/โปรแกรมมีข้อมูลครบถ้วน เพียงพอ','เป็นไปตามประเภทของการทวนสอบและระดับความเชื่อมั่นแบบจำกัด','เป็นไปตาม claim ที่เกณฑ์ระบุ','ความเสี่ยงตกค้างอยู่ในระดับที่ยอมรับได้ และสอบกลับได้จากเอกสารการทวนสอบ'];
   var F41_OP = [['unmod','ความเห็นแบบไม่มีเงื่อนไข (Unmodified)',''],['qual','ความเห็นแบบมีเงื่อนไข (Qualified)','ระบุเหตุผลและปริมาณที่คลาดเคลื่อน'],['adv','ความเห็นแบบไม่เห็นด้วย (Adverse)','ระบุเหตุผลและปริมาณที่คลาดเคลื่อน'],
     ['disc','งดให้ความเห็น (Disclaimer)','ระบุคำอธิบาย'],['none','ไม่ยืนยันการอ้างสิทธิ์ (ไม่ออกถ้อยแถลง)','เหตุผล']];
-  var TEAM_ROLES = ['หัวหน้าผู้ทวนสอบ','ผู้ทวนสอบ','ผู้เชี่ยวชาญทางเทคนิค','ผู้ทบทวนอิสระ'];
+  // ผู้ทวนสอบฝึกหัด is part of the verification team; ผู้สังเกตการณ์ comes to the site only: not in the team (vteam), no F-GCC-08/09 needed,
+  // listed with the participants (F-GCC-33, the summary for อบก.) (10/12/2569)
+  var TEAM_ROLES = ['หัวหน้าผู้ทวนสอบ','ผู้ทวนสอบ','ผู้ทวนสอบฝึกหัด','ผู้เชี่ยวชาญทางเทคนิค','ผู้สังเกตการณ์','ผู้ทบทวนอิสระ'];
   var SECTOR = { a:'อุตสาหกรรมการผลิตทั่วไป', b:'การจัดการและกำจัดของเสีย', c:'กิจกรรมการบริการทั่วไป' };
   var BOUND = { op:'การควบคุมการดำเนินงาน', fin:'การควบคุมทางการเงิน', eq:'ส่วนได้เสียตามสัดส่วน' };
   var PRINT_OF = { f24:'F-GCC-24', f30:'F-GCC-30', f31:'F-GCC-31', gate:'F-GCC-31', f32:'F-GCC-32', f41:'F-GCC-41' };
@@ -2438,12 +2454,15 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   function contactTxt(c) { var f = c.f24 || {}; return [f.cName, f.cPos, f.cTel, f.cMail].filter(Boolean).join(' · '); }
   function lead(c) { return (c.team.filter(function (m) { return m.r === 'หัวหน้าผู้ทวนสอบ' && m.n; })[0] || {}).n || c.lv; }
   function irName(c) { return (c.team.filter(function (m) { return m.r === 'ผู้ทบทวนอิสระ' && m.n; })[0] || {}).n || c.ir; }
-  function vteam(c) { return c.team.filter(function (m) { return m.r !== 'ผู้ทบทวนอิสระ' && m.n; }); }
+  // the verification team: everyone named but the independent reviewer and the observers; siteTeam adds the observers back
+  // (who come to the site: F-GCC-33 participants, the client's copy of the team)
+  function vteam(c) { return c.team.filter(function (m) { return m.r !== 'ผู้ทบทวนอิสระ' && m.r !== 'ผู้สังเกตการณ์' && m.n; }); }
+  function siteTeam(c) { return c.team.filter(function (m) { return m.r !== 'ผู้ทบทวนอิสระ' && m.n; }); }
   function teamNames(c) { return [''].concat(vteam(c).map(function (m) { return m.n; })); }
   function sizeTotal(c) { var s = sizeVals(c), t = 0; for (var i = 0; i < 4; i++) t += num(s[i]); return t; }
   function sizeTxt(t) { return !t ? '' : t <= 6 ? 'เล็ก' : t <= 9 ? 'กลาง' : 'ใหญ่'; }
   function visitDate(c) { return (c.f32 || {}).vd || (c.f24 || {}).visit || acts(c)[8].e; }
-  function impTxt(c) { var t = c.team.filter(function (m) { return m.n; }); return t.length && t.every(function (m) { return m.f09; }) ? 'ทุกคนในคณะและผู้ทบทวนอิสระลงนาม F-GCC-09 แล้ว' : 'ยังรอ F-GCC-09 บางคน'; }
+  function impTxt(c) { var t = c.team.filter(function (m) { return m.n && m.r !== 'ผู้สังเกตการณ์'; }); return t.length && t.every(function (m) { return m.f09; }) ? 'ทุกคนในคณะและผู้ทบทวนอิสระลงนาม F-GCC-09 แล้ว' : 'ยังรอ F-GCC-09 บางคน'; }
   function pareto(c) {
     var all = ((c.f31 || {}).pa || []).map(function (r, i) { return { i:i, r:r, t:num(r.t) }; });
     var rows = all.filter(function (x) { return x.r.s || x.t; }), blank = all.filter(function (x) { return !(x.r.s || x.t); });
@@ -2462,7 +2481,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   function teamChecks(c) {
     var irs = c.team.filter(function (m) { return m.r === 'ผู้ทบทวนอิสระ' && m.n; }), names = vteam(c).map(function (m) { return m.n; });
     var both = irs.length === 1 && names.indexOf(irs[0].n) >= 0;
-    var miss = c.team.filter(function (m) { return m.n && !(m.f08 && m.f09); }).map(function (m) { return m.n; });
+    var miss = c.team.filter(function (m) { return m.n && m.r !== 'ผู้สังเกตการณ์' && !(m.f08 && m.f09); }).map(function (m) { return m.n; });
     return [
       { t:'มีหัวหน้าผู้ทวนสอบในทีม', ok:c.team.some(function (m) { return m.r === 'หัวหน้าผู้ทวนสอบ' && m.n; }), msg:'ยังไม่มีหัวหน้าผู้ทวนสอบ', kind:'' },
       { t:'มีผู้ทบทวนอิสระ 1 คน', ok:irs.length === 1, msg:'ต้องมีผู้ทบทวนอิสระ 1 คน', kind:'' },
@@ -2970,7 +2989,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     }).join('');
   }
   function f33Print(c) {
-    var f = c.f24 || {}, vd = visitDate(c), rows = vteam(c).map(function (m) { return { n:m.n, p:m.r + ' (GCC)' }; }).concat(c.f33.rows.filter(function (x) { return x.n || x.p; }));
+    var f = c.f24 || {}, vd = visitDate(c), rows = siteTeam(c).map(function (m) { return { n:m.n, p:m.r + ' (GCC)' }; }).concat(c.f33.rows.filter(function (x) { return x.n || x.p; }));
     while (rows.length < 18) rows.push({});
     return pfHead({ title:'รายชื่อผู้เข้าร่วมในการทวนสอบ' }) + pfKV([['ชื่อผู้ใช้บริการ', '', pv(f.org)], ['โปรแกรม', '', '☒ การทวนสอบ CFO'], ['ขอบข่าย', '', pv(sectorTxt(c))]]) +
       pfBar('บันทึกการเข้าประชุมเปิดและปิดการประชุม') + '<table class="nh"><thead><tr><th class="c" rowspan="2" style="width:7%">ที่</th><th rowspan="2">ชื่อ-นามสกุล</th><th rowspan="2" style="width:26%">ตำแหน่ง</th><th class="c" colspan="2">ลงนาม</th></tr>' +
@@ -4955,7 +4974,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var f = c.f24 || {}, vd = visitDate(c), o = { bold:false };
     X.at(1, 0, 1, f.org, o); X.boxIn(X.cell(1, 1, 1), 0, true); X.at(1, 2, 1, sectorTxt(c), o);
     X.append(X.cell(2, 1, 3), ' ' + dTH(vd)); X.append(X.cell(2, 1, 4), ' ' + dTH(vd));
-    var rows = vteam(c).map(function (m) { return { n:m.n, p:m.r + ' (GCC)' }; }).concat((c.f33.rows || []).filter(function (x) { return x.n || x.p; }));
+    var rows = siteTeam(c).map(function (m) { return { n:m.n, p:m.r + ' (GCC)' }; }).concat((c.f33.rows || []).filter(function (x) { return x.n || x.p; }));
     X.rowsFill(2, 2, rows.map(function (x, i) { return [String(i + 1), x.n, x.p]; }), o);
   } };
 
@@ -6311,7 +6330,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
      and complaints stay in the month view: they are nobody's appointment. Clicking a cell picks the day for the cards
      below; it never moves the table ---------- */
   var SC_PLAN = [[7, '2.3'], [9, '3.3'], [13, '4.2'], [14, '4.4'], [15, '4.4']];   // the Master Plan dates the month view shows, with the step whose holder does the work
-  var SC_RANK = { 'หัวหน้าผู้ทวนสอบ':0, 'ผู้ทวนสอบ':1, 'ผู้ทบทวนอิสระ':3 };
+  var SC_RANK = { 'หัวหน้าผู้ทวนสอบ':0, 'ผู้ทวนสอบ':1, 'ผู้ทวนสอบฝึกหัด':1, 'ผู้สังเกตการณ์':2, 'ผู้ทบทวนอิสระ':3 };
   var SC_OFF = [['admin', 'clip', /ธุรการ/, 'ธุรการ'], ['mgr', 'shield', /ผู้จัดการฝ่าย/, 'ผู้จัดการฝ่าย'], ['sales', 'coin', /ใบเสนอราคา/, 'ใบเสนอราคา']];   // office rows: role, icon, step holder text, short row name
   function monday(d) { return addDays(d, -((new Date(d + 'T00:00:00Z').getUTCDay() + 6) % 7)); }
   function scTeam(c) { var l = vteam(c).map(function (m) { return m.n; }); return l.length ? l : lead(c) ? [lead(c)] : []; }
@@ -6329,7 +6348,8 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var it = [], seen = {}, rank = { site:0, due:1, plan:2 };
     cases().forEach(function (c) {
       var vd = visitDate(c), k = cur(c), a = acts(c);
-      if (vd) scTeam(c).forEach(function (n) { it.push({ k:'p:' + n, d:vd, t:'site', c:c, s:'3.2', txt:'ลงพื้นที่', done:stOf(c, '3.2') === 'done' }); });
+      if (vd) scTeam(c).concat(siteTeam(c).filter(function (m) { return m.r === 'ผู้สังเกตการณ์'; }).map(function (m) { return m.n; })).forEach(function (n) {   // observers go to the site too
+       it.push({ k:'p:' + n, d:vd, t:'site', c:c, s:'3.2', txt:'ลงพื้นที่', done:stOf(c, '3.2') === 'done' }); });
       if (k) { var du = due(c, k); scWho(c, k).forEach(function (w) { it.push({ k:w, d:du, t:'due', c:c, s:k[0], txt:k[0] + ' ' + k[2], late:diff(du) < 0 }); }); }
       SC_PLAN.forEach(function (p) { var st = stepById(p[1]); if (a[p[0]] && st) scWho(c, st).forEach(function (w) { it.push({ k:w, d:a[p[0]].e, t:'plan', c:c, s:p[1], txt:MP[p[0]], done:stOf(c, p[1]) === 'done' }); }); });
     });
@@ -7203,7 +7223,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var list = tab === 'closed' ? shut : tab === 'all' ? all : open;
     var h = '<div class="ct-bar"><div class="tabs" role="tablist">' + [['open', 'กำลังทำ', open.length, 'play'], ['closed', 'ปิดแฟ้มแล้ว', shut.length, 'archive'], ['all', 'ทั้งหมด', all.length, 'docs']].map(function (t) {
       return '<button type="button" role="tab" data-a="cft" data-v="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + ic(t[3]) + '<span>' + t[1] + '<span class="n">' + t[2] + '</span></span></button>';
-    }).join('') + '</div><div class="sp"></div>' + ysel + (S.role === 'admin' ? '<button type="button" class="btn pri" data-a="newcase">' + ic('plus') + 'เปิดเคสใหม่และเชิญลูกค้า</button>' : '') + '</div>';
+    }).join('') + '</div><div class="sp"></div>' + ysel + tgoBtn() + (S.role === 'admin' ? '<button type="button" class="btn pri" data-a="newcase">' + ic('plus') + 'เปิดเคสใหม่และเชิญลูกค้า</button>' : '') + '</div>';
     if (!list.length) return h + '<section class="card pad empty">' + (all.length ? 'ไม่มีเคสในแท็บนี้' : every.length ? 'ไม่มีเคสของปีนี้' : 'ไม่มีเคสที่บทบาทนี้เห็น') + '</section>';
     var groups = PH.map(function (p, i) { return { name:'ช่วงที่ ' + i + ' · ' + p[0], icon:p[1], list:[] }; }), fin = {};
     list.forEach(function (c) { var k = cur(c), y; if (k) groups[k[1]].list.push(c); else { y = caseYear(c); (fin[y] = fin[y] || { name:'ครบทุกขั้น · ปี ' + y, icon:'check', list:[] }).list.push(c); } });
@@ -8008,7 +8028,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   var SB = null, USERS = [], MEMBERS = [], INVITES = null;
   var APP = { ready:false, view:'boot', msg:'', ok:'', code:'', inv:null, setup:false, nm:'', busy:false, saving:false, again:false, redraw:false, dirty:false, swk:'', up:0, err:'', hard:false, t:0, loaded:0, ext:'', email:'', name:'', last:'' };
   var SYNC = appSync0();
-  var P_CORE = ['name', 'short', 'job', 'start', 'code', 'contact', 'lv'], P_META = ['ir', 'folder', 'inv'], P_ROWS = ['id', 'track', 'att', 'fl', 'mail', 'log', 'ofs', 'ofsOk'];
+  var P_CORE = ['name', 'short', 'job', 'start', 'code', 'contact', 'lv'], P_META = ['ir', 'folder', 'inv', 'tgoRound'], P_ROWS = ['id', 'track', 'att', 'fl', 'mail', 'log', 'ofs', 'ofsOk'];
   var P_SPECIAL = { core:1, meta:1, cin:1, cview:1, ofs:1 };
   var CLIENT_ACT = { '1.1':1, '1.7':1, '2.3':1, '3.4':1, '4.3':1, '5.2':1 };
   var REG_KEYS = ['docs', 'ann', 'dar', 'refs', 'f28', 'holx', 'mlc'];
@@ -8348,7 +8368,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var o = {}; Object.keys(c.ofs || {}).forEach(function (k) { if (CLIENT_ACT[k]) cin.ofs[k] = c.ofs[k]; else o[k] = c.ofs[k]; });
     out.ofs = { ofs:o, ofsOk:c.ofsOk || {} };
     out.cin = cin;
-    out.cview = { team:vteam(c).map(function (m) { return { n:m.n, r:m.r }; }), f31:{ sites:(c.f31 || {}).sites || '' }, f41:{ op:(c.f41 || {}).op || '', opWhy:(c.f41 || {}).opWhy || '' } };
+    out.cview = { team:siteTeam(c).map(function (m) { return { n:m.n, r:m.r }; }), f31:{ sites:(c.f31 || {}).sites || '' }, f41:{ op:(c.f41 || {}).op || '', opWhy:(c.f41 || {}).opWhy || '' } };
     return out;
   }
   function appDefaults() {
@@ -11297,6 +11317,179 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     S.ptab = 'form'; render();
     var tb = document.getElementById('teamT'); if (tb) tb.scrollIntoView({ block:'center' });
   });
+  /* the case summary for อบก. (แบบฟอร์มไฟล์สรุปเคสทวนสอบ CFO.xlsx, from the owner 08/12/2569), written by
+     build/tools/make_tgo_template.py: each part of the file as stored in it; 62-tgo-summary.js fills it */
+  var TGO_TPL = {"f": "แบบฟอร์มไฟล์สรุปเคสทวนสอบ CFO.xlsx", "t": "xlsx", "e": [["[Content_Types].xml", 8, 977701921, 1420, "xFTJbsIwEL1X6j9EvlaJgUNVVQQOXY4tEvQDTDwhFolteQYKf9+JWVRVLEIg9ZIosedt9kx/uGrqZAkBjbO56GYdkYAtnDZ2louvyXv6JBIkZbWqnYVcrAHFcHB/15+sPWDC1RZzURH5ZymxqKBRmDkPlldKFxpF/Blm0qtirmYge53OoyycJbCUUoshBv1XKNWipuRtxb83SqbGiuRls6+lyoXyvjaFIhYql1b/IUldWZoCtCsWDUNn6AMojRUANXXmg2HGMAYiNoZCHuQMUONlpFtXGVdGYVgZjw9s/QhDu3Lc1bbuk48jGA3JSAX6UA17l6tafrswnzo3z06DXBpNjChrlLE73Sf442aU8dW9sZDWXwS+UEfvn3QQ33WQ8Xl9FBHmjHGkdQ146+OPoOeYKxVAj4m7aHZzAb+xT+ng1h4F55GnR4DLU9i1aludegaCQAb2zXro0u8ZefRcHTu0s02DPsAt4ywd/AAAAP//AwA="], ["_rels/.rels", 8, 590370229, 588, "rJJNT8MwDIbvSPyHyPfV3ZAQQkt3QUi7IVR+gEncD7WNoyQb3b8nHBBUGoMDR3+9fvzK2908jerIIfbiNKyLEhQ7I7Z3rYaX+nF1ByomcpZGcazhxBF21fXV9plHSnkodr2PKqu4qKFLyd8jRtPxRLEQzy5XGgkTpRyGFj2ZgVrGTVneYviuAdVCU+2thrC3N6Dqk8+bf9eWpukNP4g5TOzSmRXIc2Jn2a58yGwh9fkaVVNoOWmwYp5yOiJ5X2RswPNEm78T/XwtTpzIUiI0Evgyz0fHJaD1f1q0NPHLnXnENwnDq8jwyYKLH6jeAQAA//8DAA=="], ["xl/workbook.xml", 8, 161556573, 2354, "rFXdauNGFL4v9B1UkVtFM7Lk2CLyYlsWzZIsJkmTmwUzkUbREP24o3HssCyUsjf7BKXtVSmlUNh75W30KD0z8u+6FDdbYc9ofvTNd875zpnTV4ss1R4pL1mRezo+RrpG87CIWH7v6d9dB0ZH10pB8oikRU49/YmW+qve11+dzgv+cFcUDxoA5KWnJ0JMXdMsw4RmpDwupjSHlbjgGREw5PdmOeWURGVCqchS00KobWaE5XqD4PJDMIo4ZiH1i3CW0Vw0IJymRAD9MmHTcoWWhYfAZYQ/zKZGWGRTgLhjKRNPClTXstA9u88LTu5SMHuBHW3B4deGP0bQWKuTYGnvqIyFvCiLWBwDtNmQ3rMfIxPjHRcs9n1wGJJtcvrIZAzXrHj7hazaa6z2BgyjL0bDIC2lFRec90I0Z83N0nunMUvpTSNdjUynb0gmI5XqWkpKMYqYoJGnn8CwmNPNBFjFZ9PBjKWw2kJty9HN3lrOYw4DiH0/FZTnRNBhkQuQ2pL6l8pKYQ+TAkSsXdLvZ4xTyB2QEJgDLQldcleOiUi0GU893Xff1tVfdfVbXX16uyU4sq/u/yA5EkqLTbCyYdK8f24xEOLuSlZjwTV4P/PPwbVX5BEcDeGMlnl4Bp7ErUkechdP3nWHnaFlWchAThAYtu93jH7LdwwcBKMAtewO8vF7MIa33bAgM5EsYyihPd2GgO0tXZDFagUjd8aiDY13aPkYsv+sWa29lwbLanXD6LzcRFsOtcUty6Ni7ukGRlDtnnaHc7V4yyKReLrVshzQTzP3LWX3CTDGli0nQdWSmafvMPIbRgE8hmx2GJlblFRdBGqq13KlZRX73+uqqqtf6+cf6uqDmvmprv6sq5/V+6e6+gUqtCyqKgogbleS4GcRlkbvwv1YP38EKSlBPdfVH9sHbKFAbVujWEorK3YRjVlOI5lqwHVrtGQ8WaR5djzmLBeTPpR7mXwhSa9W/JDeO9Cob476R9g9en2EnVNz6yAQ6y4JgA/HXJOd8kAXI6sjSdOFOC+F6iGbGAQG26h/grq2gUYtx7A7Xcvo2C3LGNq+NXJORv5o4EhlyhvN/T/qukpqd3VVSpYJ4eKak/ABLthLGg9ICamkImUC322yA6czQC2gaAcY0gh3kTEYtG3D8YOWc4L94cgJNmSl+fELq2rHVF9TImZQjmQlUmNXtsFydj0ZNxPLeO9UHffSl35ffv1vG6/A+pQeuDm4OXDj8M3F9cWBe89H15PbQGn7H61toiFbpSFzFcPe3wAAAP//AwA="], ["xl/_rels/workbook.xml.rels", 8, 1638312266, 839, "vJLNasQwDITvhb6D0b1xkv5Qyjp7KYW9ttsHMLESh01sY6k/efualO42sKSX0KMkNPMxzGb7OfTiHSN13ikoshwEutqbzrUKXvdPV/cgiLUzuvcOFYxIsK0uLzbP2GtOT2S7QCKpOFJgmcODlFRbHDRlPqBLl8bHQXMaYyuDrg+6RVnm+Z2MvzWgmmmKnVEQd+YaxH4Myflvbd80XY2Pvn4b0PEZC8mJC5Ogji2ygmn8XhZZAgV5nqFck+HDxwNZRD5xHFckp0u5BFP8M8xiMrdrwpDVEc0Lx1Q+OqUzWy8lc7MqDI996vqxKzTNP/ZyVv/qCwAA//8DAA=="], ["xl/worksheets/sheet1.xml", 8, 4205769214, 5858, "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"], ["xl/worksheets/sheet2.xml", 8, 2882774424, 2503, "rJZdj9o6EIbvK53/YPmefJJAEKHiI1F7Uamq2nOuvcZAtEmc2gZ2VfW/d2wv2SQgtGdVCUjiGT+e1zPxMP/4VJXoxIQseJ1i3/EwYjXl26Lep/jH93w0xUgqUm9JyWuW4mcm8cfFPx/mZy4e5YExhYBQyxQflGpmrivpgVVEOrxhNVh2XFREwaPYu7IRjGzNpKp0A8+L3YoUNbaEmXgLg+92BWUbTo8Vq5WFCFYSBfHLQ9HIC62ib8FVRDwemxHlVQOIh6Is1LOBYlTR2ed9zQV5KEH3kz8mFD0J+ATwDS/LmPGrlaqCCi75TjlAdm3M1/ITN3EJbUnX+t+E8ceuYKdCJ/AVFbwvJD9qWcErLHwnLG5hervE7FhsU/xrGnuTaZ5loyhK8tHY88LRcj1ejjZZmK2XEz8YJ6vfeDHfFpBhrQoJtkvx0p/lEXYXc1M//xbsLDv3SJfjA+eP2vAZlvGAIFnJqC4MROByYmtWlilegTL50zDhFoBuS+zeX+i5KeCvAm3ZjhxL9Y2fP7Fif1DwtoQOvB2mAmbb5w2TFEoSlnYCEyjlJUDgF1WFfregpMiTuZ6LrTqkeBw5YTIdh5MIowcmVV5oKEb0KBWv/rNOvg6xhUDsBgIzXiB+4MRJEvhTTbkzM36ZCdeXmaHvRMkkjmII98ZM18ZvNmdDFFnMBT8jKFKIUDZEv/L+DGh6JwLfgTu7ers7N7cmhrxQTVlqTIonGMF8CaOnxWTuniAF9MVjZT0A3Hr4Yd9lfXHRe6Spm+FANhzIOwMuKGpl6bIYyPIhvf9PlIakeGpypuMxxQaZ7miYDiTYKV2PpO+xufbwvb5LdsPF77vkN1yC1qW3E/C2XiU4cJK2St6aYc2B2uhoH6RvZT1Ck/1BvOuubSB3c8eW3bHlt2098ZCIvyJec/rio0F5W4/b4ru2ofg7tuyOLb9t64mHFP8V8ZrTFx8PxFuP2+K7tqH4O7bsjg1ah47IrvfKtOJtA7BnXMXE3jQKiSg/6uM8gOpsR20vWkEvMufyYBx61NK2lFfMYt6QPftCxL6oJSrZznQIOPaEbSKeo49A3ui+YRoBV3D4X54O8IeJwTniOVC6O87V5UH3rfYv2OIPAAAA//8DAA=="], ["xl/theme/theme1.xml", 8, 1771650677, 6796, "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"], ["xl/styles.xml", 8, 2301704679, 11672, "7Fptb6M4EP5+0v0HxPcUSIAlUchq0xbdSnvVSe1J99UhJrHW4AicNtnT/vcbGwikCQlJ88bq+qXBmPEzM49nxi/9z4uQKq84TgiLXNW401UFRz4bk2jiqn+/eC1HVRKOojGiLMKuusSJ+nnw+2/9hC8pfp5izBUQESWuOuV81tO0xJ/iECV3bIYjeBOwOEQcHuOJlsxijMaJ+CikWlvXbS1EJFJTCb3QryMkRPH3+azls3CGOBkRSvhSylKV0O99nUQsRiMKUBeGiXxlYdhxW1nE+SCydWOckPgxS1jA70CuxoKA+HgTblfrasgvJIHk4yQZlqa313RfxEdKMrUYvxLhPnXQD1jEE8Vn84i76icAKkzQ+x6xt8gTr8DDWa9BP/mhvCIKLYaqDfo+oyxWOLgOLCdbIhTitMcLmrIQiV4BCgldpq1t0SCdnXULCZheNGoCRgqmGMYRb04kcyRGzuGbe+H/oTwj4MQ8Up7w21Y1tiI2Ti55Dbc0yE6zH4i7Sno8Gbmq5+ny750XjjXNCcFL2ydAF0Lpiru2oCk0DPowyTmOIw8elOz3y3IGJI0gHqVsk/329J7EaGm0rfofJIySsUAxuS9PDQiHnIjZpd9ZXfjrOF273XUM3XSk8FHWnURjvMBjV7Uli7SSGmKC1IFcgaB7dQS6sOJFFf0ElnYM23GcrtkxTFPGnkMQSIsDyUYsHkOyy0Ok0QEPp22DPsUBB8ViMpmK/5zNhJqMc8gIg/6YoAmLEBXxLf+i/CVkSUiIrsqnkNDyePqeBWKIbIRa/SUWCaVWd4CcI67VP1Vuv265Vc6MuYaVj0SycuRJzXKoy9+R6ixYQjwm8/CMBNwzwBYK7vmiLgkvNMFuS79yQaZtiR570G7Gj8a4L50sh4a9A0LIhQa4ydBzgUhbMUSWOyEV+5jSZ5Ez/wmKfAyBaxEo0Tz0Qv4VqidYjorFRP4TyqbsZ5p60weRksvSUtklsaZI84fLVRbBaoAPfK2g2Ywuv1AyiUIsSkexBkP5o1h8c+KLlZgPb3G6gloE1YA7YJNthjBgvZcBTocUSz4xWvo0lKVPtrirUufDsvcoO2Ux+QGwDlC3XagL6Aq/71FXLBi2KX96gIKj24n5zh+VFPgVrVLlNmjfxdLTue3wiVUFGWh3q5BPyz1RYMgV8q7wYxZ0B4MV89G6XSsBtHyGrkG2bxdylZX/h5xmUWVLzNyc8cpbjGYveCHToCgTjiG22EfdkVevGbGADTmxgTDlmui2IJuwaZXXcbUxP83DEY49eX5QZPL1oubixodN4V9Ek1JpfT0a1co4V4Z3eCFx9Wm5L9SdGCAMt7agaMB0P8BCUD1cMrLKKVHiHOyoba/JKqy8G+7VgmqlGhURtWlqbA+n1+BOc6hdc8OjFK3W7AlncRcvzCppXMP/UASdGe9JY8cG3GbGjgaoUYM75982qc2dGmihSG7UzDRApyZNzU28zZybTdCjBt0vRZ9jM/v5NzBPGTwunyY/WIfADbqGhbtmZZMrROd3jJDHi3CgWDq1XDuzXJ0+KuKGo6s+iU0rWmLFaE4o3Bvbcl4JMseL4gRU3q3i4gKrPBtdjQJRaIwDNKf8ZfXSVYvff8p7H+DXrNdf5JVxKcJVi9/fxN0mwxbrSdgU/ZbAZST4r8xj4qr/Pg4/dR8evXbL0YdOy+xgq9W1hg8ty7wfPjx4Xb2t3/8sXaP9wCVaeesXNg0Ms5dQuGobZ8pm4J+LNlctPaTw5WoYYJexd9u2/sUy9JbX0Y2WaSOn5dgdq+VZRvvBNoePlmeVsFtHXrbVNcNIr+0K8FaPkxBTEuW+yj1UbgUnweMOJbTcE1pxpXrwHwAAAP//AwA="], ["xl/sharedStrings.xml", 8, 2457468366, 1312, "rVTdahNBFL4XfIdhrvSimXUhtZXd7UWxt4roAyzJtFnIzsbMRPTOlEBi8c6WkipiXUVRCqZWPPs251GcOZutoauk/sBczPn/vm/ObrDxOO2yR7Kvk0yF/EbD40yqVtZO1E7IH9zfWlnjTJtYteNupmTIn0jNN6KrVwKtDbO1Soe8Y0zvlhC61ZFprBtZTyob2c76aWys2d8RuteXcVt3pDRpV/ietyrSOFGctbKBMiFv+pwNVPJwIDdLh7/Go0AnUWAihPcIXxH2EWYIR4EwUSBcqArvIXzHYoJwgvAKocDiGcIhwgeEKcIn8h8JhM/Odnk28BZhjHBKGRdT6xNeIuQIX7B4ivCGCmweIBxQzSm1HlKOPccX6//VviRDRjByl+rsv2W7uXWn7rpbd92ruW6v/CKRhDlDmCwqRIz2Sc49QjcidDkWzy0iwjWtN5rQGkzn+F3xiFhYRt+I6S5VDue93JlRu5z84+rilDpPel2hK80XdBnNi53M4/MBzBd+86bHrhGCWaVmGfIY9XqH8JHanVUzLLsp85ur69frjH7iOSGgw8byXVgcvWRt8wrApfbnD+ud/rvUqHy5ctOOF6RdNmA51wP34sVwYZnH//vj+r0t7B8u+gE="], ["xl/worksheets/_rels/sheet1.xml.rels", 8, 1261595963, 322, "hI/BisIwFEX3A/5DeHuT1oUMQ1M3IrhV5wNi+toG25eQ9xT9e7McZcDl5XDP5Tab+zypG2YOkSzUugKF5GMXaLDwe9otv0GxOOrcFAktPJBh0y6+mgNOTkqJx5BYFQuxhVEk/RjDfsTZsY4JqZA+5tlJiXkwyfmLG9Csqmpt8l8HtC9Ote8s5H1Xgzo9Uln+7I59Hzxuo7/OSPLPhEk5kGA+okg5yEXt8oBiQet39p5rfQ4Epm3My/P2CQAA//8DAA=="], ["xl/printerSettings/printerSettings1.bin", 8, 3603399477, 1688, "cmQoYEhlyGcoZggAkkUMJQy6DJ4MYQwKDM4MxkBozmDKgA8wsjCz3WHYw8r8v4GdiYGTYRa3CUcKAyMDP0MEExOQjmBiBpKODCZ4TSFNkhGqHETD8H8gQDfFxdMvVIlBgbGG2YFpUYWDIT5buKCSLFAzqejcUaOGSAjA0hUxzlUAKg72DfECqRVgECBF64hIDw5MDAxuARFuDAzsacjs6TwQ7/+vRw4GYPBBQhCcnZlRQxNoEjhTmnDM4oZrAgtCZEbzFyIEGB3RC1pmBlagNKgoBociIxNDCgMTo6UeolhnBJXQiJIUYlgKzEwWOAushkWPgTwItIOREymqGBlOMDAyMkxDjT2gIogAAAAA//8DAA=="], ["docProps/core.xml", 8, 4290083905, 849, "fZNNT+MwEIbvK/EfIt9T22HpgpUGaYvYyyIhUQTi5rWH4iWxI3tKyL9f57OtqPY2H68fzTuT5NefVZl8gA/G2RXhC0YSsMppY7cr8ri5TS9JElBaLUtnYUVaCOS6OPuWq1oo5+Heuxo8GghJJNkgVL0ib4i1oDSoN6hkWESFjc1X5yuJMfVbWkv1LrdAM8aWtAKUWqKkHTCtZyIZkVrNyHrnyx6gFYUSKrAYKF9wutci+CqcfNB3DpSVwbaGk9KpOas/g5mFTdMsmvNeGufn9Pnu90NvNTW225UCUuRaCTRYQpHTfRijsPvzFxQO5TmJsfIg0fni13rd96a82/Q7tI3zOsRXR1mUaQjKmxrj/QbmUSGqSxnwLh701YD+2Q74r+VO6eHDhIFzlI3qe28sgi4yli1TnqXs+4ZdCXYpOH+ZkZMoHw8x2ACdxAWKYd1T5+l8fbO5JZHHL1K2TNnFhkfYD5Gxl87J0fs9sBqH/i/xcMJsKVh2QJwAvTEV4Vvn28HzPus/7+jE4gNK3I2bP1k6/AmKfw=="], ["docProps/app.xml", 8, 3795847544, 1089, "nFTNbtNAEL4j8Q7G98ZOW1Uo2rgqKagHChFJyxEN63G8qr1r7W6jhBNCXHgCBJwQQkhI3Ddvs4/C2FZdhxYE3ObP33zzzazZ4aosgiVqI5Qch8NBHAYouUqFXIzDs/mjnfthYCzIFAolcRyu0YSHyd07bKpVhdoKNAFBSDMOc2urURQZnmMJZkBpSZlM6RIsuXoRqSwTHI8VvyxR2mg3jg8iXFmUKaY7VQcYtoijpf1f0FTxmp85n68rIpywo6oqBAdLUyangmtlVGaDhyuOBYv6SUbsZsgvtbDrJGZR32UzDgVOCDjJoDDIousAO0GoRZuC0CZhSztaIrdKB0a8Itn2w+AlGKzpjMMlaAHSEq26rHUau6iM1clzpS9MjmgNi6igDTZmv7Zvi/1ktykg44+FLdYTKDENnoFc4L+0GN7eoubYzkq9t1WYC1ugeZpNQdtbRNnri9JQayVpWXr33bsv3jnvPvnNa+/eNpH33n3z7kNj//DuY1+jTi3v3vjNO++o4LN3G+++9tF+88lftbs31ULaF0ca4cZ2moWTCL+MfQoSFqgp0VkTVVYg1xTqrMdCXpizaq6OweLVfW0H2SwHjSmdZHd/XYCd0GnpgkAe0J3Vm9j2O9dM8nrx6RXEzUT9WM7bP0IyPBjEezG9g16MRddvP/kJAAD//wMA"]]};
+  /* ---------- the case summary for อบก. (approved 10/12/2569): each อบก. round the verification body sends สมอ. one Excel
+     file of the CFO cases of that round, on the owner's form (TGO_TPL, แบบฟอร์มไฟล์สรุปเคสทวนสอบ CFO.xlsx).
+     Page เคสลูกค้า, admin and mgr: a round, the meeting date and the cases; the file opens in the preview window (34-preview.js).
+       sheet สรุปเคสทวนสอบ  one block of rows per case, by site date: sequence, company, round, site date and industry once,
+                            merged down the block; one verifier and position per row (F, G); every participant in H, the
+                            observers marked and only there; one blank row between blocks
+       sheet ข้อมูลสรุป      the round and meeting date in the title, one row per company: CFO 1 (each case), the rest 0
+     Every other part of the file (styles, widths, fonts, page set-up) is the form's own; two border styles are added for a
+     case of one row. The round is kept on each case chosen as meta.tgoRound (52-app.js), so it is ticked next time ---------- */
+  var TGO_IND = { a:'อุตสาหกรรมการผลิตทั่วไป (General Manufacturing Industries)', b:'การจัดการและกำจัดของเสีย (Waste Handling and Disposal)',
+    c:'กิจกรรมการบริการทั่วไป (General Services Activities)' };
+  var TGO_OBS = 'ผู้สังเกตการณ์', TGO = { round:'', meet:'' };
+  // the cell styles of the form (xl/styles.xml) per column B..I: a block's first, middle and last row, a block of one row, the
+  // blank row between blocks; the first block sits under the header's thick line, so it has no top line of its own
+  var TGO_XF = { first0:[40, 23, 24, 25, 26, 26, 26, 41], one0:[33, 34, 35, 36, 37, 37, 37, 38], first:[28, 29, 30, 31, 39, 39, 39, 32],
+    mid:[40, 23, 24, 25, 27, 27, 27, 41], last:[33, 34, 35, 36, 42, 42, 42, 38], one:[43, 44, 45, 46, 47, 47, 47, 48], gap:[15, 15, 16, 17, 18, 18, 18, 19] };
+  var TGO_COLS = 'BCDEFGHI';
+  function tgoInd(c) { var s = (c.f24 || {}).sector || {}; return Object.keys(TGO_IND).filter(function (k) { return s[k]; }).map(function (k) { return TGO_IND[k]; }).join(', '); }
+  function tgoOrg(c) { return String((c.f24 || {}).org || c.name || '').trim(); }
+  function tgoDate(c) { var d = String(visitDate(c) || ''); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ''; }
+  // the observers of a case: they come to the site, are listed with the participants, and are not part of the verification team
+  function tgoObs(c) { return (c.team || []).filter(function (m) { return m.r === TGO_OBS && String(m.n || '').trim(); }).map(function (m) { return String(m.n).trim(); }); }
+  /* one block per case, by site date (a case without one goes last) */
+  function tgoBlocks(list, round) {
+    return list.slice().sort(function (a, b) { var x = tgoDate(a) || '9999', y = tgoDate(b) || '9999'; return x < y ? -1 : x > y ? 1 : 0; }).map(function (c, i) {
+      var ver = vteam(c).map(function (m) { return { n:String(m.n).trim(), r:m.r }; });
+      var part = ver.map(function (m) { return m.n; }).concat(tgoObs(c).map(function (n) { return n + ' (' + TGO_OBS + ')'; }));
+      return { id:c.id, no:i + 1, org:tgoOrg(c), round:round, date:tgoDate(c), ind:tgoInd(c), ver:ver, part:part, n:Math.max(ver.length, part.length, 1) };
+    });
+  }
+  // a date as Excel counts it (days since 30 Dec 1899): the form keeps the site date as a real date
+  function tgoSerial(iso) { var p = iso.split('-'); return Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - Date.UTC(1899, 11, 30)) / 864e5); }
+  function tgoEsc(s) { return xmlSafe(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  /* the shared strings: the header words of the form first, then each new text once */
+  function tgoSst(oldXml) {
+    var d = new DOMParser().parseFromString(oldXml, 'application/xml'), old = [].map.call(d.getElementsByTagNameNS(S_NS, 'si'), function (si) {
+      return [].map.call(si.getElementsByTagNameNS(S_NS, 't'), function (t) { return t.textContent; }).join('');
+    });
+    var list = [], at = {}, uses = 0;
+    function add(s) { s = String(s); uses++; if (at[s] === undefined) { at[s] = list.length; list.push(s); } return at[s]; }
+    return {
+      old:old, add:add,
+      // a part of the form with its string cells pointed at the new table
+      re:function (xml) { return xml.replace(/(<c [^>]*\bt="s"[^>]*>)<v>(\d+)<\/v>/g, function (m, c, k) { return c + '<v>' + add(old[+k]) + '</v>'; }); },
+      xml:function () {
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\r\n<sst xmlns="' + S_NS + '" count="' + uses + '" uniqueCount="' + list.length + '">' +
+          list.map(function (s) { return '<si><t' + (/^\s|\s$/.test(s) ? ' xml:space="preserve"' : '') + '>' + tgoEsc(s) + '</t></si>'; }).join('') + '</sst>';
+      }
+    };
+  }
+  function tgoCell(ref, s, v, sst) {
+    if (v === '' || v == null) return '<c r="' + ref + '" s="' + s + '"/>';
+    return typeof v === 'number' ? '<c r="' + ref + '" s="' + s + '"><v>' + v + '</v></c>' : '<c r="' + ref + '" s="' + s + '" t="s"><v>' + sst.add(v) + '</v></c>';
+  }
+  function tgoRow(r, xf, vals, sst) {
+    return '<row r="' + r + '" spans="2:9" ht="36" customHeight="1" x14ac:dyDescent="0.25">' + xf.map(function (s, j) { return tgoCell(TGO_COLS.charAt(j) + r, s, vals[j], sst); }).join('') + '</row>';
+  }
+  /* sheet สรุปเคสทวนสอบ: the form's rows 1-2 (title line and header), then the blocks from row 3; merges and the print area follow */
+  function tgoSheet1(xml, blocks, sst) {
+    var a = xml.indexOf('<row r="3"'), b = xml.indexOf('</sheetData>'), r = 3, rows = [], merges = [];
+    if (a < 0 || b < 0) throw new Error('แม่แบบสรุปเคสไม่ตรงกับที่ระบบรู้จัก');
+    blocks.forEach(function (k, bi) {
+      if (bi) rows.push(tgoRow(r++, TGO_XF.gap, [], sst));
+      for (var j = 0; j < k.n; j++) {
+        var xf = k.n === 1 ? (bi ? TGO_XF.one : TGO_XF.one0) : !j ? (bi ? TGO_XF.first : TGO_XF.first0) : j === k.n - 1 ? TGO_XF.last : TGO_XF.mid, v = k.ver[j];
+        rows.push(tgoRow(r + j, xf, [j ? '' : k.no, j ? '' : k.org, j ? '' : k.round, j || !k.date ? '' : tgoSerial(k.date),
+          v ? (j + 1) + '. ' + v.n + ' ' : '', v ? v.r : '', k.part[j] ? (j + 1) + '. ' + k.part[j] : '', j ? '' : k.ind], sst));
+      }
+      if (k.n > 1) 'BCDEI'.split('').forEach(function (col) { merges.push(col + r + ':' + col + (r + k.n - 1)); });
+      r += k.n;
+    });
+    var last = Math.max(r - 1, 2), tail = xml.slice(b).replace(/<mergeCells[^>]*>[\s\S]*?<\/mergeCells>/, merges.length ? '<mergeCells count="' + merges.length + '">' + merges.map(function (m) { return '<mergeCell ref="' + m + '"/>'; }).join('') + '</mergeCells>' : '');
+    return { xml:sst.re(xml.slice(0, a)).replace(/<dimension ref="[^"]*"\/>/, '<dimension ref="B1:I' + last + '"/>') + rows.join('') + tail, last:last, merges:merges };
+  }
+  /* sheet ข้อมูลสรุป: the title with the round and the meeting date, then one row per company (two cases of one company count 2) */
+  function tgoSheet2(xml, blocks, round, meet, sst) {
+    var a = xml.indexOf('<row r="3"'), b = xml.indexOf('</sheetData>');
+    if (a < 0 || b < 0) throw new Error('แม่แบบสรุปเคสไม่ตรงกับที่ระบบรู้จัก');
+    var title = 'จำนวนเคสที่ขอการรับรองรอบ การพิจารณาครั้งที่ ' + round + ' (วันที่ ' + tgoLong(meet) + ')';
+    var head = sst.re(xml.slice(0, a).replace(/(<c r="B1"[^>]*\bt="s"[^>]*>)<v>\d+<\/v>/, '$1<v>@T</v>'));
+    if (head.indexOf('<v>@T</v>') < 0) throw new Error('แม่แบบสรุปเคสไม่ตรงกับที่ระบบรู้จัก');
+    head = head.replace('<v>@T</v>', '<v>' + sst.add(title) + '</v>');
+    var cos = [], by = {};
+    blocks.forEach(function (k) { var n = k.org || '-'; if (by[n] === undefined) { by[n] = cos.length; cos.push({ n:n, cfo:0 }); } cos[by[n]].cfo++; });
+    var rows = cos.map(function (x, i) {
+      var r = 3 + i;
+      return '<row r="' + r + '" spans="1:6" ht="22.95" customHeight="1" x14ac:dyDescent="0.6"><c r="A' + r + '" s="2" t="s"><v>' + sst.add(x.n) + '</v></c>' +
+        [x.cfo, 0, 0, 0, 0].map(function (v, j) { return '<c r="' + 'BCDEF'.charAt(j) + r + '" s="3"><v>' + v + '</v></c>'; }).join('') + '</row>';
+    });
+    return { xml:head.replace(/<dimension ref="[^"]*"\/>/, '<dimension ref="A1:F' + Math.max(2 + cos.length, 2) + '"/>') + rows.join('') + xml.slice(b), title:title, rows:cos };
+  }
+  function tgoLong(iso) { if (!iso) return ''; var p = iso.split('-'); return (+p[2]) + ' ' + TH_ML[+p[1] - 1] + ' ' + (+p[0] + 543); }
+  /* the form's styles plus three borders and six cell styles (43-48): a block of one row, lines above and below */
+  function tgoStyles(xml) {
+    var m = /<cellXfs count="(\d+)">([\s\S]*?)<\/cellXfs>/.exec(xml), bm = /<borders count="(\d+)">([\s\S]*?)<\/borders>/.exec(xml);
+    if (!m || !bm || +m[1] !== 43) throw new Error('แม่แบบสรุปเคสไม่ตรงกับที่ระบบรู้จัก');
+    var xfs = m[2].match(/<xf [^>]*?(?:\/>|>[\s\S]*?<\/xf>)/g), nb = +bm[1], ln = function (t) { return '<' + t + ' style="thin"><color indexed="64"/></' + t + '>'; };
+    var borders = ['<border><left style="thin"><color indexed="64"/></left><right/>' + ln('top') + ln('bottom') + '<diagonal/></border>',
+      '<border><left/><right/>' + ln('top') + ln('bottom') + '<diagonal/></border>',
+      '<border><left/><right style="thin"><color indexed="64"/></right>' + ln('top') + ln('bottom') + '<diagonal/></border>'];
+    var add = [[28, 0], [29, 1], [30, 1], [31, 1], [39, 1], [32, 2]].map(function (p) { return xfs[p[0]].replace(/borderId="\d+"/, 'borderId="' + (nb + p[1]) + '"'); });
+    return xml.replace(bm[0], '<borders count="' + (nb + 3) + '">' + bm[2] + borders.join('') + '</borders>').replace(m[0], '<cellXfs count="' + (43 + add.length) + '">' + m[2] + add.join('') + '</cellXfs>');
+  }
+  /* the file: a blob, with what went in (for the tests) */
+  function tgoBuild(list, round, meet) {
+    var ents = TGO_TPL.e.map(function (x) { return { name:x[0], method:x[1], crc:x[2], usize:x[3], data:b64u8(x[4]) }; }), txt = {}, out = {};
+    var want = ['xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml', 'xl/sharedStrings.xml', 'xl/styles.xml', 'xl/workbook.xml'];
+    return Promise.all(ents.filter(function (en) { return want.indexOf(en.name) >= 0; }).map(function (en) {
+      return (en.method === 8 ? inflateRaw(en.data) : Promise.resolve(en.data)).then(function (u) { txt[en.name] = new TextDecoder().decode(u); });
+    })).then(function () {
+      var blocks = tgoBlocks(list, round), sst = tgoSst(txt['xl/sharedStrings.xml']);
+      var s1 = tgoSheet1(txt['xl/worksheets/sheet1.xml'], blocks, sst), s2 = tgoSheet2(txt['xl/worksheets/sheet2.xml'], blocks, round, meet, sst);
+      out['xl/worksheets/sheet1.xml'] = s1.xml; out['xl/worksheets/sheet2.xml'] = s2.xml; out['xl/sharedStrings.xml'] = sst.xml();
+      out['xl/styles.xml'] = tgoStyles(txt['xl/styles.xml']);
+      out['xl/workbook.xml'] = txt['xl/workbook.xml'].replace(/(\$A\$1:\$J\$)\d+/, '$1' + (s1.last + 2));
+      ents.forEach(function (en) { if (out[en.name] === undefined) return; var u = new TextEncoder().encode(out[en.name]); en.method = 0; en.data = u; en.usize = u.length; en.crc = crc32(u); });
+      return { blob:zipBuild(ents), blocks:blocks, merges:s1.merges, last:s1.last, title:s2.title, rows:s2.rows };
+    });
+  }
+  function tgoName(round) { return 'สรุปเคสทวนสอบ CFO รอบ ' + String(round).trim().replace(/[\/\\:*?"<>|]+/g, '-') + '.xlsx'; }
+  function tgoCan() { return S.role === 'admin' || S.role === 'mgr'; }
+  function tgoBtn() { return tgoCan() ? '<button type="button" class="btn tgo-b" data-a="tgoex" title="ไฟล์ Excel สรุปเคสทวนสอบ CFO ของรอบ อบก. ส่ง สมอ.">' + ic('download') + 'Export สรุปเคส อบก.</button>' : ''; }
+  function tgoList() { return cases().slice().sort(function (a, b) { var x = tgoDate(a) || '0000', y = tgoDate(b) || '0000'; return x > y ? -1 : x < y ? 1 : 0; }); }
+  /* the window: round, meeting date and the cases (ticked: the cases already kept with this round) */
+  function tgoOpen() {
+    if (!tgoCan()) return;
+    var rows = tgoList().map(function (c) {
+      var d = tgoDate(c), on = TGO.round && c.tgoRound === TGO.round;
+      return '<label class="tgo-r"><input type="checkbox" data-tgo="' + esc(c.id) + '"' + (on ? ' checked' : '') + '><span class="tgo-n">' + esc(tgoOrg(c) || c.name || c.id) + '</span>' +
+        '<span class="tgo-d">' + (d ? dL(d) : 'ยังไม่มีวันทวนสอบ') + '</span>' + (c.tgoRound ? '<span class="chip">รอบ ' + esc(c.tgoRound) + '</span>' : '') + '</label>';
+    }).join('');
+    modal('Export สรุปเคส อบก.', 'download', '<div class="fg"><div class="f"><label for="tgoRound">รอบ อบก. <span class="req">*</span></label><input id="tgoRound" placeholder="2/2570" value="' + esc(TGO.round) + '" autocomplete="off"></div>' +
+      '<div class="f"><label for="tgoMeet">วันที่ประชุมพิจารณา <span class="req">*</span></label><input type="date" id="tgoMeet" value="' + esc(TGO.meet) + '"></div></div>' +
+      '<div class="tgo-h"><b>เคสในรอบนี้</b><span id="tgoCnt"></span></div><div class="tgo-l" id="tgoList">' + (rows || '<p class="fine">ยังไม่มีเคส</p>') + '</div>' +
+      '<p class="fine" style="margin-top:8px">ไฟล์ Excel ตามแบบฟอร์มสรุปเคสทวนสอบ CFO เรียงตามวันทวนสอบ เคสที่เลือกจะจำรอบนี้ไว้</p>',
+      '<button type="button" class="btn" data-a="mclose">ยกเลิก</button><button type="button" class="btn pri" data-a="tgogo">' + ic('download') + 'Export</button>');
+    tgoCount();
+  }
+  function tgoPicked() { return [].filter.call(document.querySelectorAll('#tgoList [data-tgo]'), function (x) { return x.checked; }).map(function (x) { return caseById(x.getAttribute('data-tgo')); }).filter(Boolean); }
+  function tgoCount() { var n = $('tgoCnt'); if (n) n.textContent = 'เลือก ' + tgoPicked().length + ' เคส'; }
+  function tgoGo() {
+    if (!tgoCan()) return;
+    var round = ($('tgoRound') || {}).value, meet = ($('tgoMeet') || {}).value, list = tgoPicked();
+    round = String(round || '').trim(); TGO.round = round; TGO.meet = meet || '';
+    if (!round) { toast('ใส่รอบ อบก. ก่อน เช่น 2/2570'); return; }
+    if (!meet) { toast('ใส่วันที่ประชุมพิจารณาก่อน'); return; }
+    if (!list.length) { toast('เลือกเคสอย่างน้อย 1 เคส'); return; }
+    if (typeof DecompressionStream === 'undefined') { toast('เบราว์เซอร์นี้ส่งออกไฟล์ไม่ได้ ลองใช้ Chrome, Edge หรือ Safari รุ่นใหม่'); return; }
+    tgoBuild(list, round, meet).then(function (r) {
+      // the round goes on each case chosen (meta); a case this role may not change keeps what it had
+      var ch = 0;
+      list.forEach(function (c) { if (c.tgoRound === round || closed(c) || (APP_ON && !appCanPart(c, 'meta'))) return; c.tgoRound = round; logC(c, 'ส่งออกสรุปเคสทวนสอบ CFO ส่ง อบก. รอบ ' + round); ch++; });
+      if (ch) save();
+      var nm = tgoName(round);
+      if (window.__xportHook) window.__xportHook(nm, r.blob, r); else docPreview(nm, r.blob);
+    }).catch(function (e) { toast('ส่งออกไม่สำเร็จ: ' + e.message); });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-a="tgoex"],[data-a="tgogo"]'); if (!t) return;
+    if (t.getAttribute('data-a') === 'tgoex') tgoOpen(); else tgoGo();
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'tgoRound') {   // the cases already kept with the round typed are ticked
+      var r = t.value.trim();
+      [].forEach.call(document.querySelectorAll('#tgoList [data-tgo]'), function (x) { var c = caseById(x.getAttribute('data-tgo')); x.checked = !!(r && c && c.tgoRound === r); });
+      tgoCount();
+    }
+  });
+  document.addEventListener('change', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-tgo')) tgoCount(); });
   if (APP_ON) appStart(); else render();
 })();
 </script>
