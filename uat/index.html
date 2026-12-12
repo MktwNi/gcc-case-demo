@@ -2381,6 +2381,41 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
 .tgo-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
 .tgo-d{white-space:nowrap;color:var(--mut)}
 .tgo-r .chip{white-space:nowrap}
+/* ---------- the role switcher (63-role-switch.js): a button in the top bar and a two-column panel under it ---------- */
+.tb-role.rs{position:relative;padding:0;border:0;background:none;box-shadow:none}
+.tb-role.rs:focus-within{box-shadow:none}
+.rs select{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rs-btn{display:flex;flex:none;align-items:center;gap:9px;height:44px;padding:0 10px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--nl-card,#fff);color:var(--ink);font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+.rs-btn:hover{border-color:var(--nl-fline,var(--field));background:var(--nl-soft,var(--tint))}
+.rs-btn[aria-expanded=true]{border-color:var(--brand);box-shadow:0 0 0 3px rgba(30,64,175,.15)}
+.rs-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rs-btn .av{width:32px;height:32px;margin:0;border:0;border-radius:10px;color:#fff;font-size:11px;box-shadow:none}
+.rs-t{display:grid;min-width:0;max-width:190px;line-height:1.2}
+.rs-t small{color:var(--mut);font-size:11px}
+.rs-t b{overflow:hidden;font-size:14px;font-weight:600;text-overflow:ellipsis}
+.rs-btn>.ic{flex:none;width:15px;height:15px;color:var(--mut);transform:rotate(90deg);transition:transform .15s}
+.rs-btn[aria-expanded=true]>.ic{transform:rotate(-90deg)}
+.rs-pop{position:fixed;z-index:70;display:grid;grid-template-columns:auto auto;max-height:calc(100vh - 90px);overflow:auto;padding:10px;border:1px solid var(--line);border-radius:18px;background:var(--nl-card,#fff);box-shadow:var(--sh-pop);font-size:14px;animation:rsIn .12s ease-out}
+@keyframes rsIn{from{opacity:0;transform:translateY(-4px)}}
+.rs-c{display:flex;flex-direction:column;gap:2px;min-width:0}
+.rs-c+.rs-c{margin-left:8px;padding-left:8px;border-left:1px solid var(--line)}
+.rs-h{padding:6px 12px 4px;color:var(--mut);font-size:11.5px;font-weight:600;white-space:nowrap}
+.rs-h2{margin-top:8px}
+.rs-i{display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 12px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:left;white-space:nowrap;cursor:pointer}
+.rs-i:hover{background:var(--nl-soft,var(--tint))}
+.rs-i:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.rs-d{flex:none;width:8px;height:8px;border-radius:50%}
+.rs-n{flex:1}
+.rs-ok{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4}
+.rs-i.on{background:var(--brand);color:#fff;font-weight:600}
+.rs-i.on .rs-d{background:#fff!important}
+.rs-i.on:focus-visible{outline-color:var(--ink)}
+html[data-theme=dark] .rs-pop{background:#122244}
+html[data-theme=dark] .rs-btn{background:var(--nl-card)}
+html[data-theme=dark] .rs-i.on{background:#2B50C4}
+@media (max-width:900px){.rs-btn{height:40px;padding:0 8px 0 4px}.rs-t small{display:none}.rs-t{max-width:150px}}
+@media (max-width:560px){.rs-t{display:none}.rs-pop{grid-template-columns:1fr;left:8px!important;right:8px}.rs-c+.rs-c{margin:6px 0 0;padding:6px 0 0;border-left:0;border-top:1px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){.rs-pop{animation:none}.rs-btn>.ic{transition:none}}
 </style>
 <style id="pageStyle"></style>
 </head>
@@ -5698,7 +5733,7 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
   function topbar() {
     return '<header class="topbar"><div class="tb-brand"><img src="' + LOGO + '" alt="GCC"><div><b>ระบบงานทวนสอบ</b><small>Global Carbon Corporation</small></div></div>' +
       '<label class="search">' + ic('search') + '<input id="gq" type="search" placeholder="ค้นหาเคส เอกสาร หรือเรื่อง" value="' + esc(S.gq || '') + '" aria-label="ค้นหา"></label><div class="sp"></div><span class="tb-date">' + tbDate() + '</span>' +
-      (APP_ON ? appTopUser() : '<label class="tb-role" title="ตัวอย่างเท่านั้น ระบบจริงเข้าด้วยบัญชีของแต่ละคน"><span>บทบาท</span><select id="roleSel" class="role-pick" aria-label="เข้าใช้ในบทบาท">' + roleOptions() + '</select></label>') +
+      (APP_ON ? appTopUser() : rsBtn()) +
       '<button type="button" class="bell thm" data-a="theme" title="' + (isDark() ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด') + '" aria-label="' + (isDark() ? 'เปลี่ยนเป็นโหมดสว่าง' : 'เปลี่ยนเป็นโหมดมืด') + '">' + ic(isDark() ? 'sun' : 'moon') + '</button>' +
       inboxBtn() + (APP_ON ? appTopMe() + '<button type="button" class="tb-out" data-a="signout">ออกจากระบบ</button>' : sgnAv()) + '</header>';
   }
@@ -10574,6 +10609,76 @@ table.t th{background:var(--nl-soft);color:var(--mut);font-size:12.5px;font-weig
     }
   });
   document.addEventListener('change', function (e) { if (e.target.hasAttribute && e.target.hasAttribute('data-tgo')) tgoCount(); });
+  /* ---------- the role switcher of the demo and UAT pages (11/12/2569, the owner chose แบบ ข): a button with the role's
+     colour badge and name that opens a two-column panel, GCC staff on the left, clients and the outside bodies on the right.
+     A hidden #roleSel select stays behind it, so a pick goes through the same change handler (51-events.js) and the tests
+     that read or set #roleSel keep working. The real app (/app/) switches roles from the person's card instead ---------- */
+  var RS_GROUPS = [['บุคลากร GCC', ['admin', 'sales', 'mgr', 'md', 'lv', 'ir', 'qmr', 'dcc']], ['ลูกค้า', ['client1', 'client3', 'client6']], ['หน่วยงานภายนอก', ['tisi', 'tgo']]];
+  function rsName(k) { return role(k)[1].replace(/^ลูกค้า: /, ''); }
+  function rsBtn() {
+    var r = role(S.role);
+    return '<span class="tb-role rs"><select id="roleSel" class="role-pick" tabindex="-1" aria-hidden="true">' + roleOptions() + '</select>' +
+      '<button type="button" class="rs-btn" data-rs="open" aria-haspopup="menu" aria-expanded="' + !!$('rsPop') + '" title="ตัวอย่างเท่านั้น ระบบจริงเข้าด้วยบัญชีของแต่ละคน" aria-label="บทบาท: ' + esc(r[1]) + ' (เปลี่ยนบทบาท)">' +
+      '<span class="av" style="background:' + r[3] + '!important">' + esc(r[2]) + '</span><span class="rs-t"><small>บทบาท</small><b>' + esc(rsName(S.role)) + '</b></span>' + ic('chev') + '</button></span>';
+  }
+  function rsItem(k) {
+    var on = k === S.role, r = role(k);
+    return '<button type="button" class="rs-i' + (on ? ' on' : '') + '" role="menuitemradio" aria-checked="' + on + '" data-rs="pick" data-v="' + k + '"><span class="rs-d" style="background:' + r[3] + '"></span><span class="rs-n">' + esc(rsName(k)) + '</span>' + (on ? '<svg class="ic rs-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : '') + '</button>';
+  }
+  function rsOpen() {
+    rsClose();
+    var p = document.createElement('div');
+    p.id = 'rsPop'; p.className = 'rs-pop'; p.setAttribute('role', 'menu'); p.setAttribute('aria-label', 'เลือกบทบาท');
+    p.innerHTML = '<div class="rs-c"><div class="rs-h">' + RS_GROUPS[0][0] + '</div>' + RS_GROUPS[0][1].map(rsItem).join('') + '</div>' +
+      '<div class="rs-c"><div class="rs-h">' + RS_GROUPS[1][0] + '</div>' + RS_GROUPS[1][1].map(rsItem).join('') +
+      '<div class="rs-h rs-h2">' + RS_GROUPS[2][0] + '</div>' + RS_GROUPS[2][1].map(rsItem).join('') + '</div>';
+    document.body.appendChild(p); rsPlace();
+    var b = document.querySelector('.rs-btn'); if (b) b.setAttribute('aria-expanded', 'true');
+    (p.querySelector('.rs-i.on') || p.querySelector('.rs-i')).focus();
+  }
+  function rsClose(back) {
+    var p = $('rsPop'); if (!p) return;
+    p.parentNode.removeChild(p);
+    var b = document.querySelector('.rs-btn'); if (b) { b.setAttribute('aria-expanded', 'false'); if (back) b.focus(); }
+  }
+  // under the button, its right edge on the button's right edge, kept inside the window
+  function rsPlace() {
+    var p = $('rsPop'), b = document.querySelector('.rs-btn'); if (!p) return; if (!b) { rsClose(); return; }
+    var r = b.getBoundingClientRect(), w = p.offsetWidth;
+    p.style.top = Math.round(r.bottom + 8) + 'px';
+    p.style.left = Math.round(Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8))) + 'px';
+  }
+  function rsPick(k) {
+    rsClose();
+    var sel = $('roleSel'); if (!sel || k === S.role) { rsFocusBtn(); return; }
+    sel.value = k; sel.dispatchEvent(new Event('change', { bubbles:true }));
+    rsFocusBtn();
+  }
+  function rsFocusBtn() { var b = document.querySelector('.rs-btn'); if (b) b.focus({ preventScroll:true }); }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-rs]');
+    if (t && t.getAttribute('data-rs') === 'open') { if ($('rsPop')) rsClose(); else rsOpen(); return; }
+    if (t && t.getAttribute('data-rs') === 'pick') { rsPick(t.getAttribute('data-v')); return; }
+    if ($('rsPop') && !e.target.closest('#rsPop')) rsClose();
+  });
+  // arrows move down a column and across to the other one, Home and End go to the ends, Esc and Tab close
+  document.addEventListener('keydown', function (e) {
+    var p = $('rsPop');
+    if (!p) { var b0 = e.target.closest && e.target.closest('.rs-btn'); if (b0 && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); rsOpen(); } return; }
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); rsClose(true); return; }
+    if (e.key === 'Tab') { rsClose(); return; }
+    var all = [].slice.call(p.querySelectorAll('.rs-i')), i = all.indexOf(document.activeElement); if (i < 0) return;
+    var cols = [].map.call(p.querySelectorAll('.rs-c'), function (c) { return [].slice.call(c.querySelectorAll('.rs-i')); }),
+      ci = cols[0].indexOf(all[i]) >= 0 ? 0 : 1, ri = cols[ci].indexOf(all[i]), n = null;
+    if (e.key === 'ArrowDown') n = all[(i + 1) % all.length];
+    else if (e.key === 'ArrowUp') n = all[(i - 1 + all.length) % all.length];
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = cols[1 - ci]; n = o[Math.min(ri, o.length - 1)]; }
+    else if (e.key === 'Home') n = all[0];
+    else if (e.key === 'End') n = all[all.length - 1];
+    if (n) { e.preventDefault(); n.focus(); }
+  }, true);
+  window.addEventListener('resize', rsPlace);
+  window.addEventListener('scroll', rsPlace, true);
   if (APP_ON) appStart(); else render();
 })();
 </script>
