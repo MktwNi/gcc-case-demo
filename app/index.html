@@ -1348,6 +1348,10 @@ html[data-theme=dark] .tl-ink{background:#18294C}
 .at-l li{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fff}
 .at-l li+li{margin-top:6px}
 .at-l .nm{flex:1;min-width:0}
+/* too narrow for one line (a phone): the buttons go under the file name, together (23/12/2569) */
+.at-b{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-left:auto}
+.at:not(.flb)>.at-l li{flex-wrap:wrap}
+.at:not(.flb)>.at-l .nm{flex-basis:96px}
 .at-ic{display:grid;flex:none;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--tint-2);color:var(--brand)}
 .at-ic .ic{width:18px;height:18px}
 .at-x .ic{width:15px;height:15px}
@@ -6605,9 +6609,10 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var files = l.length ? '<ul class="at-l">' + l.map(function (a, i) {
       return '<li><span class="at-ic">' + ic(/pdf/i.test(a.type) ? 'docs' : 'eye') + '</span><div class="nm"><b title="' + esc(a.name) + '">' + esc(a.name) + '</b><span>' + esc(attSize(a.size) + ' · แนบโดย ' + a.by + ' · ' + dL(a.at)) + '</span></div>' +
         (a.ok ? '<span class="chip done">ตรวจรับแล้ว</span>' : '<span class="chip y">รอตรวจรับ</span>') +
-        '<button type="button" class="btn sm" data-a="attview" data-v="' + st[0] + ':' + i + '">' + ic('eye') + 'เปิดดู</button>' +
+        '<span class="at-b"><button type="button" class="btn sm" data-a="attview" data-v="' + st[0] + ':' + i + '">' + ic('eye') + 'เปิดดู</button>' +
         (staff && !a.ok ? '<button type="button" class="btn sm ok" data-a="attok" data-v="' + st[0] + ':' + i + '">' + ic('check') + 'ตรวจรับ</button>' : '') +
-        (!a.ok && (staff || a.who === S.role) ? '<button type="button" class="link at-x" data-a="attrm" data-v="' + st[0] + ':' + i + '" aria-label="ลบ ' + esc(a.name) + '">' + ic('x') + '</button>' : '') + '</li>';
+        (a.ok && attCanUndo(c, st[0]) ? '<button type="button" class="btn sm" data-a="attundo" data-v="' + st[0] + ':' + i + '" title="ไฟล์กลับไปรอตรวจรับ แล้วลบได้">ยกเลิกตรวจรับ</button>' : '') +
+        (!a.ok && (staff || a.who === S.role) ? '<button type="button" class="link at-x" data-a="attrm" data-v="' + st[0] + ':' + i + '" aria-label="ลบ ' + esc(a.name) + '">' + ic('x') + '</button>' : '') + '</span></li>';
     }).join('') + '</ul>' : '';
     return '<section class="at"><div class="at-h"><span class="at-hi">' + ic('award') + '</span><div><b>' + esc(sg[1]) + '</b><small>' + (rec && !l.length ? 'ลูกค้าตอบนอกระบบ GCC บันทึกจากหลักฐานแล้ว' : sg[2] ? 'เอกสารนี้ต้องลงนามและประทับตรา แล้วแนบกลับก่อนปิดขั้น' : 'ยืนยันเป็นลายลักษณ์อักษร ไม่ต้องประทับตรา ลงนามในระบบหรือแนบไฟล์ก็ได้') + '</small></div>' +
       (l.length ? '<span class="chip ' + (l.some(function (a) { return a.ok; }) ? 'done">ตรวจรับแล้ว' : 'y">แนบแล้ว รอตรวจรับ') + '</span>' : rec ? '<span class="chip done">บันทึกแทนลูกค้าแล้ว</span>' : sg[2] ? '<span class="chip late">ยังไม่แนบ</span>' : '') + '</div>' + steps + files +
@@ -6642,6 +6647,17 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     if (ok) { a.ok = true; a.okBy = byWho(); a.okAt = todayIso(); logC(c, 'ตรวจรับไฟล์ที่ลงนามแล้ว ' + a.name); toast('ตรวจรับแล้ว'); }
     else { if (!window.confirm('ลบไฟล์ ' + a.name + '?')) return; if (a.who !== 'demo') attDel(a.id); l.splice(+p[1], 1); logC(c, 'ลบไฟล์ที่แนบ ' + a.name); toast('ลบแล้ว'); }
     save(); render();
+  }
+  /* a check-in made by mistake is taken back while the step is open (23/12/2569): the file waits again, so its remove button
+     is back. For the roles the database lets change the file (schema.sql file_change_as); not the IR, who stays out of the
+     case's other work */
+  function attCanUndo(c, sid) {
+    var k = rk(); return stOf(c, sid) !== 'done' && !closed(c) && (k === 'admin' || k === 'mgr' || k === 'lv' || (k === 'sales' && sid === '1.4'));
+  }
+  function attUndo(v) {
+    var p = v.split(':'), c = curCase(), a = c && attList(c, p[0])[+p[1]]; if (!a || !a.ok || jOn() || !attCanUndo(c, p[0])) return;
+    a.ok = false; delete a.okBy; delete a.okAt;
+    logC(c, 'ยกเลิกตรวจรับไฟล์ที่ลงนามแล้ว ' + a.name); save(); render(); toast('ยกเลิกตรวจรับแล้ว');
   }
   document.addEventListener('change', function (e) { var t = e.target; if (t.hasAttribute && t.hasAttribute('data-att')) attAdd(t.getAttribute('data-att'), t.files); });
   document.addEventListener('dragover', function (e) { var z = e.target.closest && e.target.closest('[data-drop]'); if (z) { e.preventDefault(); z.classList.add('over'); } });
@@ -6735,7 +6751,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
      who and when; a later upload of the same kind is the newest, the earlier ones stay listed. Files stay in this browser
      (IndexedDB) until the OneDrive link exists ---------- */
   var FL = {
-    quote:{ sid:'1.4', t:'ใบเสนอราคา', d:'ฝ่ายใบเสนอราคาจัดทำนอกระบบ แล้วแนบให้ลูกค้าพร้อมข้อตกลง', by:['sales'], ext:'pdf,doc,docx,xls,xlsx' },
+    quote:{ sid:'1.4', t:'ใบเสนอราคา', d:'ฝ่ายใบเสนอราคาจัดทำนอกระบบ แล้วแนบให้ลูกค้าพร้อมข้อตกลง', by:['sales'], need:1, ext:'pdf,doc,docx,xls,xlsx' },
     rep:{ sid:'2.1', t:'เล่มรายงาน CFO', d:'รายงานการปล่อยและดูดกลับก๊าซเรือนกระจกขององค์กร', by:['client', 'admin'], need:1, ext:'pdf,doc,docx' },
     vs:{ sid:'2.1', t:'Verification Sheet', d:'ไฟล์คำนวณที่ใช้กับเล่มรายงาน', by:['client', 'admin'], need:1, ext:'xls,xlsx,xlsm,pdf' },
     ev:{ sid:'2.1', t:'หลักฐานประกอบ', d:'ใบแจ้งหนี้ ใบเสร็จ บันทึกกิจกรรม (ถ้ามี)', by:['client', 'admin'], ext:'pdf,jpg,jpeg,png,xls,xlsx,doc,docx,zip' },
@@ -7967,6 +7983,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     else if (a === 'mailopen') mailOpen(v);
     else if (a === 'attview') attOpen(v);
     else if (a === 'attok') attMark(v, true);
+    else if (a === 'attundo') attUndo(v);
     else if (a === 'attrm') attMark(v, false);
     else if (a === 'dedit') editDoc(v);
     else if (a === 'dsave') {
