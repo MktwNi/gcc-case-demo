@@ -4843,16 +4843,17 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     var f = c.f24 || {}, g = c.f26 || {}, dl = dlines(c), st = dl.start, o = { bold:false }, org = String(f.org || c.name || '').replace(/^บริษัท\s*/, '');
     X.field('บริษัท', org); X.field('ที่อยู่', f.addr, 1);
     X.at(2, 0, 1, st ? dLong(st) : '', o);
-    X.dotsIn('ฉบับนี้ทำขึ้น ณ', st ? [String(+st.slice(8, 10)), TH_ML[+st.slice(5, 7) - 1], String(+st.slice(0, 4) + 543), org, f.signName, f.signPos, '', 'โกลบอล คาร์บอน คอร์ปอเรชั่น จำกัด'] : ['', '', '', org, f.signName, f.signPos, '', 'โกลบอล คาร์บอน คอร์ปอเรชั่น จำกัด']);
+    X.dotsIn('ฉบับนี้ทำขึ้น ณ', (st ? [String(+st.slice(8, 10)), TH_ML[+st.slice(5, 7) - 1], String(+st.slice(0, 4) + 543)] : ['', '', '']).concat([org, f.signName, f.signPos, g.cCert, 'โกลบอล คาร์บอน คอร์ปอเรชั่น จำกัด', g.vbN, g.vbP, g.vbCert]));
     f26Rows(c).forEach(function (v, i) { X.at(3, i + 1, 1, v == null ? '' : String(v), o); });
     X.dotsIn('ลูกค้าตกลงว่าจ้าง VB', [org]);
     X.dotsIn('มีกำหนดระยะเวลาตั้งแต่', [st ? dLong(st) : '', dl.d[3] ? dLong(dl.d[3]) : '']);
-    dl.d.forEach(function (d, i) { var tc = X.findCell('ภายในวันที่', i + 1); if (tc && d) X.append(tc, ' ' + dLong(d)); });
+    // the four cells are found before any is filled: findCell goes by the words of the form, which a filled cell no longer has
+    dl.d.map(function (d, i) { return X.findCell('ภายในวันที่', i + 1); }).forEach(function (tc, i) { if (tc && dl.d[i]) X.append(tc, ' ' + dLong(dl.d[i])); });
     var md = mandayOf(c), price = num(g.price);
     X.dotsIn('กรอบระยะเวลาการดำเนินงานจำนวน', [md ? String(md) : '', g.qno]);
     X.dotsIn('ตกลงจ่ายค่าจ้าง', price ? [fmt(price, 2), bahtText(price).replace(/บาทถ้วน$/, '').replace(/บาท$/, '')] : []);
-    X.at(5, 2, 1, f.signName, o);
-    // หน่วยทวนสอบ (VB): sales, who approved 1.4, with the name and the date it signed; the client's side stays its signed scan
+    X.at(5, 2, 1, f.signName, o); X.at(5, 2, 5, g.vbN, o);
+    // หน่วยทวนสอบ (VB): once signed in the system, sales, who approved 1.4, with the name and the date it signed; the client's side stays its signed scan
     var g14 = sgnOf(c, '1.4'); if (g14 && X.sig(X.cell(5, 1, 5), g14)) { X.at(5, 2, 5, String(g14.name || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, ''), o); X.at(5, 3, 5, dTH(String(g14.at).slice(0, 10)), o); }
   } };
   /* ---------- F-GCC-32 แผนการทวนสอบ (Rev.01) ---------- */
@@ -4920,11 +4921,12 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     X.under(X.cell(1, 1, 0), [sectorTxt(c), periodTxt(c)].filter(Boolean).join(' · ')); X.under(X.cell(1, 1, 2), lead(c));
     [0, 1, 2, 3].forEach(function (i) { X.at(3, i + 1, 3, (g.f || {})[i], o); X.at(3, i + 1, 4, (g.ev || {})[i], o); });
     X.at(3, 5, 1, k.score ? String(k.score) : '', o); [0, 1, 2].forEach(function (j) { X.boxIn(X.cell(3, 6, 1), j, j === k.sz); });
-    F77_STEP.forEach(function (x, i) { X.at(4, i + 2, 5, k.sz >= 0 ? fmt(k.steps[i].val, 1) : '', o); X.at(4, i + 2, 6, (g.an || {})[i], o); });
-    X.at(4, 10, 4, v(k.A), o);
-    F77_ADJ.forEach(function (x, i) { var a = (g.adj || {})[i] || {}; X.at(5, i + 1, 2, a.d, o); X.at(5, i + 1, 3, a.w, o); }); X.at(5, 8, 1, fmt(k.B, 1), o);
-    F77_EX.forEach(function (x, i) { var a = (g.ex || {})[i] || {}; X.at(6, i + 1, 2, a.d, o); X.at(6, i + 1, 3, a.w, o); }); X.at(6, 5, 1, fmt(k.C, 1), o);
-    [k.A, k.B, k.C].forEach(function (x, i) { X.at(7, i + 1, 1, v(x), o); }); X.at(7, 4, 1, v(k.tot), o);
+    // the bar over each section is a table of its own: the five sections are the tables 3, 5, 7, 9 and 11
+    F77_STEP.forEach(function (x, i) { X.at(5, i + 2, 5, k.sz >= 0 ? fmt(k.steps[i].val, 1) : '', o); X.at(5, i + 2, 6, (g.an || {})[i], o); });
+    X.at(5, 10, 4, v(k.A), o);
+    F77_ADJ.forEach(function (x, i) { var a = (g.adj || {})[i] || {}; X.at(7, i + 1, 2, a.d, o); X.at(7, i + 1, 3, a.w, o); }); X.at(7, 8, 1, fmt(k.B, 1), o);
+    F77_EX.forEach(function (x, i) { var a = (g.ex || {})[i] || {}; X.at(9, i + 1, 2, a.d, o); X.at(9, i + 1, 3, a.w, o); }); X.at(9, 5, 1, fmt(k.C, 1), o);
+    [k.A, k.B, k.C].forEach(function (x, i) { X.at(11, i + 1, 1, v(x), o); }); X.at(11, 4, 1, v(k.tot), o);
   } };
 
   /* ---------- F-GCC-30 แบบทบทวนเอกสาร ---------- */
@@ -4933,7 +4935,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
     put(1, 0, 1, f.topic); put(1, 1, 1, f.doc); put(1, 2, 1, f.author); put(1, 3, 1, f.period);
     F30_FMT.forEach(function (x, i) { X.boxIn(T1, i, (f.fmt || {})[i]); });
     F30_IT.forEach(function (x, i) { X.boxIn(T1, F30_FMT.length + i, (f.it || {})[i]); });
-    put(1, 20, 1, f.sum); put(2, 0, 1, f.by); put(2, 0, 5, f.ver); put(2, 1, 1, f.byDate ? dTH(f.byDate) : ''); put(2, 1, 5, f.verDate ? dTH(f.verDate) : '');
+    put(1, 6, 1, f.sum); put(2, 0, 1, f.by); put(2, 0, 5, f.ver); put(2, 1, 1, f.byDate ? dTH(f.byDate) : ''); put(2, 1, 5, f.verDate ? dTH(f.verDate) : '');
     F30_IR.forEach(function (x, i) { X.boxIn(X.cell(3, 0, 1), i, (f.ir || {})[i]); }); put(3, 1, 1, f.irNote);
   } };
 
@@ -4977,7 +4979,7 @@ html[data-theme=dark] .rp,html[data-theme=dark] .tb-menu{background:#122244}
   FILL['F-GCC-33'] = { fill:function (X, c) {
     var f = c.f24 || {}, vd = visitDate(c), o = { bold:false };
     X.at(1, 0, 1, f.org, o); X.boxIn(X.cell(1, 1, 1), 0, true); X.at(1, 2, 1, sectorTxt(c), o);
-    X.append(X.cell(2, 1, 3), ' ' + dTH(vd)); X.append(X.cell(2, 1, 4), ' ' + dTH(vd));
+    [1, 2].forEach(function (n) { X.dotsIn('^วันที่', [dTH(vd)], n); });   // under Opening Meeting and Closing Meeting
     var rows = siteTeam(c).map(function (m) { return { n:m.n, p:m.r + ' (GCC)' }; }).concat((c.f33.rows || []).filter(function (x) { return x.n || x.p; }));
     X.rowsFill(2, 2, rows.map(function (x, i) { return [String(i + 1), x.n, x.p]; }), o);
   } };
